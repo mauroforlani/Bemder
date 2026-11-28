@@ -118,9 +118,13 @@ const save = () => { dirty = true; persist(); autoSync(); pendingNote(); };
 const clean = c => { const o = {...c}; delete o._src; delete o._key; delete o._ref; return o; };
 
 function compute(b){
-  return b.filter(x => !local.deleted.includes(keyOf(x)))
+  // niente doppioni: una webcam già presente nell'elenco letto (o ripetuta in esso) non viene aggiunta di nuovo
+  const seen = new Set();
+  const uniq = b.filter(x => { const k = keyOf(x); if (seen.has(k)) return false; seen.add(k); return true; });
+  return uniq.filter(x => !local.deleted.includes(keyOf(x)))
     .map(x => ({...(local.edits[keyOf(x)] || x), _src:"base", _key:keyOf(x)}))
-    .concat(local.added.map(a => ({...a, _src:"added", _ref:a})));
+    .concat(local.added.filter(a => { const k = keyOf(a); if (seen.has(k)) return false; seen.add(k); return true; })
+      .map(a => ({...a, _src:"added", _ref:a})));
 }
 function rebuild(){ list = compute(base); }
 
@@ -369,10 +373,16 @@ async function pushToGitHub(){
         const j = await r.json(); sha = j.sha;
         try { remote = JSON.parse(fromB64(j.content)); } catch(e){ throw new Error("Il file sul repository non è un JSON valido"); }
       } else if (r.status !== 404) throw await httpErr(r);
-      const body = JSON.stringify(compute(remote).map(clean), null, 2) + "\n";
+      const snap = JSON.stringify(local);
+      const merged = compute(remote).map(clean);
+      const body = JSON.stringify(merged, null, 2) + "\n";
       const p = await fetch(url, {method:"PUT", headers:{...H, "Content-Type":"application/json"},
         body: JSON.stringify({message:"Aggiorna webcam dal sito", content:toB64(body), branch:g.branch, ...(sha ? {sha} : {})})});
-      if (p.ok){ dirty = false; setStatus("Salvato su GitHub ✓ – il sito si aggiorna in circa un minuto."); return true; }
+      if (p.ok){
+        // ora le modifiche sono nel file: l'elenco di partenza diventa quello salvato e la memoria locale si svuota
+        // (altrimenti il prossimo salvataggio le aggiungerebbe una seconda volta)
+        if (JSON.stringify(local) === snap){ base = merged; local = {added:[], edits:{}, deleted:[]}; persist(); rebuild(); render(); }
+        dirty = false; setStatus("Salvato su GitHub ✓ – il sito si aggiorna in circa un minuto."); return true; }
       if (p.status !== 409 && p.status !== 422) throw await httpErr(p);
     }
     throw new Error("Conflitto durante il salvataggio, riprova.");
