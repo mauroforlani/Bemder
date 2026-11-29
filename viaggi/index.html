@@ -440,7 +440,7 @@ const icon=(cls,html,sz,bg)=>L.divIcon({className:'',html:`<div class="pin ${cls
 function initMap(box,t,d,i){
   if(!window.L){box.innerHTML='<p class="empty">Mappa non disponibile: controlla la connessione.</p>';return}
   const m=L.map(box,{scrollWheelZoom:false});m._key=`${i}|${t.city}|${d}`;maps.push(m);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:20,attribution:'© OpenStreetMap contributors © CARTO'}).addTo(m);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(m);
   const focus=[],all=[];
   t.days.forEach((x,j)=>{const c=COL[j%COL.length],h=j===d,pts=[];
     x.stops.forEach((s,k)=>{if(!ok(s))return;const ll=[+s.lat,+s.lng];pts.push(ll);all.push(ll);if(h)focus.push(ll);
@@ -478,7 +478,7 @@ const D=${data};
 document.querySelector('h1').textContent=D.title;
 const ok=p=>p&&isFinite(+p.lat)&&isFinite(+p.lng)&&+p.lat!==0;
 const gm=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(ok(p)?p.lat+','+p.lng:p.name+', '+D.city);
-const map=L.map('map');L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:20,attribution:'© OpenStreetMap contributors © CARTO'}).addTo(map);
+const map=L.map('map');L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
 function pop(p,extra){const d=document.createElement('div');const b=document.createElement('b');b.textContent=p.name;d.append(b);
   const s=[extra,p.time,p.duration].filter(Boolean).join(' · ');if(s){const x=document.createElement('div');x.textContent=s;d.append(x)}
   if(p.why){const x=document.createElement('div');x.textContent=p.why;d.append(x)}
