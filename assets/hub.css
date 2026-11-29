@@ -51,6 +51,7 @@ a, button, select, summary, label, input[type="checkbox"] { touch-action: manipu
   --hub-c-registro: #4d7c0f;
   --hub-c-webcam: #be185d;
   --hub-c-escursioni: #a16207;
+  --hub-c-viaggi: #7e22ce;
   --hub-c-budget: #0e6e5c;
   --hub-c-running: #1f8fc7;
   --hub-accent: var(--hub-ink);
@@ -60,6 +61,7 @@ body:is([data-app="attivita"], [data-app="registro"])  { --hub-accent: var(--hub
 body[data-app="registro"]  { --hub-accent: var(--hub-c-registro); }
 body[data-app="webcam"]    { --hub-accent: var(--hub-c-webcam); }
 body[data-app="escursioni"] { --hub-accent: var(--hub-c-escursioni); }
+body[data-app="viaggi"] { --hub-accent: var(--hub-c-viaggi); }
 body[data-app="budget"]    { --hub-accent: var(--hub-c-budget); }
 body[data-app="running"]   { --hub-accent: var(--hub-c-running); }
 
@@ -120,6 +122,7 @@ body[data-app="running"]   { --hub-accent: var(--hub-c-running); }
 .hub-link[data-s="registro"]  .hub-dot { background: var(--hub-c-registro); }
 .hub-link[data-s="webcam"]    .hub-dot { background: var(--hub-c-webcam); }
 .hub-link[data-s="escursioni"] .hub-dot { background: var(--hub-c-escursioni); }
+.hub-link[data-s="viaggi"] .hub-dot { background: var(--hub-c-viaggi); }
 .hub-link[data-s="budget"]    .hub-dot { background: var(--hub-c-budget); }
 .hub-link[data-s="running"]   .hub-dot { background: var(--hub-c-running); }
 /* il pallino di Astrofoto su sfondo scuro ha bisogno di più luce */
@@ -172,6 +175,7 @@ body.hub-home {
 .tile[data-app="registro"]  { --c: var(--hub-c-registro); }
 .tile[data-app="webcam"]    { --c: var(--hub-c-webcam); }
 .tile[data-app="escursioni"] { --c: var(--hub-c-escursioni); }
+.tile[data-app="viaggi"] { --c: var(--hub-c-viaggi); }
 .tile[data-app="budget"]    { --c: var(--hub-c-budget); }
 .tile[data-app="running"]   { --c: var(--hub-c-running); }
 .tile:hover, .tile:focus-visible { border-color: var(--c); box-shadow: var(--hub-shadow); outline: none; }

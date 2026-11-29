@@ -16,6 +16,7 @@
     { id: 'registro',  label: 'Registro' },
     { id: 'webcam',    label: 'Webcam' },
     { id: 'escursioni', label: 'Escursioni' },
+    { id: 'viaggi',    label: 'Viaggi' },
     { id: 'budget',    label: 'Budget' },
     { id: 'running',   label: 'Running' }
   ];

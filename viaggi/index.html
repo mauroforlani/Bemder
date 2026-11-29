@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Viaggi</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/png" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hub">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#12161c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Inter:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="../assets/config.js"></script>
+<link rel="stylesheet" href="../assets/hub.css">
+<style>
+/* VOICE: allegro, pratico, da agenzia di viaggio d'autore
+   IDEA: un carnet di viaggio con timbri di città e orari "a bandiera"
+   PICTURE: il modulo di pianificazione in cima; poi l'itinerario come orario di partenze
+   COLOUR and TYPE: blu cobalto pieno, bianco, accento corallo; Big Shoulders Display + Work Sans
+   LAYOUT: banda cobalto con modulo, sotto schede città con giorni a schede e tappe in elenco */
+:root{color-scheme:light;
+--bg:light-dark(#f7f8fc,#0d1424);--ink:light-dark(#0f1830,#eef1fa);--muted:light-dark(#55607a,#a7b0c7);
+--co:light-dark(#1f47c9,#1a3aa6);--co2:light-dark(#163596,#122a78);--acc:#ff5a3c;--card:light-dark(#ffffff,#151f36);--line:light-dark(#dfe3ee,#26324f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--hub-body);overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--co);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;border:2px dashed rgba(255,255,255,.25)}
+h1{font:600 clamp(34px,5vw,52px)/1.05 var(--hub-display);margin:0 0 8px;text-wrap:balance}
+.sub{margin:0 0 24px;max-width:62ch;color:#dfe6ff}
+form{background:#fff;color:#0f1830;border-radius:18px;padding:clamp(16px,2.5vw,28px);box-shadow:0 18px 40px -18px rgba(0,0,0,.45);position:relative;z-index:1}
+.cities{display:grid;gap:12px}
+.cityrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:10px;align-items:start}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px}
+input,select,textarea{width:100%;font:16px var(--hub-body);padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+button{font:600 16px var(--hub-body);min-height:44px;border-radius:10px;border:0;cursor:pointer;padding:0 18px}
+.primary{background:var(--acc);color:#fff}.primary:disabled{opacity:.55;cursor:wait}
+.ghost{background:transparent;color:var(--co);border:1.5px solid var(--line)}
+.x{background:transparent;color:var(--muted);border:1.5px solid var(--line);padding:0;width:44px;font-size:20px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.status{font-size:14px;color:var(--muted)}
+.note{font-size:13px;color:#cdd7ff;margin-top:14px}
+.trip{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:0 auto 28px;max-width:1240px;overflow:hidden}
+.trip header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:20px clamp(16px,2.5vw,28px);border-bottom:1px solid var(--line)}
+.stamp{display:inline-block;font:600 15px var(--hub-display);letter-spacing:.02em;color:var(--acc);border:2px solid var(--acc);border-radius:6px;padding:2px 8px;transform:rotate(-3deg);margin-bottom:6px}
+.trip h2{font:600 clamp(28px,4vw,40px)/1.05 var(--hub-display);margin:0}
+.intro{color:var(--muted);margin:6px 0 0;max-width:70ch}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px clamp(16px,2.5vw,28px) 0}
+.tabs button{background:transparent;color:var(--muted);border:1.5px solid var(--line);flex:none}
+.tabs button[aria-selected=true]{background:var(--co);border-color:var(--co);color:#fff}
+.day{padding:8px clamp(16px,2.5vw,28px) 20px}
+.day h3{font:600 24px/1.15 var(--hub-display);margin:14px 0 6px}
+.stops{list-style:none;margin:0;padding:0}
+.stop{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px dashed var(--line)}
+.time{font:600 26px/1 var(--hub-display);color:var(--co);white-space:nowrap}
+.stop b{font-size:17px}.dur{font-size:13px;color:var(--muted);white-space:nowrap;margin-left:6px}
+.stop p{margin:3px 0 0}.tr{font-size:14px;color:var(--muted)}
+.extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;padding:0 clamp(16px,2.5vw,28px) 22px}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.box h4{margin:0 0 6px;font-size:15px}.box ul{margin:0;padding-left:18px}.box li{margin:3px 0}
+.refine{display:flex;flex-wrap:wrap;gap:10px;padding:0 clamp(16px,2.5vw,28px) 22px}
+.refine input{flex:1 1 260px}
+.empty{text-align:center;color:var(--muted);padding:40px 16px}
+.saved{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.saved button{background:rgba(255,255,255,.14);color:#fff;font-size:14px;min-height:36px}
+.chip{display:inline-flex;border-radius:10px;overflow:hidden}.chip .op{border-radius:0}.chip .dl{border-radius:0;padding:0 12px;border-left:1px solid rgba(255,255,255,.2)}
+.saved .sure{background:var(--acc)}
+.map{height:clamp(300px,42vw,440px);margin:14px clamp(16px,2.5vw,28px) 0;border-radius:14px;background:light-dark(#e8edfa,#0f1930);overflow:hidden}
+.gmap{padding:14px clamp(16px,2.5vw,28px) 0}.gbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;text-decoration:none;font-weight:600}
+.gl{stroke:light-dark(#d3dbf0,#1c2947);stroke-width:1}
+.mk{stroke:#fff;stroke-width:2.5}.mn{font:700 13px var(--hub-body);fill:#fff}
+.ml{font:600 13px var(--hub-body);fill:var(--ink);paint-order:stroke;stroke:light-dark(#e8edfa,#0f1930);stroke-width:4px;stroke-linejoin:round}
+.oc{fill:light-dark(#fff,#0f1930);stroke:var(--ink);stroke-width:2.5}
+.leg{font-size:13px;color:var(--muted);margin:6px clamp(16px,2.5vw,28px) 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:0}
+.ringdot{border:2px solid currentColor;background:transparent}
+.tabs small{opacity:.7;margin-left:4px}
+.num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px;font-weight:700;margin-right:8px;vertical-align:1px}
+.ring{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);margin:4px 0 0 20px}
+.tin{font:600 24px/1 var(--hub-display);color:light-dark(var(--co),#9fb6ff);background:transparent;border:1.5px solid transparent;padding:4px;min-height:38px;border-radius:8px}
+.tin{width:100%}.tabs button[aria-selected=true] .dot{box-shadow:0 0 0 2px #fff}
+.tin:hover{border-color:var(--line)}
+.ed{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.sm{font:500 14px var(--hub-body);min-height:36px;padding:0 12px;border-radius:8px;border:1.5px solid var(--line);background:transparent;color:var(--ink);display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.sm:disabled{opacity:.35;cursor:default}
+.ed select{width:auto;min-height:36px;padding:4px 8px;font-size:14px}
+.combo{position:relative}
+#cl,.cl{position:absolute;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:light-dark(#fff,#151f36);border:1.5px solid var(--line);border-radius:10px;box-shadow:0 14px 30px -12px rgba(0,0,0,.35);z-index:5;max-height:340px;overflow:auto}
+#cl li,.cl li{padding:9px 10px;border-radius:8px;cursor:pointer;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+#cl li span,.cl li span{font-size:13px;color:var(--muted)}.cl li:hover,.cl li.on{background:light-dark(#eef2ff,#1f2b4a)}.cl .none{color:var(--muted);cursor:default}
+.hint{display:block;font-size:13px;color:var(--muted);margin-top:4px;min-height:18px}
+.modes{display:inline-flex;gap:4px;background:rgba(255,255,255,.14);padding:4px;border-radius:12px;margin-bottom:18px;flex-wrap:wrap}
+.modes button{background:transparent;color:#fff;min-height:40px}.modes button[aria-selected=true]{background:#fff;color:var(--co2)}
+.chk{display:flex;align-items:flex-end}.ck{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;color:inherit;font-weight:500;cursor:pointer}.ck input{width:22px;height:22px;min-height:0;accent-color:var(--acc)}
+.stages{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px clamp(16px,2.5vw,28px) 0}
+.stg{border:1.5px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--bg)}.stg small{color:var(--muted)}.arr{color:var(--muted)}
+.tabs .bs{display:block;font-size:12px;font-weight:500;opacity:.75;margin:0}
+.tabs button{line-height:1.2;padding-block:6px}
+.top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start}
+.setb{background:rgba(255,255,255,.14);color:#fff;min-height:40px}.setb.need{background:var(--acc)}
+.setp{background:#fff;color:#0f1830;border-radius:18px;padding:clamp(16px,2.5vw,28px);margin:0 0 18px}
+.setp h2{font:600 26px/1.1 var(--hub-display);margin:0 0 6px}.setp p{margin:0 0 12px;max-width:75ch}.setp a{color:#1f47c9}
+.setg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.setp input,.setp select{background:#f7f8fc;color:#0f1830;border-color:#dfe3ee}.setp .ghost{color:#1f47c9;border-color:#dfe3ee}.setp .status{color:#55607a}
+.lnk{background:none;border:0;padding:0;min-height:0;color:#fff;text-decoration:underline;font:inherit;cursor:pointer}
+.lmap{height:clamp(320px,48vw,500px);margin:14px clamp(16px,2.5vw,28px) 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);z-index:0}
+.pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font:700 12px var(--hub-body);border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.pin.f{width:12px;height:12px;border-width:2px;opacity:.55}.pin.o{background:#fff;border:3px solid #55607a;width:18px;height:18px}.pin.s{border-radius:6px;background:#0f1830;width:22px;height:22px}
+.leaflet-popup-content{font:14px/1.4 var(--hub-body)}.leaflet-popup-content b{font-size:15px}.leaflet-popup-content a{display:inline-block;margin-top:6px}
+@media(max-width:600px){.setg{grid-template-columns:minmax(0,1fr)}}
+.newpoi{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.newpoi input{flex:1 1 240px}
+@media(max-width:700px){.cityrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cityrow .c{grid-column:1/-1}.opts{grid-template-columns:minmax(0,1fr)}.stop{grid-template-columns:62px minmax(0,1fr)}.time{font-size:22px}.tin{font-size:19px;padding:4px 2px}}
+@media(prefers-reduced-motion:no-preference){.trip{animation:in .4s ease-out}@keyframes in{from{opacity:0;transform:translateY(10px)}}}
+
+/* ---- allineamento al layout dell'Hub ---- */
+.hub-bar *{min-width:auto}
+:root{--bg:var(--hub-paper);--ink:var(--hub-text);--muted:var(--hub-soft);--co:var(--hub-c-viaggi);--co2:var(--hub-c-viaggi);--acc:var(--hub-c-viaggi);--card:var(--hub-paper);--line:var(--hub-line)}
+body{background:var(--hub-paper);line-height:1.5;-webkit-font-smoothing:antialiased}
+.band{padding:0 var(--hub-pad)}.wrap{max-width:var(--hub-maxw)}
+.hero{background:var(--hub-paper);color:var(--hub-text);border-bottom:1px solid var(--hub-line);padding-top:22px;padding-bottom:24px}
+.hero::after{display:none}
+h1{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;line-height:1.1}
+.sub{color:var(--hub-soft);font-size:.95rem;margin-bottom:18px}
+form{background:var(--hub-surface);color:var(--hub-text);border:1px solid var(--hub-line);border-radius:var(--hub-radius);box-shadow:none}
+label{color:var(--hub-text);font-size:.82rem}
+input,select,textarea{font-size:.92rem;border:1px solid var(--hub-line);border-radius:var(--hub-radius-sm);background:var(--hub-paper);color:var(--hub-text);min-height:42px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--hub-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--hub-accent) 18%,transparent)}
+button:focus-visible{outline:3px solid color-mix(in srgb,var(--hub-accent) 45%,transparent);outline-offset:2px}
+button{font-size:.9rem;border-radius:var(--hub-radius-sm)}
+.primary{background:var(--hub-accent);color:#fff}.primary:hover:not(:disabled){background:color-mix(in srgb,var(--hub-accent) 86%,#000)}
+.ghost,.sm,.x{background:var(--hub-paper);color:var(--hub-text);border:1px solid var(--hub-line)}
+.ghost:hover,.sm:hover,.x:hover{background:var(--hub-surface);border-color:#cdd3db}
+.modes{background:var(--hub-surface);border:1px solid var(--hub-line)}
+.modes button{color:var(--hub-soft)}.modes button[aria-selected=true]{background:var(--hub-ink);color:#fff}
+.note{color:var(--hub-soft)}.lnk{color:var(--hub-accent)}
+.saved button{background:var(--hub-paper);color:var(--hub-text);border:1px solid var(--hub-line)}
+.chip .dl{border-left:1px solid var(--hub-line)}.saved .sure{background:var(--hub-accent);color:#fff;border-color:var(--hub-accent)}
+.setb{background:var(--hub-paper);color:var(--hub-text);border:1px solid var(--hub-line)}.setb.need{background:var(--hub-accent);color:#fff;border-color:var(--hub-accent)}
+.setp{background:var(--hub-surface);color:var(--hub-text);border:1px solid var(--hub-line);border-radius:var(--hub-radius)}
+.setp h2{font-size:22px}.setp a{color:var(--hub-accent)}
+.setp input,.setp select{background:var(--hub-paper);color:var(--hub-text);border-color:var(--hub-line)}.setp .ghost{color:var(--hub-text);border-color:var(--hub-line)}.setp .status{color:var(--hub-soft)}
+.band:not(.hero){padding-top:24px;padding-bottom:56px}
+.trip{border-radius:var(--hub-radius)}
+.trip h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.01em}
+.stamp{transform:none;border-radius:var(--hub-radius-sm);font:600 12px var(--hub-body);letter-spacing:.04em;text-transform:uppercase}
+.day h3{font-size:20px}.time{font-size:22px}.tin{font-size:20px}
+.tabs button[aria-selected=true]{background:var(--hub-ink);border-color:var(--hub-ink)}
+.box,.stg,.map,.lmap{border-radius:var(--hub-radius-sm)}
+.cl{border-radius:var(--hub-radius-sm)}
+</style>
+</head>
+<body>
+<script src="../assets/hub.js" data-app="viaggi"></script>
+<section class="band hero"><div class="wrap">
+  <div class="top"><div class="modes" role="tablist"><button type="button" role="tab" data-m="weekend" aria-selected="true">Weekend in città</button><button type="button" role="tab" data-m="tour" aria-selected="false">Vacanze a tappe</button></div><button type="button" class="setb" id="setb" aria-expanded="false" aria-controls="setp">Chiave API</button></div>
+  <section id="setp" class="setp" hidden>
+    <h2>Collega Claude</h2>
+    <p>L'agente usa Claude tramite la tua chiave API di Anthropic. La chiave resta salvata <b>solo in questo browser</b>: non finisce su GitHub e non viene inviata ad altri che ad Anthropic. Si crea su <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>; i costi sono a consumo.</p>
+    <div class="setg">
+      <div><label for="key">Chiave API</label><input id="key" type="password" autocomplete="off" placeholder="sk-ant-…"></div>
+      <div><label for="model">Modello</label><select id="model"><option value="claude-sonnet-5-5">Claude Sonnet 5.5 (consigliato)</option><option value="claude-haiku-5-5">Claude Haiku 5.5 (più economico)</option><option value="claude-opus-5-5">Claude Opus 5.5 (massima qualità)</option></select></div>
+    </div>
+    <div class="actions"><button type="button" class="primary" id="ksave">Salva</button><button type="button" class="ghost" id="ktest">Prova la chiave</button><button type="button" class="ghost" id="kdel">Rimuovi chiave</button><span class="status" id="kst" aria-live="polite"></span></div>
+  </section>
+  <h1 id="h1">Il tuo agente per i weekend fuori porta</h1>
+  <p class="sub" id="sub">Scegli la città e quanti giorni hai. L'agente prepara un itinerario giorno per giorno con i luoghi che ogni turista vuole vedere, raggruppati per zona. Il cibo non è incluso.</p>
+  <form id="f">
+    <div class="cityrow one">
+      <div class="c combo"><label for="ci">Città</label><input id="ci" class="cityin" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cl" placeholder="Caricamento elenco città…" disabled><ul id="cl" class="cl" role="listbox" hidden></ul><small id="cs" class="hint"></small></div>
+      <div><label for="dy">Giorni</label><input id="dy" type="number" min="1" max="7" value="3"></div>
+      <div><label for="fr">Dal (facoltativo)</label><input id="fr" type="date"></div>
+      <div><label for="to">Al (facoltativo)</label><input id="to" type="date"></div>
+    </div>
+    <div class="opts">
+      <div><label for="pace">Ritmo</label><select id="pace"><option value="rilassato">Rilassato (3-4 visite al giorno)</option><option value="medio" selected>Medio (4-6 visite)</option><option value="intenso">Intenso (6-8 visite)</option></select></div>
+      <div><label for="arr">Arrivo il primo giorno</label><input id="arr" placeholder="es. 11:00, oppure vuoto"></div>
+      <div><label for="dep">Partenza l'ultimo giorno</label><input id="dep" placeholder="es. 18:00, oppure vuoto"></div>
+    </div>
+    <div style="margin-top:14px"><label for="extra">Preferenze (facoltativo)</label><input id="extra" placeholder="es. niente musei d'arte moderna, mi piacciono i panorami"></div>
+    <div class="actions"><button class="primary" id="go" type="submit">Crea itinerario</button><span class="status" id="st" aria-live="polite"></span></div>
+  </form>
+  <form id="fv" hidden>
+    <div class="cityrow">
+      <div class="c"><label for="vc">Paese</label><select id="vc" required><option value="">Caricamento…</option></select><small id="vch" class="hint"></small></div>
+      <div><label for="vd">Giorni</label><input id="vd" type="number" min="4" max="21" value="10"></div>
+      <div><label for="vfr">Dal (facoltativo)</label><input id="vfr" type="date"></div>
+      <div><label for="vto">Al (facoltativo)</label><input id="vto" type="date"></div>
+    </div>
+    <div class="opts">
+      <div><label for="vz">Zona (facoltativo)</label><input id="vz" placeholder="es. Andalusia, Highlands, Algarve"><small class="hint">Vuoto: sceglie l'agente le zone migliori</small></div>
+      <div class="combo"><label for="vs">Città di partenza (facoltativo)</label><input id="vs" class="cityin" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="vsl" placeholder="Prima scegli il paese" disabled><ul id="vsl" class="cl" role="listbox" hidden></ul><small id="vsh" class="hint"></small></div>
+      <div class="combo"><label for="ve">Città di arrivo (facoltativo)</label><input id="ve" class="cityin" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="vel" placeholder="Prima scegli il paese" disabled><ul id="vel" class="cl" role="listbox" hidden></ul><small id="veh" class="hint"></small></div>
+    </div>
+    <div class="opts">
+      <div><label for="vp">Ritmo</label><select id="vp"><option value="rilassato">Rilassato (3-4 visite al giorno)</option><option value="medio" selected>Medio (4-6 visite)</option><option value="intenso">Intenso (6-8 visite)</option></select></div>
+      <div><label for="vm">Mi sposto con</label><select id="vm"><option value="auto">Auto a noleggio</option><option value="treno">Treno e mezzi pubblici</option></select></div>
+      <div class="chk"><label class="ck"><input type="checkbox" id="vn" checked> Includi natura e spiagge</label></div>
+    </div>
+    <div style="margin-top:14px"><label for="vx">Preferenze (facoltativo)</label><input id="vx" placeholder="es. mi piacciono i borghi e i castelli, niente musei d'arte moderna"></div>
+    <div class="actions"><button class="primary" id="vgo" type="submit">Crea tour</button><span class="status" id="vst" aria-live="polite"></span></div>
+  </form>
+  <div class="saved" id="saved"></div>
+  <p class="note">Orari e prezzi sono indicativi: controllali sul sito ufficiale prima di partire. Itinerari e chiave restano solo in questo browser: <button type="button" class="lnk" id="exp">esporta un backup</button> · <button type="button" class="lnk" id="imp">importa backup</button><input type="file" id="impf" accept=".json,application/json" hidden></p>
+</div></section>
+<section class="band"><div id="out"><p class="empty">Il tuo itinerario apparirà qui.</p></div></section>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let trips=[],sel={};
+const store={get(){try{return JSON.parse(localStorage.getItem('wfp-trips')||'[]')}catch(e){return[]}},set(v){try{localStorage.setItem('wfp-trips',JSON.stringify(v.slice(0,60)))}catch(e){}}};
+
+// Nomi italiani -> nome nel database GeoNames|paese
+const IT={'Londra':'London|GB','Edimburgo':'Edinburgh|GB','Parigi':'Paris|FR','Nizza':'Nice|FR','Lione':'Lyon|FR','Marsiglia':'Marseille|FR','Strasburgo':'Strasbourg|FR','Bordeaux':'Bordeaux|FR','Tolosa':'Toulouse|FR',
+'Siviglia':'Sevilla|ES','Barcellona':'Barcelona|ES','Saragozza':'Zaragoza|ES','Maiorca':'Palma|ES','Palma di Maiorca':'Palma|ES','Cordova':'Córdoba|ES','Toledo':'Toledo|ES','Bilbao':'Bilbao|ES',
+'Lisbona':'Lisbon|PT','Oporto':'Porto|PT','Bruxelles':'Brussels|BE','Bruges':'Brugge|BE','Gand':'Gent|BE','Anversa':'Antwerpen|BE','L\'Aia':'The Hague|NL','Aia':'The Hague|NL',
+'Berlino':'Berlin|DE','Monaco di Baviera':'Munich|DE','Amburgo':'Hamburg|DE','Colonia':'Köln|DE','Francoforte':'Frankfurt am Main|DE','Norimberga':'Nürnberg|DE','Dresda':'Dresden|DE','Lipsia':'Leipzig|DE','Stoccarda':'Stuttgart|DE',
+'Vienna':'Vienna|AT','Salisburgo':'Salzburg|AT','Innsbruck':'Innsbruck|AT','Zurigo':'Zürich|CH','Ginevra':'Genève|CH','Basilea':'Basel|CH','Berna':'Bern|CH','Lucerna':'Luzern|CH',
+'Praga':'Prague|CZ','Budapest':'Budapest|HU','Cracovia':'Kraków|PL','Varsavia':'Warsaw|PL','Danzica':'Gdańsk|PL','Breslavia':'Wrocław|PL',
+'Copenaghen':'Copenhagen|DK','Stoccolma':'Stockholm|SE','Oslo':'Oslo|NO','Helsinki':'Helsinki|FI','Reykjavik':'Reykjavík|IS','Tallinn':'Tallinn|EE','Riga':'Riga|LV','Vilnius':'Vilnius|LT',
+'Atene':'Athens|GR','Salonicco':'Thessaloníki|GR','Dubrovnik':'Dubrovnik|HR','Spalato':'Split|HR','Zagabria':'Zagreb|HR','Lubiana':'Ljubljana|SI','Belgrado':'Belgrade|RS','Bucarest':'Bucharest|RO','Sofia':'Sofia|BG',
+'La Valletta':'Valletta|MT','Istanbul':'Istanbul|TR','Mosca':'Moscow|RU','San Pietroburgo':'Saint Petersburg|RU','Dublino':'Dublin|IE',
+'Roma':'Rome|IT','Firenze':'Florence|IT','Venezia':'Venice|IT','Milano':'Milan|IT','Napoli':'Naples|IT','Torino':'Turin|IT','Genova':'Genoa|IT','Padova':'Padova|IT','Siracusa':'Siracusa|IT','Mantova':'Mantova|IT',
+'New York':'New York City|US','Marrakech':'Marrakesh|MA','Il Cairo':'Cairo|EG','Gerusalemme':'Jerusalem|IL','Tokyo':'Tokyo|JP','Pechino':'Beijing|CN','Città del Messico':'Mexico City|MX','Nuova Delhi':'New Delhi|IN','Città del Capo':'Cape Town|ZA','L\'Avana':'Havana|CU','Avana':'Havana|CU'};
+const paese=(()=>{let d=null;try{d=new Intl.DisplayNames(['it'],{type:'region'})}catch(e){}return cc=>{try{return d?d.of(cc):cc}catch(e){return cc}}})();
+const fold=x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[’']/g,"'");
+const EUR=new Set('AD AL AT BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GB GI GR HR HU IE IS IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM VA XK'.split(' '));
+let CITY=[],IDX={};
+const fmtP=p=>p>=1e6?(p/1e6).toLocaleString('it-IT',{maximumFractionDigits:1})+' mln ab.':p>=1e3?Math.round(p/1e3).toLocaleString('it-IT')+' mila ab.':p+' ab.';
+const label=c=>(c.it||c.n);
+const cdesc=c=>[c.it&&c.it!==c.n?c.n:'',c.st||'',paese(c.cc),c.p?fmtP(c.p):''].filter(Boolean).join(' · ');
+function combo(inp,ul,hint,ccf){
+  const o={chosen:null,act:-1,shown:[]};
+  const close=()=>{ul.hidden=true;inp.setAttribute('aria-expanded','false');o.act=-1};
+  o.pick=c=>{o.chosen=c;inp.value=label(c);hint.textContent=cdesc(c);close()};
+  o.clear=()=>{o.chosen=null;inp.value='';hint.textContent='';close()};
+  let timer=0,seq=0;
+  const show=list=>{o.shown=list.slice(0,8);
+    ul.innerHTML=o.shown.length?o.shown.map((c,j)=>`<li role="option" id="${inp.id}o${j}" data-j="${j}"><b>${esc(label(c))}</b><span>${esc(cdesc(c))}</span></li>`).join(''):'<li class="none">Nessuna città trovata</li>';
+    ul.hidden=false;inp.setAttribute('aria-expanded','true');o.act=-1;
+    ul.querySelectorAll('li[data-j]').forEach(li=>li.onmousedown=e=>{e.preventDefault();o.pick(o.shown[+li.dataset.j])})};
+  o.suggest=()=>{
+    const raw=inp.value.trim(),v=fold(raw);if(v.length<2){close();return}
+    const cc=ccf?ccf():'';clearTimeout(timer);const my=++seq;
+    timer=setTimeout(async()=>{
+      try{const list=await remoteCities(raw,cc);if(my===seq)show(list)}
+      catch(e){await loadLocal();if(my!==seq)return;const pre=[],mid=[];
+        for(const c of CITY){if(cc&&c.cc!==cc)continue;let m=0;for(const k of c.k){if(k.startsWith(v)){m=2;break}if(m<1&&v.length>2&&k.includes(v))m=1}if(m===2)pre.push(c);else if(m===1)mid.push(c)}
+        const w=c=>c.p*(EUR.has(c.cc)?5:1),by=(a,b)=>(b.it?1:0)-(a.it?1:0)||w(b)-w(a);show(pre.sort(by).concat(mid.sort(by)))}
+    },250)};
+  inp.oninput=()=>{o.chosen=null;hint.textContent='';o.suggest()};
+  inp.onfocus=()=>{if(!o.chosen)o.suggest()};
+  inp.onblur=()=>setTimeout(close,120);
+  inp.onkeydown=e=>{const L=ul.querySelectorAll('li[data-j]');if(ul.hidden||!L.length)return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();o.act=(o.act+(e.key==='ArrowDown'?1:-1)+L.length)%L.length;L.forEach((l,j)=>l.classList.toggle('on',j===o.act));inp.setAttribute('aria-activedescendant',inp.id+'o'+o.act)}
+    else if(e.key==='Enter'){e.preventDefault();o.pick(o.shown[o.act<0?0:o.act])}else if(e.key==='Escape')close()};
+  return o;
+}
+const WK=combo($('#ci'),$('#cl'),$('#cs'));
+const VS=combo($('#vs'),$('#vsl'),$('#vsh'),()=>$('#vc').value),VE=combo($('#ve'),$('#vel'),$('#veh'),()=>$('#vc').value);
+const ITF={};for(const[k,v]of Object.entries(IT))ITF[fold(k)]=[k,...v.split('|')];
+async function remoteCities(q,cc){
+  const f=fold(q),alias=ITF[f],qq=alias?alias[1]:q;
+  const r=await fetch('https://photon.komoot.io/api/?limit=15&layer=city&q='+encodeURIComponent(qq));if(!r.ok)throw 0;
+  const j=await r.json(),seen=new Set(),out=[];
+  for(const ft of j.features||[]){const p=ft.properties||{},g=ft.geometry&&ft.geometry.coordinates;if(!p.name||!g||!p.countrycode)continue;
+    const c={n:p.name,cc:p.countrycode.toUpperCase(),lat:+g[1].toFixed(5),lng:+g[0].toFixed(5),p:0,st:p.state&&p.state!==p.name?p.state:'',it:''};
+    if(cc&&c.cc!==cc)continue;const key=c.n+'|'+c.cc+'|'+c.st;if(seen.has(key))continue;seen.add(key);
+    if(alias&&fold(c.n)===fold(alias[1])&&c.cc===alias[2])c.it=alias[0];out.push(c)}
+  out.sort((a,b)=>(b.it?1:0)-(a.it?1:0)||(EUR.has(b.cc)?1:0)-(EUR.has(a.cc)?1:0));
+  return out;
+}
+let localP=null;
+function loadLocal(){return localP=localP||fetch('cities.txt').then(r=>{if(!r.ok)throw 0;return r.text()}).then(txt=>{
+  CITY=txt.split('\n').map(l=>{const[n,alt,cc,p,lat,lng]=l.split('\t');const c={n,alt,cc,p:+p,lat:+lat,lng:+lng,it:''};c.k=[fold(n)];if(alt)c.k.push(fold(alt));const key=n+'|'+cc;(IDX[key]=IDX[key]||[]).push(c);return c});
+  for(const[itn,v]of Object.entries(IT)){const l=IDX[v];if(l){const c=l.sort((a,b)=>b.p-a.p)[0];c.it=itn;c.k.unshift(fold(itn))}}}).catch(()=>{})}
+const ISO='AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FO FR GA GB GD GE GH GI GL GM GN GQ GR GT GW GY HK HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KM KN KP KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MK ML MM MN MO MR MT MU MV MW MX MY MZ NA NE NG NI NL NO NP NZ OM PA PE PG PH PK PL PR PS PT PY QA RE RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TW TZ UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW'.split(' ');
+$('#vc').innerHTML='<option value="">Scegli un paese…</option>'+ISO.map(cc=>[cc,paese(cc)]).sort((a,b)=>a[1].localeCompare(b[1],'it')).map(([cc,n])=>`<option value="${esc(cc)}">${esc(n)}</option>`).join('');
+$('#ci').disabled=false;$('#ci').placeholder='Scrivi una città, es. Londra';
+WK.pick({n:'London',it:'Londra',cc:'GB',lat:51.50853,lng:-0.12574,p:0,st:'Inghilterra'});
+$('#vc').onchange=()=>{const cc=$('#vc').value;[VS,VE].forEach(o=>{if(o.chosen&&o.chosen.cc!==cc)o.clear()});['#vs','#ve'].forEach(id=>{$(id).disabled=!cc;$(id).placeholder=cc?'Scrivi una città':'Prima scegli il paese'})};
+function dates(fr,to,dy,max){$(fr).onchange=e=>{if(e.target.value){const x=new Date(e.target.value);x.setDate(x.getDate()+(+$(dy).value||3)-1);$(to).value=x.toISOString().slice(0,10)}};
+  $(to).onchange=()=>{if($(fr).value&&$(to).value){const n=Math.round((new Date($(to).value)-new Date($(fr).value))/864e5)+1;if(n>=1&&n<=max)$(dy).value=n}}}
+dates('#fr','#to','#dy',7);dates('#vfr','#vto','#vd',21);
+
+const RULES=`Sei un esperto pianificatore di city break. Rispondi SOLO con JSON valido, senza testo prima o dopo.
+Regole:
+- Includi SOLO i punti di interesse principali che qualsiasi turista vorrebbe vedere: monumenti, musei famosi, quartieri iconici, panorami, parchi, luoghi storici.
+- NON suggerire ristoranti, mercati gastronomici, cibo o bevande. Se serve una pausa scrivi solo "Pausa" senza consigli.
+- Raggruppa le tappe per zona geografica, un giorno = una o due zone vicine, in ordine di percorso logico.
+- Metti i luoghi più affollati all'apertura, i panorami al tramonto quando ha senso. Rispetta i giorni di chiusura abituali se conosci le date.
+- Adatta primo e ultimo giorno agli orari di arrivo e partenza.
+- Indica come spostarsi tra le tappe (a piedi con minuti, oppure metro con linea e fermata).
+- Per OGNI luogo indica lat e lng precise (gradi decimali, 5 decimali) dell'ingresso principale.
+- In "others" elenca 8-12 altri POI notevoli della città NON inseriti nel programma (anche poco fuori centro), con zona.
+- Lingua italiana.
+Schema JSON:
+{"city":"","title":"","intro":"1-2 frasi","days":[{"label":"Giorno 1","theme":"zone del giorno","stops":[{"time":"9:30","name":"","duration":"1h30","why":"una frase","transit":"come arrivarci dalla tappa precedente","lat":0,"lng":0}]}],"others":[{"name":"","area":"zona","duration":"1h","why":"una frase","lat":0,"lng":0}],"book_ahead":["cosa prenotare e perché"],"passes":["pass o biglietti trasporti utili, solo se convenienti"],"if_rain":["alternative al coperto"]}`;
+
+function rulesTour(nat,move){return `Sei un esperto pianificatore di viaggi a tappe. Rispondi SOLO con JSON valido, senza testo prima o dopo.
+Regole:
+- Costruisci un tour a tappe: una sequenza logica di basi (solo il nome della località dove dormire, niente hotel) da 2-4 notti ciascuna, senza tornare indietro inutilmente, rispettando partenza e arrivo indicati.
+- Ogni giorno include i punti di interesse principali che qualsiasi turista vorrebbe vedere: monumenti, musei famosi, centri storici, borghi celebri, quartieri iconici, panorami, luoghi storici${nat?', e anche natura: spiagge, parchi naturali, laghi, coste e brevi escursioni panoramiche':'. Niente spiagge o escursioni nella natura'}.
+- Nei giorni di trasferimento tra basi inserisci tappe interessanti lungo il percorso.
+- NON suggerire ristoranti, cibo, bevande né hotel specifici.
+- Mezzo di trasporto principale: ${move==='auto'?'auto a noleggio':'treno e mezzi pubblici (scegli basi ben collegate)'}. Nel campo transit indica brevemente come arrivare alla tappa (a piedi, in auto con minuti, treno).
+- In ogni giorno ordina le tappe in un percorso logico, con orari realistici.
+- Per OGNI luogo e base indica lat e lng precise (gradi decimali, 5 decimali).
+- In "others" elenca 8-15 altri POI notevoli della zona NON inseriti nel programma, con la località in "area".
+- Lingua italiana. Testi brevi: una frase per "why".
+Schema JSON:
+{"kind":"tour","city":"nome breve del tour, es. Andalusia","title":"","intro":"1-2 frasi","stages":[{"name":"","nights":3,"why":"una frase","lat":0,"lng":0}],"days":[{"label":"Giorno 1","base":"località dove si dorme","theme":"zone del giorno","stops":[{"time":"9:30","name":"","duration":"1h30","why":"","transit":"","lat":0,"lng":0}]}],"others":[{"name":"","area":"","duration":"","why":"","lat":0,"lng":0}],"book_ahead":["cosa prenotare e perché"],"passes":["pass o biglietti utili, solo se convenienti"],"if_rain":["alternative al coperto"]}`}
+function promptTour(v){return `${rulesTour(v.nat,v.move)}
+
+Paese: ${v.country}
+Zona: ${v.zone||'scegli tu le zone più belle e famose del paese'}
+Partenza: ${v.start||"scegli tu (città con aeroporto comodo dall'Italia)"}
+Arrivo: ${v.end||'scegli tu (può coincidere con la partenza)'}
+Giorni: ${v.days} (notti: ${v.days-1})
+Date: ${v.from?`${v.from} → ${v.to||'?'}`:'non indicate'}
+Ritmo: ${v.pace}
+Preferenze: ${v.extra||'nessuna'}`}
+function prompt(c,o){
+  return `${RULES}
+
+Città: ${c.city} (${c.country})
+Giorni: ${c.days}
+Date: ${c.from?`${c.from} → ${c.to||'?'}`:'non indicate'}
+Ritmo: ${o.pace}
+Arrivo primo giorno: ${o.arr||'giornata piena'}
+Partenza ultimo giorno: ${o.dep||'giornata piena'}
+Preferenze: ${o.extra||'nessuna'}`;
+}
+function parse(t){const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('risposta non valida');return JSON.parse(t.slice(a,b+1))}
+
+const API={key:()=>{try{return localStorage.getItem('wfp-key')||''}catch(e){return''}},model:()=>{try{return localStorage.getItem('wfp-model')||'claude-sonnet-5-5'}catch(e){return'claude-sonnet-5-5'}}};
+async function callClaude(prompt,{maxTokens=32000,onText}={}){
+  const key=API.key();if(!key)throw {code:'nokey'};
+  let res;
+  try{res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:API.model(),max_tokens:maxTokens,stream:true,messages:[{role:'user',content:prompt}]})})}catch(e){throw {code:'net'}}
+  if(!res.ok){let m='';try{const j=await res.json();m=j.error&&j.error.message||''}catch(e){}
+    throw {code:res.status===401||res.status===403?'auth':res.status===429?'rate_limited':res.status===529||res.status>=500?'overloaded':'api',message:m}}
+  const rd=res.body.getReader(),dec=new TextDecoder();let buf='',text='',stop='';
+  for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});
+    let n;while((n=buf.indexOf('\n\n'))>=0){const chunk=buf.slice(0,n);buf=buf.slice(n+2);
+      for(const line of chunk.split('\n')){if(!line.startsWith('data:'))continue;let ev;try{ev=JSON.parse(line.slice(5))}catch(e){continue}
+        if(ev.type==='content_block_delta'&&ev.delta&&ev.delta.type==='text_delta'){text+=ev.delta.text;onText&&onText(text)}
+        else if(ev.type==='message_delta'&&ev.delta&&ev.delta.stop_reason)stop=ev.delta.stop_reason;
+        else if(ev.type==='error')throw {code:ev.error&&ev.error.type==='overloaded_error'?'overloaded':'api',message:ev.error&&ev.error.message}}}}
+  if(stop==='max_tokens')throw {code:'trunc'};
+  return text;
+}
+async function ask(p,status){
+  status.textContent='Contatto Claude…';
+  const t=await callClaude(p,{onText:x=>{status.textContent=`Sto scrivendo l'itinerario… (${x.length} caratteri)`}});
+  return parse(t);
+}
+
+const COL=['#1f47c9','#ff5a3c','#0e9f8e','#9b3ad6','#d98a00','#d6336c','#2a8fd6'];
+const hist={};let obs=[];
+const ok=p=>p&&isFinite(+p.lat)&&isFinite(+p.lng)&&+p.lat!==0;
+const gm=(p,city)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(ok(p)?`${p.lat},${p.lng}`:`${p.name}, ${city}`);
+const q=(p,city)=>ok(p)?`${p.lat},${p.lng}`:`${p.name}, ${city}`;
+function route(t,stops,mode){const a=stops.map(p=>q(p,t.city));if(!a.length)return '';if(a.length===1)return gm(stops[0],t.city);
+  return 'https://www.google.com/maps/dir/?api=1&travelmode='+(mode||'walking')+'&origin='+encodeURIComponent(a[0])+'&destination='+encodeURIComponent(a[a.length-1])+(a.length>2?'&waypoints='+encodeURIComponent(a.slice(1,-1).slice(0,9).join('|')):'')}
+function norm(t){t.days=t.days||[];t.days.forEach(d=>d.stops=d.stops||[]);t.others=t.others||[];if(t.if_time&&!t.others.length)t.others=t.if_time.map(n=>({name:n}));delete t.if_time;return t}
+function list(title,arr){return arr&&arr.length?`<div class="box"><h4>${esc(title)}</h4><ul>${arr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+function mut(i,fn){(hist[i]=hist[i]||[]).push(JSON.stringify(trips[i]));if(hist[i].length>30)hist[i].shift();fn(trips[i]);saveTrip(trips[i]);render()}
+function dayOpts(t,cur,withOther){return `<option value="">Sposta in…</option>`+t.days.map((d,j)=>j===cur?'':`<option value="${j}">${esc(d.label||'Giorno '+(j+1))}</option>`).join('')+(withOther?`<option value="o">Altro (togli dal programma)</option>`:'')}
+function stopHtml(t,d,s,k){return `<li class="stop"><input class="tin" value="${esc(s.time)}" aria-label="Orario" data-k="${k}" placeholder="--:--"><div>
+  <span class="num" style="background:${COL[d%COL.length]}">${k+1}</span><b>${esc(s.name)}</b>${s.duration?`<span class="dur">· ${esc(s.duration)}</span>`:''}
+  ${s.why?`<p>${esc(s.why)}</p>`:''}${s.transit?`<p class="tr">↳ ${esc(s.transit)}</p>`:''}
+  <div class="ed"><button class="sm up" data-k="${k}" aria-label="Sposta su" ${k?'':'disabled'}>↑</button><button class="sm dn" data-k="${k}" aria-label="Sposta giù">↓</button>
+  <select class="mv" data-k="${k}" aria-label="Sposta in un altro giorno">${dayOpts(t,d,true)}</select>
+  <a class="sm lk" href="${esc(gm(s,t.city))}" target="_blank" rel="noopener">Mappa ↗</a>
+  <button class="sm del" data-k="${k}" aria-label="Elimina">Elimina</button></div></div></li>`}
+function otherHtml(t,o,k){return `<li class="stop"><span class="ring"></span><div><b>${esc(o.name)}</b>${o.area?`<span class="dur">· ${esc(o.area)}</span>`:''}${o.duration?`<span class="dur">· ${esc(o.duration)}</span>`:''}
+  ${o.why?`<p>${esc(o.why)}</p>`:''}
+  <div class="ed"><select class="add" data-k="${k}" aria-label="Aggiungi al programma"><option value="">Aggiungi a…</option>${t.days.map((d,j)=>`<option value="${j}">${esc(d.label||'Giorno '+(j+1))}</option>`).join('')}</select>
+  <a class="sm lk" href="${esc(gm(o,t.city))}" target="_blank" rel="noopener">Mappa ↗</a><button class="sm odel" data-k="${k}">Elimina</button></div></div></li>`}
+function render(){
+  maps.forEach(m=>{lastView[m._key]={c:m.getCenter(),z:m.getZoom()};m.remove()});maps=[];
+  const out=$('#out');
+  if(!trips.length){out.innerHTML='<p class="empty">Il tuo itinerario apparirà qui.</p>';return}
+  out.innerHTML=trips.map((t,i)=>{
+    norm(t);let d=sel[i]??0;if(d!=='o'&&!t.days[d])d=0;
+    const day=d==='o'?null:t.days[d]||{stops:[]};
+    return `<article class="trip" data-i="${i}">
+    <header><div><span class="stamp">${esc(t.city)}</span><h2>${esc(t.title||t.city)}</h2><p class="intro">${esc(t.intro)}</p></div>
+      <div class="actions" style="margin:0">${hist[i]&&hist[i].length?'<button class="ghost un">Annulla modifica</button>':''}<button class="ghost mp">Mappa a schermo intero ↗</button><button class="ghost cp">Copia testo</button><button class="ghost rm" title="Chiude la scheda, resta nei salvati">Chiudi</button></div></header>
+    ${t.kind==='tour'&&t.stages&&t.stages.length?`<div class="stages">${t.stages.map((g,j)=>`<span class="stg" title="${esc(g.why)}"><b>${j+1}. ${esc(g.name)}</b> <small>${g.nights?esc(g.nights)+(+g.nights===1?' notte':' notti'):''}</small></span>`).join('<span class="arr">→</span>')}<a class="sm lk" href="${esc(route(t,t.stages,'driving'))}" target="_blank" rel="noopener">Tour intero in Google Maps ↗</a></div>`:''}
+    <div class="tabs" role="tablist">${t.days.map((x,j)=>`<button role="tab" aria-selected="${j===d}" data-d="${j}"><i class="dot" style="background:${COL[j%COL.length]}"></i>${esc(x.label||'Giorno '+(j+1))} <small>${x.stops.length}</small>${x.base?`<span class="bs">${esc(x.base)}</span>`:''}</button>`).join('')}<button role="tab" aria-selected="${d==='o'}" data-d="o"><i class="dot ringdot"></i>Altro <small>${t.others.length}</small></button></div>
+    <div class="gmap">${day&&day.stops.length?`<a class="primary gbtn" href="${esc(route(t,day.stops,t.kind==='tour'&&t.move==='auto'?'driving':'walking'))}" target="_blank" rel="noopener">Apri il percorso di ${esc(day.label||'questo giorno')} in Google Maps ↗</a>`:''}${!day&&t.others.length?`<a class="primary gbtn" href="${esc('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('attrazioni '+t.city))}" target="_blank" rel="noopener">Apri ${esc(t.city)} in Google Maps ↗</a>`:''}</div>
+    <div class="lmap" role="region" aria-label="Mappa dei luoghi"></div>
+    <p class="leg">${d==='o'?'Cerchi vuoti: altri luoghi non in programma. Tocca un segnaposto per i dettagli.':'Numeri: tappe del giorno selezionato; i puntini piccoli sono gli altri giorni. Tocca un segnaposto per i dettagli.'}</p>
+    <div class="day">${day?`<h3>${esc(day.theme)}</h3>${day.base?`<p class="tr" style="margin:0 0 6px">Notte a ${esc(day.base)}</p>`:''}<ol class="stops">${day.stops.map((s,k)=>stopHtml(t,d,s,k)).join('')||'<li class="empty">Nessuna tappa: aggiungine dal tab Altro.</li>'}</ol>`
+      :`<h3>Altri luoghi da vedere</h3><ol class="stops">${t.others.map((o,k)=>otherHtml(t,o,k)).join('')||'<li class="empty">Nessun altro luogo.</li>'}</ol>
+      <form class="newpoi"><input placeholder="Aggiungi un luogo a mano" aria-label="Nuovo luogo"><button class="primary">Aggiungi</button></form>`}</div>
+    <div class="extras">${list('Da prenotare in anticipo',t.book_ahead)}${list('Pass e trasporti',t.passes)}${list('Se piove',t.if_rain)}</div>
+    <form class="refine"><input placeholder="Chiedi all'agente: es. riorganizza gli orari del giorno 2" aria-label="Richiesta di modifica"><button class="primary">Chiedi</button><span class="status rs" aria-live="polite"></span></form>
+    </article>`}).join('');
+  out.querySelectorAll('.trip').forEach(el=>{
+    const i=+el.dataset.i,t=trips[i],dd=sel[i]??0,d=dd==='o'?'o':(t.days[dd]?dd:0);
+    el.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{sel[i]=b.dataset.d==='o'?'o':+b.dataset.d;render()});
+    el.querySelector('.rm').onclick=()=>{trips.splice(i,1);sel={};render()};
+    const un=el.querySelector('.un');if(un)un.onclick=()=>{trips[i]=JSON.parse(hist[i].pop());saveTrip(trips[i]);render()};
+    el.querySelector('.mp').onclick=()=>{const u=URL.createObjectURL(new Blob([mapHtml(t)],{type:'text/html'}));const w=window.open(u,'_blank');if(!w)location.href=u};
+    el.querySelector('.cp').onclick=async e=>{try{await navigator.clipboard.writeText(toText(t));e.target.textContent='Copiato'}catch(err){e.target.textContent='Copia non riuscita'}};
+    const S=()=>t.days[d].stops;
+    el.querySelectorAll('.tin').forEach(x=>x.onchange=()=>mut(i,()=>{S()[+x.dataset.k].time=x.value.trim()}));
+    el.querySelectorAll('.up').forEach(x=>x.onclick=()=>mut(i,()=>{const a=S(),k=+x.dataset.k;[a[k-1],a[k]]=[a[k],a[k-1]]}));
+    el.querySelectorAll('.dn').forEach(x=>x.onclick=()=>mut(i,()=>{const a=S(),k=+x.dataset.k;if(k<a.length-1)[a[k+1],a[k]]=[a[k],a[k+1]]}));
+    el.querySelectorAll('.mv').forEach(x=>x.onchange=()=>{if(!x.value)return;mut(i,t2=>{const s=t2.days[d].stops.splice(+x.dataset.k,1)[0];if(x.value==='o'){t2.others.unshift({name:s.name,duration:s.duration,why:s.why,lat:s.lat,lng:s.lng})}else{s.transit='';t2.days[+x.value].stops.push(s)}})});
+    el.querySelectorAll('.del').forEach(x=>x.onclick=()=>mut(i,t2=>{t2.days[d].stops.splice(+x.dataset.k,1)}));
+    el.querySelectorAll('.add').forEach(x=>x.onchange=()=>{if(!x.value)return;mut(i,t2=>{const o=t2.others.splice(+x.dataset.k,1)[0];t2.days[+x.value].stops.push({time:'',name:o.name,duration:o.duration,why:o.why,transit:'',lat:o.lat,lng:o.lng})})});
+    el.querySelectorAll('.odel').forEach(x=>x.onclick=()=>mut(i,t2=>{t2.others.splice(+x.dataset.k,1)}));
+    const np=el.querySelector('.newpoi');if(np)np.onsubmit=e=>{e.preventDefault();const v=np.querySelector('input').value.trim();if(v)mut(i,t2=>{t2.others.unshift({name:v,why:'Aggiunto da te'})})};
+    el.querySelector('.refine').onsubmit=async e=>{e.preventDefault();const inp=e.target.querySelector('input'),st=e.target.querySelector('.rs'),btn=e.target.querySelector('button');if(!inp.value.trim())return;btn.disabled=true;
+      try{const n=await ask(`${t.kind==='tour'?rulesTour(t.nat!==false,t.move):RULES}\n\nEcco l'itinerario attuale in JSON (l'utente può averlo modificato a mano: mantieni le sue scelte di luoghi e giorni salvo richiesta contraria; completa lat/lng e campi mancanti):\n${JSON.stringify(t)}\n\nApplica questa richiesta e restituisci l'itinerario completo aggiornato: ${inp.value}`,st);mut(i,()=>{trips[i]=Object.assign(norm(n),{kind:t.kind,nat:t.nat,move:t.move,city:t.city})})}catch(err){st.textContent=msg(err);btn.disabled=false}};
+    initMap(el.querySelector('.lmap'),t,d,i);
+  });
+}
+let maps=[],lastView={};
+function pop(p,extra,city){const d=document.createElement('div');const b=document.createElement('b');b.textContent=p.name;d.append(b);
+  const x=[extra,p.time,p.duration].filter(Boolean).join(' · ');if(x){const e=document.createElement('div');e.textContent=x;d.append(e)}
+  if(p.why){const e=document.createElement('div');e.textContent=p.why;d.append(e)}
+  const a=document.createElement('a');a.href=gm(p,city);a.target='_blank';a.rel='noopener';a.textContent='Apri in Google Maps';d.append(a);return d}
+const icon=(cls,html,sz,bg)=>L.divIcon({className:'',html:`<div class="pin ${cls}"${bg?` style="background:${bg}"`:''}>${html}</div>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]});
+function initMap(box,t,d,i){
+  if(!window.L){box.innerHTML='<p class="empty">Mappa non disponibile: controlla la connessione.</p>';return}
+  const m=L.map(box,{scrollWheelZoom:false});m._key=`${i}|${t.city}|${d}`;maps.push(m);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:20,attribution:'© OpenStreetMap contributors © CARTO'}).addTo(m);
+  const focus=[],all=[];
+  t.days.forEach((x,j)=>{const c=COL[j%COL.length],h=j===d,pts=[];
+    x.stops.forEach((s,k)=>{if(!ok(s))return;const ll=[+s.lat,+s.lng];pts.push(ll);all.push(ll);if(h)focus.push(ll);
+      L.marker(ll,{icon:h?icon('',k+1,26,c):icon('f','',12,c),zIndexOffset:h?1000:0}).bindPopup(pop(s,x.label,t.city)).addTo(m)});
+    if(pts.length>1)L.polyline(pts,{color:c,weight:h?4:2,opacity:h?.85:.3,dashArray:h?null:'4 6'}).addTo(m)});
+  t.others.forEach(o=>{if(!ok(o))return;const ll=[+o.lat,+o.lng];all.push(ll);if(d==='o')focus.push(ll);
+    L.marker(ll,{icon:icon('o','',18),opacity:d==='o'?1:.5}).bindPopup(pop(o,o.area||'Altro',t.city)).addTo(m)});
+  (t.stages||[]).forEach((g,j)=>{if(!ok(g))return;const ll=[+g.lat,+g.lng];all.push(ll);
+    L.marker(ll,{icon:icon('s',j+1,22)}).bindPopup(pop(g,g.nights?g.nights+' notti':'Base',t.city)).addTo(m)});
+  const v=lastView[m._key];
+  if(v)m.setView(v.c,v.z);else if(focus.length)m.fitBounds(focus,{padding:[40,40],maxZoom:16});else if(all.length)m.fitBounds(all,{padding:[40,40],maxZoom:15});else m.setView([45,10],4);
+  m.on('focus',()=>m.scrollWheelZoom.enable());m.on('blur',()=>m.scrollWheelZoom.disable());
+}
+function mapHtml(t){
+  const data=JSON.stringify({city:t.city,title:t.title||t.city,days:t.days,others:t.others,stages:t.stages||[],col:COL}).replace(/</g,'\\u003c');
+  return `<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mappa – ${esc(t.title||t.city)}</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:#0f1830;display:grid;grid-template-columns:340px 1fr;height:100vh}
+aside{overflow:auto;border-right:1px solid #dfe3ee;background:#f7f8fc}h1{font-size:22px;line-height:1.1;margin:16px 16px 4px}
+.f{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px}.f button{border:1.5px solid #dfe3ee;background:#fff;border-radius:9px;padding:7px 11px;font:600 14px system-ui;cursor:pointer}
+.f button.on{background:#1f47c9;border-color:#1f47c9;color:#fff}
+ol{list-style:none;margin:0;padding:0 16px 20px}li{padding:9px 0;border-top:1px dashed #dfe3ee;cursor:pointer}li b{font-size:15px}li small{color:#55607a;display:block}
+h2{font-size:15px;margin:14px 16px 4px;color:#55607a}
+#map{height:100vh}.pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font:700 12px system-ui;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.pin.o{background:#fff;border:3px solid #55607a;width:18px;height:18px}.pin.s{border-radius:6px;background:#0f1830;width:22px;height:22px}
+.leaflet-popup-content b{font-size:15px}.leaflet-popup-content a{display:inline-block;margin-top:6px}
+@media(max-width:760px){body{grid-template-columns:1fr;grid-template-rows:auto 60vh;height:auto}aside{max-height:none;border:0;order:2}#map{height:60vh}}
+</style></head><body>
+<aside><h1></h1><div class="f" id="f"></div><div id="l"></div></aside><div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"><\/script>
+<script>
+const D=${data};
+document.querySelector('h1').textContent=D.title;
+const ok=p=>p&&isFinite(+p.lat)&&isFinite(+p.lng)&&+p.lat!==0;
+const gm=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(ok(p)?p.lat+','+p.lng:p.name+', '+D.city);
+const map=L.map('map');L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:20,attribution:'© OpenStreetMap contributors © CARTO'}).addTo(map);
+function pop(p,extra){const d=document.createElement('div');const b=document.createElement('b');b.textContent=p.name;d.append(b);
+  const s=[extra,p.time,p.duration].filter(Boolean).join(' · ');if(s){const x=document.createElement('div');x.textContent=s;d.append(x)}
+  if(p.why){const x=document.createElement('div');x.textContent=p.why;d.append(x)}
+  const a=document.createElement('a');a.href=gm(p);a.target='_blank';a.textContent='Apri in Google Maps';d.append(a);return d}
+const groups=[],all=[];
+D.days.forEach((d,j)=>{const g=L.layerGroup(),c=D.col[j%D.col.length],pts=[];
+  d.stops.forEach((s,k)=>{if(!ok(s))return;const ll=[+s.lat,+s.lng];pts.push(ll);all.push(ll);
+    const m=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="pin" style="background:'+c+'">'+(k+1)+'</div>',iconSize:[26,26],iconAnchor:[13,13]})}).bindPopup(pop(s,d.label));m.addTo(g);s._m=m});
+  if(pts.length>1)L.polyline(pts,{color:c,weight:4,opacity:.8}).addTo(g);groups.push({name:d.label||('Giorno '+(j+1)),g,c,d})});
+const og=L.layerGroup();D.others.forEach(o=>{if(!ok(o))return;const ll=[+o.lat,+o.lng];all.push(ll);o._m=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="pin o"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).bindPopup(pop(o,o.area||'Altro')).addTo(og)});
+const sg=L.layerGroup();D.stages.forEach((s,j)=>{if(!ok(s))return;L.marker([+s.lat,+s.lng],{icon:L.divIcon({className:'',html:'<div class="pin s">'+(j+1)+'</div>',iconSize:[22,22],iconAnchor:[11,11]})}).bindPopup(pop(s,s.nights?s.nights+' notti':'Base')).addTo(sg)});
+let cur='all';
+function show(v){cur=v;groups.forEach((x,j)=>{(v==='all'||v===j)?x.g.addTo(map):map.removeLayer(x.g)});(v==='all'||v==='o')?og.addTo(map):map.removeLayer(og);(v==='all')?sg.addTo(map):map.removeLayer(sg);
+  document.querySelectorAll('#f button').forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));
+  const pts=v==='all'?all:v==='o'?D.others.filter(ok).map(o=>[+o.lat,+o.lng]):groups[v].d.stops.filter(ok).map(s=>[+s.lat,+s.lng]);
+  if(pts.length)map.fitBounds(pts,{padding:[40,40],maxZoom:16});list(v)}
+function list(v){const l=document.getElementById('l');l.textContent='';
+  const sec=(title,items,extra)=>{if(!items.length)return;const h=document.createElement('h2');h.textContent=title;l.append(h);const ol=document.createElement('ol');
+    items.forEach((p,k)=>{const li=document.createElement('li');const b=document.createElement('b');b.textContent=(extra?'':(k+1)+'. ')+p.name;li.append(b);
+      const sm=document.createElement('small');sm.textContent=[p.time,p.duration,p.area].filter(Boolean).join(' · ');li.append(sm);
+      li.onclick=()=>{if(p._m){map.setView(p._m.getLatLng(),16);p._m.openPopup()}};ol.append(li)});l.append(ol)};
+  if(v==='all'){groups.forEach(x=>sec(x.name+(x.d.base?' · '+x.d.base:''),x.d.stops));sec('Altro',D.others,1)}
+  else if(v==='o')sec('Altro',D.others,1);else sec(groups[v].name+(groups[v].d.base?' · '+groups[v].d.base:''),groups[v].d.stops)}
+const f=document.getElementById('f');
+[['all','Tutto'],...groups.map((x,j)=>[j,x.name]),['o','Altro']].forEach(([v,n])=>{const b=document.createElement('button');b.dataset.v=String(v);b.textContent=n;b.onclick=()=>show(v);f.append(b)});
+if(all.length)show('all');else map.setView([45,10],4);
+<\/script></body></html>`;
+}
+function toText(t){let s=`${t.title||t.city}\n${t.intro||''}\n`;if(t.stages&&t.stages.length)s+='\nTappe: '+t.stages.map(g=>`${g.name}${g.nights?' ('+g.nights+' notti)':''}`).join(' → ')+'\n';(t.days||[]).forEach(d=>{s+=`\n${d.label} – ${d.theme||''}${d.base?' · notte a '+d.base:''}\n`;(d.stops||[]).forEach(x=>s+=`  ${x.time}  ${x.name}${x.duration?' ('+x.duration+')':''} – ${x.why||''}${x.transit?'\n         ↳ '+x.transit:''}\n`)});
+  [['Altri luoghi',(t.others||[]).map(o=>o.name)],['Da prenotare',t.book_ahead],['Pass e trasporti',t.passes],['Se piove',t.if_rain]].forEach(([k,a])=>{if(a&&a.length)s+=`\n${k}:\n`+a.map(x=>'  • '+x).join('\n')+'\n'});return s}
+function msg(e){const c=e&&e.code;return c==='nokey'?"Inserisci prima la tua chiave API (pulsante «Chiave API» in alto).":c==='auth'?'Chiave API non valida o senza credito: controllala nelle impostazioni.':c==='rate_limited'?'Troppe richieste, riprova tra un minuto.':c==='overloaded'?'Claude è sovraccarico in questo momento, riprova tra poco.':c==='trunc'?'Il programma è troppo lungo per una sola risposta: prova con meno giorni.':c==='net'?'Connessione non riuscita: controlla internet.':c==='api'?'Errore da Claude: '+(e.message||'richiesta non valida'):'Qualcosa è andato storto, riprova.'}
+let mode='weekend';
+const kindOf=t=>t.kind==='tour'?'tour':'weekend';
+function saveTrip(t){const all=store.get().filter(x=>!(x.city===t.city&&kindOf(x)===kindOf(t)));all.unshift(t);store.set(all);drawSaved()}
+function drawSaved(){const mine=store.get().map((t,i)=>[t,i]).filter(([t])=>kindOf(t)===mode);
+  $('#saved').innerHTML=mine.length?`<span class="note" style="margin:0;align-self:center">Salvati:</span>`+mine.map(([t,i])=>`<span class="chip"><button class="op" data-s="${i}">${esc(t.city)}${t.kind==='tour'&&t.days?' · '+t.days.length+' gg':''}</button><button class="dl" data-s="${i}" aria-label="Elimina ${esc(t.city)} dai salvati">×</button></span>`).join('')+(mine.length>1?`<button class="dl all">Elimina tutti</button>`:''):'';
+  $('#saved').querySelectorAll('.op').forEach(b=>b.onclick=()=>{const t=store.get()[+b.dataset.s];if(t){trips=[norm(t)];sel={};render();$('#out').scrollIntoView({behavior:'smooth'})}});
+  $('#saved').querySelectorAll('.dl').forEach(b=>b.onclick=()=>{
+    if(!b.classList.contains('sure')){$('#saved').querySelectorAll('.sure').forEach(x=>{x.classList.remove('sure');x.textContent=x.classList.contains('all')?'Elimina tutti':'×'});b.classList.add('sure');b.textContent=b.classList.contains('all')?'Confermi? Elimina tutti':'Elimina?';return}
+    const all=store.get();let gone;
+    if(b.classList.contains('all')){gone=all.filter(t=>kindOf(t)===mode);store.set(all.filter(t=>kindOf(t)!==mode))}
+    else{gone=all.splice(+b.dataset.s,1);store.set(all)}
+    trips=trips.filter(x=>!gone.some(g=>g.city===x.city&&kindOf(g)===kindOf(x)));sel={};render();drawSaved()})}
+const TXT={weekend:['Il tuo agente per i weekend fuori porta',"Scegli la città e quanti giorni hai. L'agente prepara un itinerario giorno per giorno con i luoghi che ogni turista vuole vedere, raggruppati per zona. Il cibo non è incluso."],
+  tour:['Il tuo agente per le vacanze a tappe',"Scegli il paese, la zona e quanti giorni hai. L'agente costruisce un tour con le basi dove dormire, i luoghi da vedere ogni giorno e, se vuoi, natura e spiagge. Il cibo non è incluso."]};
+function setMode(m){mode=m;document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
+  $('#f').hidden=m!=='weekend';$('#fv').hidden=m!=='tour';$('#h1').textContent=TXT[m][0];$('#sub').textContent=TXT[m][1];
+  if(trips.some(t=>kindOf(t)!==m)){trips=[];sel={};render()}drawSaved();try{localStorage.setItem('wfp-mode',m)}catch(e){}}
+document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+try{const m=localStorage.getItem('wfp-mode');if(m==='tour')setMode('tour')}catch(e){}
+drawSaved();
+
+$('#f').onsubmit=async e=>{
+  e.preventDefault();
+  const chosen=WK.chosen;if(!chosen){WK.suggest();$('#cs').textContent='Scegli la città dall\'elenco.';$('#ci').focus();return}
+  if(!$('#ci').value.trim())return;
+  const name=chosen?label(chosen):$('#ci').value.trim(),country=chosen?`${chosen.it&&chosen.it!==chosen.n?chosen.n+', ':''}${chosen.st?chosen.st+', ':''}${paese(chosen.cc)}, coordinate ${chosen.lat}, ${chosen.lng}`:'paese non indicato';
+  const c={city:name,country,days:Math.min(7,Math.max(1,+$('#dy').value||3)),from:$('#fr').value,to:$('#to').value};
+  const o={pace:$('#pace').value,arr:$('#arr').value.trim(),dep:$('#dep').value.trim(),extra:$('#extra').value.trim()};
+  const st=$('#st'),go=$('#go');go.disabled=true;
+  try{st.textContent=`Preparo ${c.city}…`;const t=norm(await ask(prompt(c,o),st));t.city=c.city;trips=[t];sel={};saveTrip(t);render();st.textContent='Fatto.';$('#out').scrollIntoView({behavior:'smooth'})}
+  catch(err){st.textContent=msg(err)}
+  go.disabled=false;
+};
+
+$('#fv').onsubmit=async e=>{
+  e.preventDefault();
+  const cc=$('#vc').value;if(!cc){$('#vch').textContent='Scegli il paese.';$('#vc').focus();return}
+  for(const[o,id,h]of[[VS,'#vs','#vsh'],[VE,'#ve','#veh']])if($(id).value.trim()&&!o.chosen){o.suggest();$(h).textContent="Scegli la città dall'elenco, oppure lascia vuoto.";$(id).focus();return}
+  const cd=c=>c?`${label(c)}${c.it&&c.it!==c.n?' ('+c.n+')':''}, coordinate ${c.lat}, ${c.lng}`:'';
+  const v={country:paese(cc),zone:$('#vz').value.trim(),start:cd(VS.chosen),end:cd(VE.chosen),days:Math.min(21,Math.max(4,+$('#vd').value||10)),from:$('#vfr').value,to:$('#vto').value,pace:$('#vp').value,move:$('#vm').value,nat:$('#vn').checked,extra:$('#vx').value.trim()};
+  const st=$('#vst'),go=$('#vgo');go.disabled=true;
+  try{st.textContent='Preparo il tour…';const t=norm(await ask(promptTour(v),st));
+    Object.assign(t,{kind:'tour',nat:v.nat,move:v.move,city:v.zone||t.city||v.country});trips=[t];sel={};saveTrip(t);render();st.textContent='Fatto.';$('#out').scrollIntoView({behavior:'smooth'})}
+  catch(err){st.textContent=msg(err)}
+  go.disabled=false;
+};
+// ---- impostazioni chiave
+const kst=$('#kst');
+function keyState(){const has=!!API.key();$('#setb').classList.toggle('need',!has);$('#setb').textContent=has?'Chiave API ✓':'Collega Claude';$('#key').value=API.key();$('#model').value=API.model()}
+function openSet(v){$('#setp').hidden=!v;$('#setb').setAttribute('aria-expanded',v)}
+$('#setb').onclick=()=>openSet($('#setp').hidden);
+$('#ksave').onclick=()=>{try{localStorage.setItem('wfp-key',$('#key').value.trim());localStorage.setItem('wfp-model',$('#model').value)}catch(e){}keyState();kst.textContent='Salvato.';if(API.key())setTimeout(()=>openSet(false),700)};
+$('#kdel').onclick=()=>{try{localStorage.removeItem('wfp-key')}catch(e){}keyState();kst.textContent='Chiave rimossa da questo browser.'};
+$('#ktest').onclick=async()=>{$('#ksave').onclick();kst.textContent='Provo…';try{await callClaude('Rispondi solo: ok',{maxTokens:5});kst.textContent='Funziona ✓'}catch(e){kst.textContent=msg(e)}};
+keyState();if(!API.key())openSet(true);
+// ---- backup
+$('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(store.get(),null,1)],{type:'application/json'}));a.download='itinerari-backup.json';a.click()};
+$('#imp').onclick=()=>$('#impf').click();
+$('#impf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const arr=JSON.parse(await f.text());if(!Array.isArray(arr))throw 0;const cur=store.get();
+  arr.forEach(t=>{if(t&&t.city&&Array.isArray(t.days)&&!cur.some(x=>x.city===t.city&&kindOf(x)===kindOf(t)))cur.push(t)});store.set(cur);drawSaved()}catch(err){alert('File di backup non valido.')}e.target.value=''};
+}
+</script>
+</body>
+</html>
