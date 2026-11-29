@@ -211,6 +211,7 @@ button{font-size:.9rem;border-radius:var(--hub-radius-sm)}
     <div class="actions"><button class="primary" id="vgo" type="submit">Crea tour</button><span class="status" id="vst" aria-live="polite"></span></div>
   </form>
   <div class="saved" id="saved"></div>
+  <p class="note" id="gst" aria-live="polite" style="margin-top:8px"></p>
   <p class="note">Orari e prezzi sono indicativi: controllali sul sito ufficiale prima di partire. Itinerari e chiave restano solo in questo browser: <button type="button" class="lnk" id="exp">esporta un backup</button> · <button type="button" class="lnk" id="imp">importa backup</button><input type="file" id="impf" accept=".json,application/json" hidden></p>
 </div></section>
 <section class="band"><div id="out"><p class="empty">Il tuo itinerario apparirà qui.</p></div></section>
@@ -220,6 +221,53 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let trips=[],sel={};
 const store={get(){try{return JSON.parse(localStorage.getItem('wfp-trips')||'[]')}catch(e){return[]}},set(v){try{localStorage.setItem('wfp-trips',JSON.stringify(v.slice(0,60)))}catch(e){}}};
+/* ---- sincronizzazione con GitHub (viaggi/viaggi.json) ----
+   Gli itinerari salvati vengono inviati al repository e riletti all'apertura (e da "Aggiorna tutto" nella home),
+   così sono gli stessi su tutti i dispositivi. Usa il token già impostato in un'altra sezione (Webcam, Attività, Budget, Running).
+   Ogni itinerario ha un'ora di modifica (_u): in caso di differenze vince il più recente. Le eliminazioni sono ricordate (wfp-del). */
+const SYNC=(()=>{
+  const PATH='viaggi/viaggi.json',tk=t=>(t.kind==='tour'?'tour':'weekend')+'|'+t.city;
+  const tomb=()=>{try{return JSON.parse(localStorage.getItem('wfp-del')||'{}')||{}}catch(e){return{}}};
+  const setTomb=o=>{try{localStorage.setItem('wfp-del',JSON.stringify(o))}catch(e){}};
+  const msgEl=()=>document.getElementById('gst');
+  const say=(t,err)=>{const e=msgEl();if(e){e.textContent=t||'';e.style.color=err?'#a4281c':''}};
+  const merge=(a,b,tb)=>{const m=new Map();[...a,...b].forEach(t=>{if(!t||!t.city||!Array.isArray(t.days))return;const k=tk(t),c=m.get(k);if(!c||(t._u||0)>(c._u||0))m.set(k,t)});
+    return [...m.entries()].filter(([k,t])=>!(tb[k]>(t._u||0))).map(e=>e[1]).sort((x,y)=>(y._u||0)-(x._u||0)).slice(0,60)};
+  const b64=str=>{const by=new TextEncoder().encode(str);let bin='';for(let i=0;i<by.length;i+=0x8000)bin+=String.fromCharCode.apply(null,by.subarray(i,i+0x8000));return btoa(bin)};
+  const unb64=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+  let timer=null,busy=false;
+  function changed(a,b){return JSON.stringify(a)!==JSON.stringify(b)}
+  async function pull(){
+    try{const txt=await HUB.fetchRepoText(PATH,'viaggi.json');const remote=JSON.parse(txt);if(!Array.isArray(remote))return;
+      const local=store.get(),merged=merge(local,remote,tomb());
+      if(changed(local,merged)){store.set(merged);drawSaved()}
+      if(changed(remote,merged)&&HUB.token())schedule();
+    }catch(e){/* nessun file ancora o rete assente: si usa la copia locale */}
+  }
+  function schedule(){clearTimeout(timer);if(!HUB.detected)return;
+    if(!HUB.token()){say('Gli itinerari sono solo su questo dispositivo: per salvarli su GitHub imposta il token in un’altra sezione (es. Webcam › GitHub).');return}
+    timer=setTimeout(push,1500)}
+  async function push(){
+    if(busy){schedule();return}busy=true;say('Salvataggio su GitHub…');
+    try{
+      const tkn=HUB.token(),url=`https://api.github.com/repos/${encodeURIComponent(HUB.owner)}/${encodeURIComponent(HUB.repo)}/contents/${PATH}`;
+      const H={Authorization:'Bearer '+tkn,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+      for(let i=0;i<2;i++){
+        const r=await fetch(url+'?ref='+encodeURIComponent(HUB.branch),{headers:H,cache:'no-store'});
+        let sha,remote=[];
+        if(r.ok){const j=await r.json();sha=j.sha;try{remote=JSON.parse(unb64(j.content))}catch(e){remote=[]}if(!Array.isArray(remote))remote=[]}
+        else if(r.status!==404){throw new Error(r.status===401||r.status===403?'token senza permessi di scrittura (Contents: Read and write)':'errore GitHub '+r.status)}
+        const tb=tomb(),merged=merge(store.get(),remote,tb);
+        const p=await fetch(url,{method:'PUT',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({message:'Aggiorna viaggi dal sito',content:b64(JSON.stringify(merged,null,1)+'\n'),branch:HUB.branch,...(sha?{sha}:{})})});
+        if(p.ok){store.set(merged);setTomb({});drawSaved();say('Itinerari salvati su GitHub ✓');return}
+        if(p.status!==409&&p.status!==422)throw new Error(p.status===401||p.status===403?'token senza permessi di scrittura (Contents: Read and write)':'errore GitHub '+p.status);
+      }
+      throw new Error('conflitto durante il salvataggio, riprova');
+    }catch(e){say('Non salvato su GitHub: '+(e&&e.message||e),true)}finally{busy=false}
+  }
+  return {pull,schedule,del(list){const tb=tomb(),now=Date.now();list.forEach(t=>{tb[tk(t)]=now});setTomb(tb);schedule()}};
+})();
+
 
 // Nomi italiani -> nome nel database GeoNames|paese
 const IT={'Londra':'London|GB','Edimburgo':'Edinburgh|GB','Parigi':'Paris|FR','Nizza':'Nice|FR','Lione':'Lyon|FR','Marsiglia':'Marseille|FR','Strasburgo':'Strasbourg|FR','Bordeaux':'Bordeaux|FR','Tolosa':'Toulouse|FR',
@@ -522,7 +570,7 @@ function toText(t){let s=`${t.title||t.city}\n${t.intro||''}\n`;if(t.stages&&t.s
 function msg(e){const c=e&&e.code;return c==='nokey'?"Inserisci prima la tua chiave API (pulsante «Chiave API» in alto).":c==='auth'?'Chiave API non valida o senza credito: controllala nelle impostazioni.':c==='rate_limited'?'Troppe richieste, riprova tra un minuto.':c==='overloaded'?'Claude è sovraccarico in questo momento, riprova tra poco.':c==='trunc'?'Il programma è troppo lungo per una sola risposta: prova con meno giorni.':c==='net'?'Connessione non riuscita: controlla internet.':c==='api'?'Errore da Claude: '+(e.message||'richiesta non valida'):'Qualcosa è andato storto, riprova.'}
 let mode='weekend';
 const kindOf=t=>t.kind==='tour'?'tour':'weekend';
-function saveTrip(t){const all=store.get().filter(x=>!(x.city===t.city&&kindOf(x)===kindOf(t)));all.unshift(t);store.set(all);drawSaved()}
+function saveTrip(t){t._u=Date.now();const all=store.get().filter(x=>!(x.city===t.city&&kindOf(x)===kindOf(t)));all.unshift(t);store.set(all);drawSaved();SYNC.schedule()}
 function drawSaved(){const mine=store.get().map((t,i)=>[t,i]).filter(([t])=>kindOf(t)===mode);
   $('#saved').innerHTML=mine.length?`<span class="note" style="margin:0;align-self:center">Salvati:</span>`+mine.map(([t,i])=>`<span class="chip"><button class="op" data-s="${i}">${esc(t.city)}${t.kind==='tour'&&t.days?' · '+t.days.length+' gg':''}</button><button class="dl" data-s="${i}" aria-label="Elimina ${esc(t.city)} dai salvati">×</button></span>`).join('')+(mine.length>1?`<button class="dl all">Elimina tutti</button>`:''):'';
   $('#saved').querySelectorAll('.op').forEach(b=>b.onclick=()=>{const t=store.get()[+b.dataset.s];if(t){trips=[norm(t)];sel={};render();$('#out').scrollIntoView({behavior:'smooth'})}});
@@ -531,7 +579,7 @@ function drawSaved(){const mine=store.get().map((t,i)=>[t,i]).filter(([t])=>kind
     const all=store.get();let gone;
     if(b.classList.contains('all')){gone=all.filter(t=>kindOf(t)===mode);store.set(all.filter(t=>kindOf(t)!==mode))}
     else{gone=all.splice(+b.dataset.s,1);store.set(all)}
-    trips=trips.filter(x=>!gone.some(g=>g.city===x.city&&kindOf(g)===kindOf(x)));sel={};render();drawSaved()})}
+    SYNC.del(gone);trips=trips.filter(x=>!gone.some(g=>g.city===x.city&&kindOf(g)===kindOf(x)));sel={};render();drawSaved()})}
 const TXT={weekend:['Il tuo agente per i weekend fuori porta',"Scegli la città e quanti giorni hai. L'agente prepara un itinerario giorno per giorno con i luoghi che ogni turista vuole vedere, raggruppati per zona. Il cibo non è incluso."],
   tour:['Il tuo agente per le vacanze a tappe',"Scegli il paese, la zona e quanti giorni hai. L'agente costruisce un tour con le basi dove dormire, i luoghi da vedere ogni giorno e, se vuoi, natura e spiagge. Il cibo non è incluso."]};
 function setMode(m){mode=m;document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
@@ -579,7 +627,8 @@ keyState();if(!API.key())openSet(true);
 $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(store.get(),null,1)],{type:'application/json'}));a.download='itinerari-backup.json';a.click()};
 $('#imp').onclick=()=>$('#impf').click();
 $('#impf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const arr=JSON.parse(await f.text());if(!Array.isArray(arr))throw 0;const cur=store.get();
-  arr.forEach(t=>{if(t&&t.city&&Array.isArray(t.days)&&!cur.some(x=>x.city===t.city&&kindOf(x)===kindOf(t)))cur.push(t)});store.set(cur);drawSaved()}catch(err){alert('File di backup non valido.')}e.target.value=''};
+  arr.forEach(t=>{if(t&&t.city&&Array.isArray(t.days)&&!cur.some(x=>x.city===t.city&&kindOf(x)===kindOf(t)))cur.push(t)});store.set(cur);drawSaved();SYNC.schedule()}catch(err){alert('File di backup non valido.')}e.target.value=''};
+SYNC.pull();
 }
 </script>
 </body>

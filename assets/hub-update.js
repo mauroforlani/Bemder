@@ -20,6 +20,7 @@
     luoghi: "attivita/data/luoghi.json",
     attivita: "attivita/data/attivita.json",
     webcam: "webcam/webcams.json",
+    viaggi: "viaggi/viaggi.json",
     budget: "budget/data.json",
     running: "running/data/runai-state.json"
   };
@@ -116,6 +117,22 @@
     (l.deleted || []).forEach(function (k) { if (have[k]) n++; });
     return n;
   }
+  // Viaggi: unisce gli itinerari di GitHub a quelli di questo dispositivo (vince il più recente; le eliminazioni sono ricordate)
+  function syncViaggi(remote) {
+    var tk = function (t) { return (t.kind === "tour" ? "tour" : "weekend") + "|" + t.city; };
+    var local = readJson("wfp-trips") || [], tomb = readJson("wfp-del") || {}, m = {}, rKeys = {};
+    (Array.isArray(remote) ? remote : []).forEach(function (t) { if (t && t.city) rKeys[tk(t)] = t; });
+    local.concat(Array.isArray(remote) ? remote : []).forEach(function (t) {
+      if (!t || !t.city || !Array.isArray(t.days)) return;
+      var k = tk(t), c = m[k]; if (!c || (t._u || 0) > (c._u || 0)) m[k] = t;
+    });
+    var merged = Object.keys(m).filter(function (k) { return !(tomb[k] > (m[k]._u || 0)); }).map(function (k) { return m[k]; })
+      .sort(function (a, b) { return (b._u || 0) - (a._u || 0); }).slice(0, 60);
+    var added = merged.filter(function (t) { return !local.some(function (l) { return tk(l) === tk(t) && (l._u || 0) >= (t._u || 0); }); }).length;
+    var onlyHere = merged.filter(function (t) { var r = rKeys[tk(t)]; return !r || (t._u || 0) > (r._u || 0); }).length;
+    try { localStorage.setItem("wfp-trips", JSON.stringify(merged)); } catch (e) {}
+    return { n: merged.length, added: added, onlyHere: onlyHere };
+  }
   function pendingPoi() { var e = readJson("registro_poi_edits_v1"); return e ? Object.keys(e).length : 0; }
 
   function row(name, r) { return { name: name, st: r.st, msg: r.msg }; }
@@ -153,12 +170,17 @@
           if (p) return { st: "warn", msg: "Rilette " + nIt(n, "webcam", "webcam") + ". " + nIt(p, "modifica è", "modifiche sono") + " solo su questo dispositivo e non su GitHub: apri Webcam e premi “GitHub”." + when("webcam") };
           return { st: "ok", msg: "Rilette " + nIt(n, "webcam", "webcam") + "." + when("webcam") };
         })),
+        safe("Viaggi", siteJson(FILES.viaggi).catch(function () { return []; }).then(function (v) {
+          var r = syncViaggi(v), base = "Itinerari: " + r.n + (r.added ? " (" + nIt(r.added, "nuovo o aggiornato", "nuovi o aggiornati") + " su questo dispositivo)" : "") + ".";
+          if (r.onlyHere) return { st: "warn", msg: base + " " + nIt(r.onlyHere, "itinerario è", "itinerari sono") + " solo su questo dispositivo e non su GitHub: apri Viaggi, si salvano da soli se il token è impostato." + when("viaggi") };
+          return { st: "ok", msg: base + when("viaggi") };
+        })),
         safe("Budget", Promise.resolve({ st: "ok",
           msg: "Si rilegge da GitHub a ogni apertura." + (cfgBud.token ? "" : " Per salvare modifiche da questo dispositivo imposta il token dentro Budget.") + when("budget") })),
         safe("Running", pRun.then(function (r) { return { st: r.st, msg: r.msg + when("running") }; }))
       ]);
     }).then(function (rows) {
-      var order = ["Astrofotografia", "Attività", "Registro", "Webcam", "Budget", "Running"];
+      var order = ["Astrofotografia", "Attività", "Registro", "Webcam", "Viaggi", "Budget", "Running"];
       rows.sort(function (a, b) { return order.indexOf(a.name) - order.indexOf(b.name); });
       var bad = rows.filter(function (r) { return r.st !== "ok"; }).length;
       out.innerHTML = '<div class="upd-box"><div class="upd-head">' + (bad ? "Aggiornamento terminato, con avvisi" : "Tutto aggiornato") +
