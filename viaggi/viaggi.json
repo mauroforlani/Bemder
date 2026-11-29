@@ -1,1 +1,342 @@
-[]
+[
+ {
+  "city": "Londra",
+  "title": "Londra in 3 giorni: i grandi classici",
+  "intro": "Tre giorni pieni per vedere i simboli di Londra, da Westminster alla City, fino a musei e parchi. Ogni giornata è organizzata per zone vicine, con i luoghi più affollati all'apertura e i panorami verso il tramonto.",
+  "days": [
+   {
+    "label": "Giorno 1",
+    "theme": "Westminster, St James's e Trafalgar Square",
+    "stops": [
+     {
+      "time": "9:30",
+      "name": "Westminster Abbey",
+      "duration": "1h30",
+      "why": "L'abbazia dell'incoronazione dei sovrani britannici e luogo di sepoltura di re, poeti e scienziati; il sabato l'orario è ridotto e la domenica è chiusa ai visitatori.",
+      "transit": "Metro: Linea Jubilee, District o Circle fino a Westminster, poi 5 minuti a piedi.",
+      "lat": 51.49978,
+      "lng": -0.1274
+     },
+     {
+      "time": "11:15",
+      "name": "Big Ben, Houses of Parliament e Westminster Bridge",
+      "duration": "30m",
+      "why": "L'immagine più celebre di Londra, con la Elizabeth Tower e il Parlamento sul Tamigi.",
+      "transit": "A piedi, 3 minuti dall'Abbazia.",
+      "lat": 51.50072,
+      "lng": -0.12462
+     },
+     {
+      "time": "11:50",
+      "name": "St James's Park",
+      "duration": "45m",
+      "why": "Il parco reale più scenografico, con vista sul lago, sui palazzi di Whitehall e verso Buckingham Palace.",
+      "transit": "A piedi, circa 12 minuti da Westminster Bridge passando per Birdcage Walk.",
+      "lat": 51.50271,
+      "lng": -0.13449
+     },
+     {
+      "time": "12:40",
+      "name": "Buckingham Palace",
+      "duration": "30m",
+      "why": "La residenza ufficiale del monarca, con il Victoria Memorial e le guardie davanti ai cancelli.",
+      "transit": "A piedi attraverso il parco, 8 minuti.",
+      "lat": 51.50137,
+      "lng": -0.14189
+     },
+     {
+      "time": "13:15",
+      "name": "Pausa",
+      "duration": "1h",
+      "why": "Pausa.",
+      "transit": "Nessuno spostamento.",
+      "lat": 51.50137,
+      "lng": -0.14189
+     },
+     {
+      "time": "14:15",
+      "name": "Trafalgar Square",
+      "duration": "30m",
+      "why": "La grande piazza con la Colonna di Nelson, le fontane e i leoni di bronzo.",
+      "transit": "A piedi lungo The Mall e sotto Admiralty Arch, circa 20 minuti.",
+      "lat": 51.50806,
+      "lng": -0.12803
+     },
+     {
+      "time": "14:45",
+      "name": "National Gallery",
+      "duration": "1h45",
+      "why": "Una delle più importanti collezioni di pittura europea, con Van Gogh, Leonardo, Turner e Monet; l'ingresso è gratuito.",
+      "transit": "A piedi, 2 minuti, sul lato nord della piazza.",
+      "lat": 51.50887,
+      "lng": -0.1283
+     },
+     {
+      "time": "17:15",
+      "name": "London Eye e South Bank",
+      "duration": "1h15",
+      "why": "La ruota panoramica per vedere la città dall'alto verso il tramonto, con una passeggiata lungo il fiume.",
+      "transit": "A piedi da Trafalgar Square fino a Hungerford Bridge e lungo il fiume, circa 20 minuti.",
+      "lat": 51.50335,
+      "lng": -0.11957
+     }
+    ]
+   },
+   {
+    "label": "Giorno 2",
+    "theme": "Tower Bridge, South Bank e la City",
+    "stops": [
+     {
+      "time": "9:00",
+      "name": "Tower of London",
+      "duration": "2h30",
+      "why": "La fortezza millenaria che custodisce i Gioielli della Corona ed è stata prigione e luogo di esecuzioni; conviene arrivare all'apertura per evitare le code.",
+      "transit": "Metro: Linea District o Circle fino a Tower Hill, ingresso a 3 minuti a piedi.",
+      "lat": 51.50857,
+      "lng": -0.077
+     },
+     {
+      "time": "11:45",
+      "name": "Tower Bridge",
+      "duration": "30m",
+      "why": "Il ponte levatoio vittoriano più fotografato della città; si attraversa a piedi per passare sulla riva sud.",
+      "transit": "A piedi, 5 minuti dalla Torre.",
+      "lat": 51.50554,
+      "lng": -0.07536
+     },
+     {
+      "time": "12:20",
+      "name": "Shakespeare's Globe",
+      "duration": "20m",
+      "why": "La ricostruzione del teatro elisabettiano di Shakespeare, da vedere dall'esterno sul fiume.",
+      "transit": "A piedi lungo il Tamigi sulla riva sud, circa 30 minuti (1,8 km).",
+      "lat": 51.5081,
+      "lng": -0.0972
+     },
+     {
+      "time": "12:45",
+      "name": "Tate Modern",
+      "duration": "1h30",
+      "why": "Il grande museo d'arte moderna e contemporanea in un'ex centrale elettrica, con ingresso gratuito alle collezioni permanenti e vista dalla terrazza.",
+      "transit": "A piedi, 3 minuti dal Globe.",
+      "lat": 51.50768,
+      "lng": -0.0993
+     },
+     {
+      "time": "14:15",
+      "name": "Pausa",
+      "duration": "30m",
+      "why": "Pausa.",
+      "transit": "Nessuno spostamento.",
+      "lat": 51.50768,
+      "lng": -0.0993
+     },
+     {
+      "time": "14:45",
+      "name": "Millennium Bridge",
+      "duration": "15m",
+      "why": "Il ponte pedonale in acciaio con una vista diretta sulla cupola di St Paul.",
+      "transit": "A piedi, 3 minuti dalla Tate Modern.",
+      "lat": 51.5081,
+      "lng": -0.0985
+     },
+     {
+      "time": "15:10",
+      "name": "St Paul's Cathedral",
+      "duration": "1h15",
+      "why": "La cattedrale di Wren, con la cupola da salire e il panorama sulla City; è chiusa ai visitatori la domenica.",
+      "transit": "A piedi attraversando il ponte, 5 minuti.",
+      "lat": 51.5139,
+      "lng": -0.0984
+     },
+     {
+      "time": "17:15",
+      "name": "Sky Garden",
+      "duration": "1h",
+      "why": "Terrazza panoramica gratuita nel grattacielo 20 Fenchurch Street, ottima per il tramonto sulla città.",
+      "transit": "A piedi, circa 20 minuti (1,3 km) verso est, oppure metro da St Paul's a Monument.",
+      "lat": 51.51123,
+      "lng": -0.0835
+     }
+    ]
+   },
+   {
+    "label": "Giorno 3",
+    "theme": "Bloomsbury, Covent Garden, Piccadilly e parchi reali",
+    "stops": [
+     {
+      "time": "10:00",
+      "name": "British Museum",
+      "duration": "2h30",
+      "why": "Il grande museo di storia e civiltà del mondo, con la Stele di Rosetta, i marmi del Partenone e le mummie egizie; si entra all'apertura per evitare la folla.",
+      "transit": "Metro: Linea Central o Northern fino a Tottenham Court Road, poi 7 minuti a piedi.",
+      "lat": 51.51942,
+      "lng": -0.12696
+     },
+     {
+      "time": "12:45",
+      "name": "Covent Garden Piazza",
+      "duration": "45m",
+      "why": "La storica piazza con il portico, gli artisti di strada e il vecchio mercato coperto.",
+      "transit": "A piedi, circa 15 minuti verso sud.",
+      "lat": 51.51234,
+      "lng": -0.12261
+     },
+     {
+      "time": "13:30",
+      "name": "Pausa",
+      "duration": "45m",
+      "why": "Pausa.",
+      "transit": "Nessuno spostamento.",
+      "lat": 51.51234,
+      "lng": -0.12261
+     },
+     {
+      "time": "14:15",
+      "name": "Leicester Square e Piccadilly Circus",
+      "duration": "45m",
+      "why": "Le piazze più vivaci del West End, con gli schermi luminosi e la fontana di Eros.",
+      "transit": "A piedi, circa 12 minuti da Covent Garden.",
+      "lat": 51.51009,
+      "lng": -0.13438
+     },
+     {
+      "time": "15:15",
+      "name": "Hyde Park e Serpentine",
+      "duration": "1h15",
+      "why": "Il più grande parco reale del centro, con il lago Serpentine e i viali alberati.",
+      "transit": "Metro: Linea Piccadilly da Piccadilly Circus a Hyde Park Corner, 2 fermate (5 minuti).",
+      "lat": 51.50273,
+      "lng": -0.1513
+     },
+     {
+      "time": "16:45",
+      "name": "Kensington Palace e Kensington Gardens",
+      "duration": "1h",
+      "why": "La residenza reale dove visse Diana, con i giardini formali e la statua di Peter Pan.",
+      "transit": "A piedi attraverso il parco, circa 30 minuti (2 km), oppure bus 9 o 10 da Hyde Park Corner.",
+      "lat": 51.505,
+      "lng": -0.1878
+     },
+     {
+      "time": "17:50",
+      "name": "Albert Memorial e Royal Albert Hall",
+      "duration": "40m",
+      "why": "Il monumento dorato dedicato al principe Alberto e la celebre sala da concerti ovale, nella luce del tramonto.",
+      "transit": "A piedi, 12 minuti attraverso Kensington Gardens.",
+      "lat": 51.50249,
+      "lng": -0.17747
+     }
+    ]
+   }
+  ],
+  "others": [
+   {
+    "name": "Natural History Museum",
+    "area": "South Kensington",
+    "duration": "2h",
+    "why": "Il museo con scheletri di dinosauri e un'architettura neoromanica spettacolare, a ingresso gratuito.",
+    "lat": 51.49665,
+    "lng": -0.17635
+   },
+   {
+    "name": "Victoria and Albert Museum",
+    "area": "South Kensington",
+    "duration": "2h",
+    "why": "Il più grande museo di arti decorative e design del mondo.",
+    "lat": 51.4966,
+    "lng": -0.1722
+   },
+   {
+    "name": "Churchill War Rooms",
+    "area": "Westminster",
+    "duration": "1h30",
+    "why": "I bunker sotterranei da cui Churchill guidò la Gran Bretagna durante la Seconda guerra mondiale.",
+    "lat": 51.50215,
+    "lng": -0.12926
+   },
+   {
+    "name": "Tate Britain",
+    "area": "Millbank",
+    "duration": "1h30",
+    "why": "La collezione di arte britannica con Turner e i Preraffaelliti.",
+    "lat": 51.491,
+    "lng": -0.1275
+   },
+   {
+    "name": "Royal Observatory Greenwich",
+    "area": "Greenwich",
+    "duration": "1h30",
+    "why": "Il meridiano zero e un panorama sul Tamigi e Canary Wharf.",
+    "lat": 51.4769,
+    "lng": -0.0005
+   },
+   {
+    "name": "Cutty Sark",
+    "area": "Greenwich",
+    "duration": "1h",
+    "why": "L'ultimo clipper dell'Ottocento, conservato in un bacino asciutto.",
+    "lat": 51.48273,
+    "lng": -0.00967
+   },
+   {
+    "name": "Kew Gardens",
+    "area": "Kew, sud-ovest",
+    "duration": "3h",
+    "why": "I giardini botanici reali, con serre vittoriane patrimonio UNESCO.",
+    "lat": 51.4787,
+    "lng": -0.2955
+   },
+   {
+    "name": "Notting Hill e Portobello Road",
+    "area": "Notting Hill",
+    "duration": "1h30",
+    "why": "Il quartiere delle case color pastello, conosciuto anche dal cinema.",
+    "lat": 51.5151,
+    "lng": -0.205
+   },
+   {
+    "name": "Primrose Hill",
+    "area": "Regent's Park, nord",
+    "duration": "1h",
+    "why": "La collina con una delle migliori viste panoramiche sullo skyline.",
+    "lat": 51.5396,
+    "lng": -0.16084
+   },
+   {
+    "name": "The Shard",
+    "area": "London Bridge",
+    "duration": "1h15",
+    "why": "Il grattacielo più alto della città, con una terrazza panoramica a 244 metri.",
+    "lat": 51.5045,
+    "lng": -0.0865
+   },
+   {
+    "name": "Hampton Court Palace",
+    "area": "Hampton, sud-ovest",
+    "duration": "3h30",
+    "why": "Il palazzo Tudor di Enrico VIII con giardini e il celebre labirinto.",
+    "lat": 51.4034,
+    "lng": -0.3373
+   }
+  ],
+  "book_ahead": [
+   "Tower of London: i biglietti con orario d'ingresso riducono l'attesa nei periodi di maggior afflusso.",
+   "Sky Garden: la visita è gratuita ma richiede la prenotazione online con alcune settimane di anticipo.",
+   "London Eye: il biglietto con fascia oraria evita la coda e permette di scegliere l'ora del tramonto.",
+   "Westminster Abbey e St Paul's Cathedral: l'ingresso con orario prenotato online è più rapido ed evita le code.",
+   "British Museum: l'ingresso è gratuito, ma prenotare uno slot online garantisce l'accesso nelle ore di punta."
+  ],
+  "passes": [
+   "Pagamento contactless o Oyster sui mezzi pubblici: le tariffe giornaliere hanno un tetto massimo, quindi non serve un biglietto dedicato.",
+   "Pass turistici con più attrazioni: conviene valutarli solo se si prevede di entrare in molte attrazioni a pagamento; con questo itinerario, in gran parte gratuito, spesso non sono convenienti."
+  ],
+  "if_rain": [
+   "National Gallery: Giorno 1, con ingresso gratuito, prolungando la visita.",
+   "Churchill War Rooms: alternativa al coperto a Westminster.",
+   "Tate Modern: Giorno 2, da dedicarci più tempo.",
+   "British Museum: Giorno 3, con l'intera mattinata e parte del pomeriggio.",
+   "Natural History Museum o Victoria and Albert Museum: sostituiscono la parte di Hyde Park e Kensington Gardens."
+  ]
+ }
+]
