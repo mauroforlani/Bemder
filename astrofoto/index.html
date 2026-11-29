@@ -318,6 +318,11 @@ main{max-width:1440px;margin:0 auto;padding:40px 64px 100px}
 .sk-strip u{position:absolute;top:0;bottom:0;background:#7c5cff55;border-left:1px solid #7c5cffaa;border-right:1px solid #7c5cffaa;mix-blend-mode:screen}
 .sk-strip s{position:absolute;top:-1px;bottom:-1px;width:2px;background:#fff;transform:translateX(-1px)}
 .sk-vt{grid-area:t;font:9px 'IBM Plex Mono',monospace;color:#ffd37a;text-align:right}
+.sk-view{display:none}
+.sk-top .sk-pill{height:38px;border-radius:19px;padding:0 13px;width:auto;font:600 12px 'Inter',sans-serif}
+.sk-adv{width:100%;display:flex;flex-wrap:wrap;gap:6px}.sk-adv summary{font:11px 'Inter',sans-serif;opacity:.75;cursor:pointer;margin:4px 0;width:100%}
+.sk-adv .sk-act{width:100%;flex:none;margin-top:4px}.sk-more[hidden]{display:none}
+.sk-hint2{font:11px 'Inter',sans-serif;opacity:.7;text-align:center}
 </style>
   <!-- PWA -->
   <meta name="theme-color" content="#12161c">
@@ -849,20 +854,25 @@ main{max-width:1440px;margin:0 auto;padding:40px 64px 100px}
 
 <div id="skyOv" hidden>
 <canvas id="skCv"></canvas>
-<div class="sk-top" id="skTopbar"><button class="sk-btn" id="skClose">✕</button><div class="sk-title"><b>Planetario</b><span id="skLoc"></span></div><button class="sk-btn" id="skSearchBtn" title="Cerca">⌕</button><button class="sk-btn" id="skFrameBtn" title="Inquadratura">▭</button><button class="sk-btn" id="skVisBtn" title="Oggetti visibili">◎</button><button class="sk-btn" id="skLayersBtn">☰</button></div>
+<div class="sk-top" id="skTopbar"><button class="sk-btn" id="skClose">✕</button><div class="sk-title"><b>Planetario</b><span id="skLoc"></span></div><button class="sk-btn" id="skSearchBtn" title="Cerca">⌕</button><button class="sk-btn sk-pill" id="skVisBtn" title="Oggetti visibili stanotte">◎ Visibili</button><button class="sk-btn" id="skLayersBtn" title="Opzioni">⚙</button></div>
 <div class="sk-status" id="skStatus"></div><div class="sk-view" id="skView"></div>
 <div class="sk-search" id="skSearch" hidden><input id="skQ" placeholder="Cerca oggetto, es. M42, Andromeda…" autocomplete="off"><div id="skRes"></div></div>
 <div class="sk-layers" id="skFrame" hidden></div>
 <div class="sk-vis" id="skVis" hidden><div class="sk-vis-h"><div id="skVisH"></div><button class="sk-lchip" id="skVisNight">Stanotte</button><button class="sk-lchip" id="skVisNow">Ora</button><button class="sk-x" id="skVisClose">✕</button></div><div class="sk-vis-leg"><s></s> adesso · <u></u> tua finestra · barra = sopra la quota minima</div><div id="skVisList"></div></div>
 <div class="sk-layers" id="skLayers" hidden>
-<button class="sk-lchip" data-o="dso">Target</button><button class="sk-lchip" data-o="compat">Solo camera compatibile</button><button class="sk-lchip" data-o="frame">Inquadratura</button><button class="sk-lchip" data-o="bodies">Sole/Luna/Pianeti</button><button class="sk-lchip" data-o="con">Costellazioni</button><button class="sk-lchip" data-o="names">Nomi stelle</button><button class="sk-lchip" data-o="mw">Via Lattea</button><button class="sk-lchip" data-o="azg">Griglia Az/Alt</button><button class="sk-lchip" data-o="eqg">Griglia AR/Dec</button><button class="sk-lchip" data-o="ground">Terreno</button>
-<div class="sk-legend"><span><i style="background:#ff8fb1"></i>Nebulosa</span><span><i style="background:#ffb26b"></i>Galassia</span><span><i style="background:#ffe27a"></i>Ammasso</span><span><i style="background:#8fe3a3"></i>Doppia</span></div></div>
+<div class="sk-lbl" style="width:100%">Mostra nel cielo</div>
+<button class="sk-lchip" data-o="dso">Target</button><button class="sk-lchip" data-o="bodies">Sole/Luna/Pianeti</button><button class="sk-lchip" data-o="con">Costellazioni</button><button class="sk-lchip" data-o="names">Nomi stelle</button><button class="sk-lchip" data-o="ground">Terreno</button>
+<div class="sk-legend"><span><i style="background:#ff8fb1"></i>Nebulosa</span><span><i style="background:#ffb26b"></i>Galassia</span><span><i style="background:#ffe27a"></i>Ammasso</span><span><i style="background:#8fe3a3"></i>Doppia</span></div>
+<details class="sk-adv"><summary>Altre opzioni</summary>
+<button class="sk-lchip" data-o="compat">Solo camera compatibile</button><button class="sk-lchip" data-o="frame">Inquadratura</button><button class="sk-lchip" data-o="mw">Via Lattea</button><button class="sk-lchip" data-o="azg">Griglia Az/Alt</button><button class="sk-lchip" data-o="eqg">Griglia AR/Dec</button>
+<button class="sk-act" id="skFrameBtn" type="button">▭ Imposta inquadratura della camera…</button>
+</details></div>
 <div class="sk-zoom"><button class="sk-btn" id="skZoomIn">+</button><button class="sk-btn" id="skZoomOut">−</button><button class="sk-btn" id="skReset">⌂</button></div>
 <div class="sk-card" id="skCard" hidden></div>
 <div class="sk-bottom">
 <input type="range" id="skSlider" min="0" max="1440" step="1">
-<div class="sk-row"><button class="sk-btn" id="skPrev">−1h</button><input type="date" id="skDate" title="Notte del"><input type="time" id="skTime"><button class="sk-btn" id="skNext">+1h</button></div>
-<div class="sk-row"><button class="sk-btn sk-pill" id="skNow">Adesso</button><button class="sk-btn sk-pill" id="skWin">Finestra</button><button class="sk-btn" id="skPlay">▶</button><button class="sk-btn sk-pill" id="skSpeed">1m/s</button></div>
+<div class="sk-row"><input type="date" id="skDate" title="Notte del"><input type="time" id="skTime"><button class="sk-btn sk-pill" id="skNow">Adesso</button><button class="sk-btn" id="skPlay" title="Scorri il tempo">▶</button><button class="sk-btn" id="skMore" title="Altri comandi">⋯</button></div>
+<div class="sk-row sk-more" id="skMoreRow" hidden><button class="sk-btn sk-pill" id="skPrev">−1h</button><button class="sk-btn sk-pill" id="skNext">+1h</button><button class="sk-btn sk-pill" id="skWin">Finestra di ripresa</button><button class="sk-btn sk-pill" id="skSpeed" title="Velocità">1m/s</button></div>
 </div></div>
 <script>
 // ═══════════════════════════════════════════════════════
@@ -4478,7 +4488,7 @@ function azOfRaDec(ra,dec,th,lat){
 
 /* ───────────── stato ───────────── */
 const OPT_KEY='astrofoto_sky_opts';
-const opts=Object.assign({con:true,names:true,mw:true,azg:false,eqg:false,ground:true,dso:true,compat:true,bodies:true,frame:true},(()=>{try{return JSON.parse(localStorage.getItem(OPT_KEY)||'{}')}catch(e){return {}}})());
+const opts=Object.assign({con:true,names:false,mw:true,azg:false,eqg:false,ground:true,dso:true,compat:true,bodies:true,frame:false},(()=>{try{return JSON.parse(localStorage.getItem(OPT_KEY)||'{}')}catch(e){return {}}})());
 const view={az:180,alt:38,fov:95};
 const st={t:Date.now(),playing:false,speed:60,sel:null,focal:null,rot:0,follow:false,open:false,dirty:true,tween:null};
 let lat=45.4654,lon=9.1859;
@@ -4700,12 +4710,18 @@ function drawDSO(boxes){
   }
   list.sort((a,b)=>(a.mag||99)-(b.mag||99));
   ctx.lineWidth=1.3;ctx.textBaseline='middle';
+  // meno confusione: con il campo largo solo i target più luminosi, con poche etichette
+  const maxObj=view.fov>100?25:view.fov>60?45:view.fov>30?90:9999;
+  const maxLab=view.fov>100?8:view.fov>60?14:view.fov>30?28:9999;
+  let nObj=0,nLab=0;
   for(const o of list){
     const v=o._sv.v;
     if(!pr(v[0],v[1],v[2]))continue;
     if(px<-60||px>cssW+60||py<-60||py>cssH+60)continue;
     const sz=altV(v[0],v[1],v[2]),altD=Math.asin(clamp(sz,-1,1))*DEG;
     if(opts.ground&&altD<-1)continue;
+    const isSel=st.sel&&st.sel.obj===o;
+    if(!isSel&&++nObj>maxObj)continue;
     const x=px,y=py;
     const arc=objSizeArcmin(o),rp=arc/60*pxPerDeg/2;
     const rr=Math.max(4.5,rp);
@@ -4724,7 +4740,8 @@ function drawDSO(boxes){
     if(view.fov>150)continue;
     ctx.font=(full?'12px':'11px')+' Inter,sans-serif';ctx.textAlign='left';
     const w=ctx.measureText(txt).width,bx=x+rr+4,b=[bx-1,y-7,bx+w+1,y+7];
-    if(st.sel&&st.sel.obj===o||labelFree(boxes,b)){
+    if(isSel||(nLab<maxLab&&labelFree(boxes,b))){
+      if(!isSel)nLab++;
       boxes.push(b);ctx.globalAlpha=dim;ctx.fillStyle='rgba(255,255,255,.86)';ctx.fillText(txt,bx,y);ctx.globalAlpha=1;
     }
   }
@@ -5163,6 +5180,7 @@ function closeSky(){
 }
 function buildUI(){
   $('skClose').onclick=closeSky;
+  $('skMore').onclick=()=>{const r=$('skMoreRow');r.hidden=!r.hidden;$('skMore').classList.toggle('on',!r.hidden);};
   $('skFrameBtn').onclick=()=>{const p=$('skFrame'),h=!p.hidden;closePanels();if(!h){buildFramePanel();p.hidden=false;}};
   $('skVisBtn').onclick=()=>{const p=$('skVis'),h=!p.hidden;closePanels();if(!h){visKey='';p.hidden=false;visTick();}};
   $('skVisClose').onclick=()=>{$('skVis').hidden=true;};
