@@ -5330,8 +5330,9 @@ function syncOptsUI(){
 const dt={obj:null,sel:null,night:0,cam:null,focal:null};
 function dtSize(o){
   const str=String(o.size||"5'");
-  const m=str.match(/([\d.,]+)(?:\s*[×x]\s*([\d.,]+))?/);if(!m)return [5,5];
+  const m=str.match(/([\d.,]+)(?:\s*[×x\-–]\s*([\d.,]+))?/);if(!m)return [5,5];
   let a=parseFloat(m[1].replace(',','.')),b=m[2]?parseFloat(m[2].replace(',','.')):a;
+  if(/\d\s*[\-–]\s*\d/.test(str)){a=b=Math.max(a,b);}   // intervallo (es. 35-50") = dimensione massima
   const k=str.includes('°')?60:str.includes('"')?1/60:1;
   return [a*k,b*k];
 }
