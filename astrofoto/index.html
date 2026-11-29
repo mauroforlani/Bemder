@@ -323,6 +323,33 @@ main{max-width:1440px;margin:0 auto;padding:40px 64px 100px}
 .sk-adv{width:100%;display:flex;flex-wrap:wrap;gap:6px}.sk-adv summary{font:11px 'Inter',sans-serif;opacity:.75;cursor:pointer;margin:4px 0;width:100%}
 .sk-adv .sk-act{width:100%;flex:none;margin-top:4px}.sk-more[hidden]{display:none}
 .sk-hint2{font:11px 'Inter',sans-serif;opacity:.7;text-align:center}
+
+/* ── DETTAGLI SOGGETTO ── */
+#dtOv{position:fixed;inset:0;z-index:3000;background:var(--bg);overflow:auto;display:none;-webkit-overflow-scrolling:touch}
+#dtOv.open{display:block}
+.dt{max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px 60px}
+.dt-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.dt-x{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--bg);font-size:16px;cursor:pointer;flex:none}
+.dt h2{font:700 26px 'Source Serif 4',serif;margin:0;letter-spacing:-.5px}
+.dt-sub{font:11px 'IBM Plex Mono',monospace;color:var(--ink3);margin:0 0 16px 48px}
+.dt-sec{border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:14px;background:var(--bg)}
+.dt-sec h3{margin:0 0 2px;font:600 15px 'Inter',sans-serif}
+.dt-help{font:12px 'Inter',sans-serif;color:var(--ink3);margin:0 0 10px}
+.dt canvas{width:100%;display:block;border-radius:8px}
+.dt-sum{font:13px 'Inter',sans-serif;margin-top:10px;line-height:1.5}
+.dt-sum b{font-weight:600}
+.dt-nav{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:12px 'IBM Plex Mono',monospace}
+.dt-nav button,.dt-chip{border:1px solid var(--border);background:var(--bg);color:var(--ink2);border-radius:18px;padding:6px 12px;font:500 12px 'Inter',sans-serif;cursor:pointer}
+.dt-nav button.sq{width:34px;padding:6px 0}
+.dt-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.dt-chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.dt-rows{margin-top:10px;display:grid;gap:4px}
+.dt-row{display:grid;grid-template-columns:62px 1fr auto;gap:8px;align-items:center;font:12px 'Inter',sans-serif;padding:6px 8px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.dt-row.on{background:var(--bg2);border-color:var(--border2)}
+.dt-row b{font:600 12px 'IBM Plex Mono',monospace}
+.dt-row i{font-style:normal;color:var(--ink3);font-size:11px}
+.dt-tag{font:600 10px 'Inter',sans-serif;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.dt-tag.ok{background:#dff3e6;color:#17663a}.dt-tag.sm{background:#fff0d1;color:#8a5a00}.dt-tag.bg{background:#fde0d6;color:#a03a14}
 </style>
   <!-- PWA -->
   <meta name="theme-color" content="#12161c">
@@ -852,6 +879,7 @@ main{max-width:1440px;margin:0 auto;padding:40px 64px 100px}
   </div>
 </div>
 
+<div id="dtOv" aria-hidden="true"></div>
 <div id="skyOv" hidden>
 <canvas id="skCv"></canvas>
 <div class="sk-top" id="skTopbar"><button class="sk-btn" id="skClose">✕</button><div class="sk-title"><b>Planetario</b><span id="skLoc"></span></div><button class="sk-btn" id="skSearchBtn" title="Cerca">⌕</button><button class="sk-btn sk-pill" id="skVisBtn" title="Oggetti visibili stanotte">◎ Visibili</button><button class="sk-btn" id="skLayersBtn" title="Opzioni">⚙</button></div>
@@ -5297,6 +5325,163 @@ function syncOptsUI(){
   document.querySelectorAll('#skLayers [data-o]').forEach(b=>b.classList.toggle('on',!!opts[b.dataset.o]));
 }
 
+
+/* ───────────── Dettagli soggetto: visibilità nella notte + dimensione rispetto alle focali ───────────── */
+const dt={obj:null,sel:null,night:0,cam:null,focal:null};
+function dtSize(o){
+  const str=String(o.size||"5'");
+  const m=str.match(/([\d.,]+)(?:\s*[×x]\s*([\d.,]+))?/);if(!m)return [5,5];
+  let a=parseFloat(m[1].replace(',','.')),b=m[2]?parseFloat(m[2].replace(',','.')):a;
+  const k=str.includes('°')?60:str.includes('"')?1/60:1;
+  return [a*k,b*k];
+}
+function dtNoon(t){const d=new Date(t-12*H1);return new Date(d.getFullYear(),d.getMonth(),d.getDate(),12,0,0).getTime();}
+function openDetails(obj){
+  if(!obj)return;
+  lat=+activeLat;lon=+activeLon;
+  dt.obj=obj;dt.sel=selFromObj(obj);
+  dt.night=dtNoon(Date.now());
+  dt.cam=dt.cam&&CAMERAS[dt.cam.id]?dt.cam:activeCamera;
+  let best=null;try{best=bestFocalsForCamera(obj);}catch(e){}
+  const fs=dt.cam.fovs.map(f=>f[0]);
+  dt.focal=(best&&best.find(f=>fs.includes(f)))||fs[Math.min(1,fs.length-1)];
+  const ov=$('dtOv');ov.classList.add('open');ov.setAttribute('aria-hidden','false');ov.scrollTop=0;
+  document.body.style.overflow='hidden';
+  dtRender();
+}
+function closeDetails(){const ov=$('dtOv');ov.classList.remove('open');ov.setAttribute('aria-hidden','true');
+  document.body.style.overflow=(st.open||$('modalOverlay').classList.contains('open'))?'hidden':'';}
+function dtRender(){
+  const o=dt.obj,ov=$('dtOv');
+  const hasPos=o.ra!=null||dt.sel.kind==='body';
+  const [sa,sb]=dtSize(o);
+  ov.innerHTML=`<div class="dt"><div class="dt-top"><button class="dt-x" id="dtX" aria-label="Chiudi">←</button><h2>${o.name}</h2></div>
+  <p class="dt-sub">${shortName(o)} · ${o.size?('dimensione '+o.size):''} ${o.mag!=null&&o.mag!==99?' · mag '+o.mag:''}</p>
+  ${hasPos?`<div class="dt-sec"><h3>1 · Visibilità durante la notte</h3><p class="dt-help">Altezza sull'orizzonte per la notte indicata. La fascia chiara è la tua finestra di ripresa; sotto la linea tratteggiata (${MIN_ALT}°) l'aria è troppo spessa.</p>
+    <div class="dt-nav"><button class="sq" id="dtPrev">‹</button><span id="dtNight"></span><button class="sq" id="dtNext">›</button><button id="dtToday">Stanotte</button></div>
+    <canvas id="dtVis" height="230"></canvas><div class="dt-sum" id="dtVisSum"></div></div>`:''}
+  <div class="dt-sec"><h3>2 · Dimensione rispetto all'inquadratura</h3><p class="dt-help">Il soggetto (ovale) nel campo ripreso da ogni focale. Scegli la fotocamera e tocca una focale per evidenziarla.</p>
+    <div class="dt-chips" id="dtCams"></div><canvas id="dtFov" height="250"></canvas><div class="dt-rows" id="dtRows"></div></div></div>`;
+  $('dtX').onclick=closeDetails;
+  if(hasPos){
+    $('dtPrev').onclick=()=>{dt.night-=DAY;dtDrawVis();};$('dtNext').onclick=()=>{dt.night+=DAY;dtDrawVis();};
+    $('dtToday').onclick=()=>{dt.night=dtNoon(Date.now());dtDrawVis();};
+  }
+  $('dtCams').innerHTML=Object.values(CAMERAS).map(c=>`<button class="dt-chip${c.id===dt.cam.id?' on':''}" data-c="${c.id}">${c.name}</button>`).join('');
+  $('dtCams').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;dt.cam=CAMERAS[b.dataset.c];
+    let best=null;try{const keep=activeCamera;activeCamera=dt.cam;best=bestFocalsForCamera(o);activeCamera=keep;}catch(e2){}
+    const fs=dt.cam.fovs.map(f=>f[0]);dt.focal=(best&&best.find(f=>fs.includes(f)))||fs[Math.min(1,fs.length-1)];
+    document.querySelectorAll('#dtCams .dt-chip').forEach(x=>x.classList.toggle('on',x.dataset.c===dt.cam.id));dtDrawFov();};
+  if(hasPos)dtDrawVis();
+  dtDrawFov();
+}
+function dtSetup(cv,h){
+  const dpr=Math.min(window.devicePixelRatio||1,2),w=cv.clientWidth||600;
+  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.height=h+'px';
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);return [g,w,h];
+}
+function dtDrawVis(){
+  const cv=$('dtVis');if(!cv)return;
+  const [g,W,H]=dtSetup(cv,230);
+  noon0=dt.night;evCache=null;
+  const nd=new Date(dt.night);
+  $('dtNight').textContent='notte del '+nd.toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'});
+  // asse: dalle 17:00 alle 08:00
+  const t0=dt.night+5*H1,t1=dt.night+20*H1,n=180;
+  const L=34,R=8,T=10,B=26,pw=W-L-R,ph=H-T-B;
+  const X=t=>L+(t-t0)/(t1-t0)*pw,Y=a=>T+(1-(clamp(a,-10,90)+10)/100)*ph;
+  g.clearRect(0,0,W,H);
+  // fasce del cielo (sole)
+  for(let i=0;i<n;i++){
+    const ta=t0+(t1-t0)*i/n,tb=t0+(t1-t0)*(i+1)/n,sa=sunAltAt((ta+tb)/2,lat,lon);
+    g.fillStyle=sa>0?'#dbe7f7':sa>-6?'#b9c9e6':sa>-12?'#8ea3cf':sa>-18?'#5f76ad':'#2c3a68';
+    g.fillRect(X(ta),T,X(tb)-X(ta)+1,ph);
+  }
+  // finestra di ripresa
+  // timeStart/End sono ore del giorno (20-24 => 20:00..24:00); noon0 è mezzogiorno
+  const wa=dt.night+(timeStart-12)*H1,wb=dt.night+(timeEnd-12)*H1;
+  g.fillStyle='rgba(255,255,255,.16)';g.fillRect(clamp(X(wa),L,L+pw),T,clamp(X(wb),L,L+pw)-clamp(X(wa),L,L+pw),ph);
+  // griglia
+  g.font='10px "IBM Plex Mono",monospace';g.textBaseline='middle';
+  for(const a of [0,30,60,90]){g.strokeStyle='rgba(255,255,255,.25)';g.lineWidth=1;g.beginPath();g.moveTo(L,Y(a));g.lineTo(L+pw,Y(a));g.stroke();g.fillStyle='#5b6573';g.textAlign='right';g.fillText(a+'°',L-5,Y(a));}
+  g.textAlign='center';g.textBaseline='top';g.fillStyle='#5b6573';
+  for(let h=18;h<=32;h+=2){const t=dt.night+(h-12)*H1;g.strokeStyle='rgba(255,255,255,.18)';g.beginPath();g.moveTo(X(t),T);g.lineTo(X(t),T+ph);g.stroke();g.fillText(pad(h%24),X(t),T+ph+6);}
+  // quota minima
+  g.setLineDash([5,4]);g.strokeStyle='#ffd37a';g.lineWidth=1.4;g.beginPath();g.moveTo(L,Y(MIN_ALT));g.lineTo(L+pw,Y(MIN_ALT));g.stroke();g.setLineDash([]);
+  // curva
+  const pts=[];let best=-90,bt=t0,upDark=[];
+  for(let i=0;i<=n;i++){
+    const t=t0+(t1-t0)*i/n,p=posAt(dt.sel,t),a=altOfRaDec(p.ra,p.dec,p.th,lat);
+    pts.push([X(t),Y(a),a,t]);
+    const dark=sunAltAt(t,lat,lon)<-12;if(dark&&a>best){best=a;bt=t;}
+    if(dark&&a>=MIN_ALT)upDark.push(t);
+  }
+  // area sopra la quota minima
+  g.beginPath();let on=false;
+  g.lineWidth=3;g.strokeStyle='#ffb43a';g.lineJoin='round';
+  for(let i=0;i<pts.length;i++){const [x,y,a]=pts[i];if(a<-10){on=false;continue;}if(!on){g.moveTo(x,y);on=true;}else g.lineTo(x,y);}
+  g.stroke();
+  // tratto sopra la quota minima con buio: più spesso e bianco
+  g.strokeStyle='#ffffff';g.lineWidth=4.5;g.beginPath();on=false;
+  for(let i=0;i<pts.length;i++){const [x,y,a,t]=pts[i];const ok=a>=MIN_ALT&&sunAltAt(t,lat,lon)<-12;if(!ok){on=false;continue;}if(!on){g.moveTo(x,y);on=true;}else g.lineTo(x,y);}
+  g.stroke();
+  // etichette fasce
+  g.textBaseline='bottom';g.textAlign='left';g.fillStyle='#ffffffcc';g.font='9px "IBM Plex Mono",monospace';
+  g.fillText('linea bianca = cielo buio e soggetto alto',L+4,T+ph-3);
+  // riepilogo
+  let txt;
+  if(!upDark.length){
+    const ev=computeEvents(dt.sel);
+    txt=ev.never?'<b>Non sorge</b> a questa latitudine in questa notte.':`Non è osservabile con cielo buio sopra i ${MIN_ALT}° in questa notte${ev.maxAlt>0?' (massima '+Math.round(ev.maxAlt)+'° alle '+fmtT(ev.maxT)+', con cielo ancora chiaro)':''}.`;
+  }else{
+    const a=upDark[0],b=upDark[upDark.length-1]+(t1-t0)/n;
+    const inWin=upDark.filter(t=>t>=wa&&t<=wb).length*(t1-t0)/n/H1;
+    txt=`Utilizzabile (buio, sopra ${MIN_ALT}°) dalle <b>${fmtT(a)}</b> alle <b>${fmtT(b)}</b> · punto più alto <b>${Math.round(best)}°</b> alle <b>${fmtT(bt)}</b>.`+
+        `<br>Nella tua finestra di ripresa (${pad(timeStart%24)}–${pad(timeEnd%24)}): <b>${inWin>0?inWin.toFixed(1).replace('.0','')+' h':'nessuna ora'}</b>.`;
+  }
+  $('dtVisSum').innerHTML=txt;
+}
+function dtDrawFov(){
+  const cv=$('dtFov');if(!cv)return;
+  const o=dt.obj,cam=dt.cam,[sa,sb]=dtSize(o);
+  const [g,W,H]=dtSetup(cv,250);
+  g.fillStyle='#0b1020';g.fillRect(0,0,W,H);
+  const fovs=cam.fovs.map(f=>({f:f[0],w:f[1],h:f[2]}));  // arcmin
+  const maxW=fovs[0].w,maxH=fovs[0].h;
+  // scala: il campo più largo riempie il riquadro; se il soggetto è più grande, scala per contenerlo
+  const need=Math.max(maxW,sa*1.05,(maxH>0?sb*1.05*maxW/maxH:0));
+  const ppa=Math.min((W-24)/need,(H-24)/(need*maxH/maxW)); // px per arcmin
+  const cx=W/2,cy=H/2;
+  const cols=['#4cc9f0','#7ee8a8','#ffd37a','#ff9f6b','#ff6b9a','#c39bff'];
+  // soggetto
+  g.save();g.translate(cx,cy);
+  const col=TYPE_COL[o.type]||'#fff';
+  const rx=Math.max(1.5,sa*ppa/2),ry=Math.max(1.5,sb*ppa/2);
+  g.fillStyle=col+'44';g.strokeStyle=col;g.lineWidth=1.5;g.beginPath();g.ellipse(0,0,rx,ry,0,0,TAU);g.fill();g.stroke();
+  g.restore();
+  // campi
+  fovs.forEach((x,i)=>{
+    const w=x.w*ppa,h=x.h*ppa,on=x.f===dt.focal;
+    g.strokeStyle=cols[i%cols.length];g.globalAlpha=on?1:.45;g.lineWidth=on?3:1.3;g.strokeRect(cx-w/2,cy-h/2,w,h);
+    g.globalAlpha=on?1:.75;g.fillStyle=cols[i%cols.length];g.font=(on?'700 11px':'10px')+' "IBM Plex Mono",monospace';g.textAlign='left';g.textBaseline='top';
+    if(h>14&&w>40)g.fillText(x.f+'mm',cx-w/2+4,cy-h/2+3);
+    g.globalAlpha=1;
+  });
+  g.fillStyle='#ffffffb0';g.font='10px "IBM Plex Mono",monospace';g.textAlign='right';g.textBaseline='bottom';
+  g.fillText(cam.name+' · soggetto '+fmtA(sa)+(Math.abs(sa-sb)>.05?' × '+fmtA(sb):''),W-8,H-6);
+  // elenco
+  $('dtRows').innerHTML=fovs.map((x,i)=>{
+    const ratio=Math.max(sa/x.w,sb/x.h),pc=Math.round(ratio*100);
+    const tag=ratio<0.12?['sm','troppo piccolo']:ratio<=0.9?['ok','buona inquadratura']:ratio<=1.05?['bg','al limite']:['bg','non ci sta (mosaico)'];
+    return `<div class="dt-row${x.f===dt.focal?' on':''}" data-f="${x.f}"><b style="color:${cols[i%cols.length]}">${x.f} mm</b><span>${fmtA(x.w)} × ${fmtA(x.h)} <i>· occupa ${pc}% del lato</i></span><span class="dt-tag ${tag[0]}">${tag[1]}</span></div>`;
+  }).join('');
+  $('dtRows').onclick=e=>{const r=e.target.closest('[data-f]');if(!r)return;dt.focal=+r.dataset.f;dtDrawFov();};
+}
+const fmtA=a=>a>=60?(a/60).toFixed(a%60<1?0:1)+'°':a>=10?Math.round(a)+"'":a>=1?a.toFixed(1)+"'":Math.round(a*60)+'"';
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('dtOv').classList.contains('open'))closeDetails();});
+window.addEventListener('resize',()=>{if($('dtOv').classList.contains('open')){dtDrawVis();dtDrawFov();}});
+window.openDetails=openDetails;
+
 /* ───────────── bootstrap ───────────── */
 function injectEntryPoints(){
   const chips=document.querySelector('.header-chips');
@@ -5320,8 +5505,8 @@ function injectEntryPoints(){
         let b=$('modalSkyBtn');if(b)b.remove();
         const hasPos=obj.ra!=null||PLANET_OBJ[obj.id];
         if(hasPos){
-          b=document.createElement('button');b.id='modalSkyBtn';b.className='sk-modal-btn';b.textContent='✦ Mostra nel cielo';
-          b.onclick=()=>{const ovl=$('modalOverlay');ovl.dataset.origin='catalog';closeModal();openSky(obj);};
+          b=document.createElement('button');b.id='modalSkyBtn';b.className='sk-modal-btn';b.textContent='Dettagli';
+          b.onclick=()=>openDetails(obj);
           body.appendChild(b);
         }
       }catch(e){}
