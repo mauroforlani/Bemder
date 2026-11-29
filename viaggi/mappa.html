@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mappa – Viaggio</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="icon" type="image/png" href="../assets/icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#1a1f27;display:grid;grid-template-columns:340px 1fr;height:100vh}
+aside{overflow:auto;border-right:1px solid #e2e6eb;background:#f5f7f9}h1{font-size:22px;line-height:1.1;margin:16px 16px 4px}
+.f{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px}.f button{border:1.5px solid #dfe3ee;background:#fff;border-radius:9px;padding:7px 11px;font:600 14px system-ui;cursor:pointer}
+.f button.on{background:#12161c;border-color:#12161c;color:#fff}
+ol{list-style:none;margin:0;padding:0 16px 20px}li{padding:9px 0;border-top:1px dashed #dfe3ee;cursor:pointer}li b{font-size:15px}li small{color:#55607a;display:block}
+h2{font-size:15px;margin:14px 16px 4px;color:#55607a}
+#map{height:100vh}.pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font:700 12px system-ui;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.pin.o{background:#fff;border:3px solid #55607a;width:18px;height:18px}.pin.s{border-radius:6px;background:#0f1830;width:22px;height:22px}
+.leaflet-popup-content b{font-size:15px}.leaflet-popup-content a{display:inline-block;margin-top:6px}
+@media(max-width:760px){body{grid-template-columns:1fr;grid-template-rows:auto 60vh;height:auto}aside{max-height:none;border:0;order:2}#map{height:60vh}}
+</style></head><body>
+<aside><p style="margin:14px 16px 0;font-size:13px"><a href="./" style="color:#7e22ce">← Torna ai viaggi</a></p><h1></h1><div class="f" id="f"></div><div id="l"></div></aside><div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const D=JSON.parse(localStorage.getItem('wfp-fullmap')||'null')||{city:'',title:'Nessun itinerario',days:[],others:[],stages:[],col:['#7e22ce']};
+document.querySelector('h1').textContent=D.title;document.title='Mappa – '+D.title;
+const ok=p=>p&&isFinite(+p.lat)&&isFinite(+p.lng)&&+p.lat!==0;
+const gm=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(ok(p)?p.lat+','+p.lng:p.name+', '+D.city);
+const map=L.map('map');L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
+function pop(p,extra){const d=document.createElement('div');const b=document.createElement('b');b.textContent=p.name;d.append(b);
+  const s=[extra,p.time,p.duration].filter(Boolean).join(' · ');if(s){const x=document.createElement('div');x.textContent=s;d.append(x)}
+  if(p.why){const x=document.createElement('div');x.textContent=p.why;d.append(x)}
+  const a=document.createElement('a');a.href=gm(p);a.target='_blank';a.textContent='Apri in Google Maps';d.append(a);return d}
+const groups=[],all=[];
+D.days.forEach((d,j)=>{const g=L.layerGroup(),c=D.col[j%D.col.length],pts=[];
+  d.stops.forEach((s,k)=>{if(!ok(s))return;const ll=[+s.lat,+s.lng];pts.push(ll);all.push(ll);
+    const m=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="pin" style="background:'+c+'">'+(k+1)+'</div>',iconSize:[26,26],iconAnchor:[13,13]})}).bindPopup(pop(s,d.label));m.addTo(g);s._m=m});
+  if(pts.length>1)L.polyline(pts,{color:c,weight:4,opacity:.8}).addTo(g);groups.push({name:d.label||('Giorno '+(j+1)),g,c,d})});
+const og=L.layerGroup();D.others.forEach(o=>{if(!ok(o))return;const ll=[+o.lat,+o.lng];all.push(ll);o._m=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="pin o"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).bindPopup(pop(o,o.area||'Altro')).addTo(og)});
+const sg=L.layerGroup();D.stages.forEach((s,j)=>{if(!ok(s))return;L.marker([+s.lat,+s.lng],{icon:L.divIcon({className:'',html:'<div class="pin s">'+(j+1)+'</div>',iconSize:[22,22],iconAnchor:[11,11]})}).bindPopup(pop(s,s.nights?s.nights+' notti':'Base')).addTo(sg)});
+let cur='all';
+function show(v){cur=v;groups.forEach((x,j)=>{(v==='all'||v===j)?x.g.addTo(map):map.removeLayer(x.g)});(v==='all'||v==='o')?og.addTo(map):map.removeLayer(og);(v==='all')?sg.addTo(map):map.removeLayer(sg);
+  document.querySelectorAll('#f button').forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));
+  const pts=v==='all'?all:v==='o'?D.others.filter(ok).map(o=>[+o.lat,+o.lng]):groups[v].d.stops.filter(ok).map(s=>[+s.lat,+s.lng]);
+  if(pts.length)map.fitBounds(pts,{padding:[40,40],maxZoom:16});list(v)}
+function list(v){const l=document.getElementById('l');l.textContent='';
+  const sec=(title,items,extra)=>{if(!items.length)return;const h=document.createElement('h2');h.textContent=title;l.append(h);const ol=document.createElement('ol');
+    items.forEach((p,k)=>{const li=document.createElement('li');const b=document.createElement('b');b.textContent=(extra?'':(k+1)+'. ')+p.name;li.append(b);
+      const sm=document.createElement('small');sm.textContent=[p.time,p.duration,p.area].filter(Boolean).join(' · ');li.append(sm);
+      li.onclick=()=>{if(p._m){map.setView(p._m.getLatLng(),16);p._m.openPopup()}};ol.append(li)});l.append(ol)};
+  if(v==='all'){groups.forEach(x=>sec(x.name+(x.d.base?' · '+x.d.base:''),x.d.stops));sec('Altro',D.others,1)}
+  else if(v==='o')sec('Altro',D.others,1);else sec(groups[v].name+(groups[v].d.base?' · '+groups[v].d.base:''),groups[v].d.stops)}
+const f=document.getElementById('f');
+[['all','Tutto'],...groups.map((x,j)=>[j,x.name]),['o','Altro']].forEach(([v,n])=>{const b=document.createElement('button');b.dataset.v=String(v);b.textContent=n;b.onclick=()=>show(v);f.append(b)});
+if(all.length)show('all');else map.setView([45,10],4);
+</script></body></html>

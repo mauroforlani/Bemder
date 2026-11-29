@@ -123,6 +123,7 @@ button{font:600 16px var(--hub-body);min-height:44px;border-radius:10px;border:0
 @media(prefers-reduced-motion:no-preference){.trip{animation:in .4s ease-out}@keyframes in{from{opacity:0;transform:translateY(10px)}}}
 
 /* ---- allineamento al layout dell'Hub ---- */
+.lnk2{background:none;border:0;padding:0;min-height:0;font:inherit;text-decoration:underline;cursor:pointer}
 .hub-bar *{min-width:auto}
 :root{--bg:var(--hub-paper);--ink:var(--hub-text);--muted:var(--hub-soft);--co:var(--hub-c-viaggi);--co2:var(--hub-c-viaggi);--acc:var(--hub-c-viaggi);--card:var(--hub-paper);--line:var(--hub-line)}
 body{background:var(--hub-paper);line-height:1.5;-webkit-font-smoothing:antialiased}
@@ -378,6 +379,10 @@ function norm(t){t.days=t.days||[];t.days.forEach(d=>d.stops=d.stops||[]);t.othe
 function list(title,arr){return arr&&arr.length?`<div class="box"><h4>${esc(title)}</h4><ul>${arr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
 function mut(i,fn){(hist[i]=hist[i]||[]).push(JSON.stringify(trips[i]));if(hist[i].length>30)hist[i].shift();fn(trips[i]);saveTrip(trips[i]);render()}
 function dayOpts(t,cur,withOther){return `<option value="">Sposta in…</option>`+t.days.map((d,j)=>j===cur?'':`<option value="${j}">${esc(d.label||'Giorno '+(j+1))}</option>`).join('')+(withOther?`<option value="o">Altro (togli dal programma)</option>`:'')}
+function allHtml(t){
+  const rows=t.days.map((x,j)=>`<h3><button class="lnk2 gotoday" data-d="${j}" title="Apri e modifica questo giorno" style="color:${COL[j%COL.length]}">${esc(x.label||'Giorno '+(j+1))}</button>${x.theme?` <span class="dur">· ${esc(x.theme)}</span>`:''}</h3>${x.base?`<p class="tr" style="margin:0 0 6px">Notte a ${esc(x.base)}</p>`:''}
+    <ol class="stops">${x.stops.map((s,k)=>`<li class="stop"><span class="time">${esc(s.time||'')}</span><div><span class="num" style="background:${COL[j%COL.length]}">${k+1}</span><b>${esc(s.name)}</b>${s.duration?`<span class="dur">· ${esc(s.duration)}</span>`:''}${s.why?`<p>${esc(s.why)}</p>`:''}</div></li>`).join('')||'<li class="empty">Nessuna tappa.</li>'}</ol>`).join('');
+  return rows+`<p class="tr" style="margin-top:14px">Per spostare o modificare le tappe apri il singolo giorno (clic sul nome del giorno).</p>`}
 function stopHtml(t,d,s,k){return `<li class="stop"><input class="tin" value="${esc(s.time)}" aria-label="Orario" data-k="${k}" placeholder="--:--"><div>
   <span class="num" style="background:${COL[d%COL.length]}">${k+1}</span><b>${esc(s.name)}</b>${s.duration?`<span class="dur">· ${esc(s.duration)}</span>`:''}
   ${s.why?`<p>${esc(s.why)}</p>`:''}${s.transit?`<p class="tr">↳ ${esc(s.transit)}</p>`:''}
@@ -394,28 +399,33 @@ function render(){
   const out=$('#out');
   if(!trips.length){out.innerHTML='<p class="empty">Il tuo itinerario apparirà qui.</p>';return}
   out.innerHTML=trips.map((t,i)=>{
-    norm(t);let d=sel[i]??0;if(d!=='o'&&!t.days[d])d=0;
-    const day=d==='o'?null:t.days[d]||{stops:[]};
+    norm(t);let d=sel[i]??0;if(d!=='o'&&d!=='all'&&!t.days[d])d=0;
+    const day=(d==='o'||d==='all')?null:t.days[d]||{stops:[]};
     return `<article class="trip" data-i="${i}">
     <header><div><span class="stamp">${esc(t.city)}</span><h2>${esc(t.title||t.city)}</h2><p class="intro">${esc(t.intro)}</p></div>
       <div class="actions" style="margin:0">${hist[i]&&hist[i].length?'<button class="ghost un">Annulla modifica</button>':''}<button class="ghost mp">Mappa a schermo intero ↗</button><button class="ghost cp">Copia testo</button><button class="ghost rm" title="Chiude la scheda, resta nei salvati">Chiudi</button></div></header>
     ${t.kind==='tour'&&t.stages&&t.stages.length?`<div class="stages">${t.stages.map((g,j)=>`<span class="stg" title="${esc(g.why)}"><b>${j+1}. ${esc(g.name)}</b> <small>${g.nights?esc(g.nights)+(+g.nights===1?' notte':' notti'):''}</small></span>`).join('<span class="arr">→</span>')}<a class="sm lk" href="${esc(route(t,t.stages,'driving'))}" target="_blank" rel="noopener">Tour intero in Google Maps ↗</a></div>`:''}
-    <div class="tabs" role="tablist">${t.days.map((x,j)=>`<button role="tab" aria-selected="${j===d}" data-d="${j}"><i class="dot" style="background:${COL[j%COL.length]}"></i>${esc(x.label||'Giorno '+(j+1))} <small>${x.stops.length}</small>${x.base?`<span class="bs">${esc(x.base)}</span>`:''}</button>`).join('')}<button role="tab" aria-selected="${d==='o'}" data-d="o"><i class="dot ringdot"></i>Altro <small>${t.others.length}</small></button></div>
-    <div class="gmap">${day&&day.stops.length?`<a class="primary gbtn" href="${esc(route(t,day.stops,t.kind==='tour'&&t.move==='auto'?'driving':'walking'))}" target="_blank" rel="noopener">Apri il percorso di ${esc(day.label||'questo giorno')} in Google Maps ↗</a>`:''}${!day&&t.others.length?`<a class="primary gbtn" href="${esc('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('attrazioni '+t.city))}" target="_blank" rel="noopener">Apri ${esc(t.city)} in Google Maps ↗</a>`:''}</div>
+    <div class="tabs" role="tablist"><button role="tab" aria-selected="${d==='all'}" data-d="all"><i class="dot" style="background:var(--hub-ink)"></i>Tutti i giorni <small>${t.days.reduce((n,x)=>n+x.stops.length,0)}</small></button>${t.days.map((x,j)=>`<button role="tab" aria-selected="${j===d}" data-d="${j}"><i class="dot" style="background:${COL[j%COL.length]}"></i>${esc(x.label||'Giorno '+(j+1))} <small>${x.stops.length}</small>${x.base?`<span class="bs">${esc(x.base)}</span>`:''}</button>`).join('')}<button role="tab" aria-selected="${d==='o'}" data-d="o"><i class="dot ringdot"></i>Altro <small>${t.others.length}</small></button></div>
+    <div class="gmap">${day&&day.stops.length?`<a class="primary gbtn" href="${esc(route(t,day.stops,t.kind==='tour'&&t.move==='auto'?'driving':'walking'))}" target="_blank" rel="noopener">Apri il percorso di ${esc(day.label||'questo giorno')} in Google Maps ↗</a>`:''}${d==='o'&&t.others.length?`<a class="primary gbtn" href="${esc('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('attrazioni '+t.city))}" target="_blank" rel="noopener">Apri ${esc(t.city)} in Google Maps ↗</a>`:''}</div>
     <div class="lmap" role="region" aria-label="Mappa dei luoghi"></div>
-    <p class="leg">${d==='o'?'Cerchi vuoti: altri luoghi non in programma. Tocca un segnaposto per i dettagli.':'Numeri: tappe del giorno selezionato; i puntini piccoli sono gli altri giorni. Tocca un segnaposto per i dettagli.'}</p>
-    <div class="day">${day?`<h3>${esc(day.theme)}</h3>${day.base?`<p class="tr" style="margin:0 0 6px">Notte a ${esc(day.base)}</p>`:''}<ol class="stops">${day.stops.map((s,k)=>stopHtml(t,d,s,k)).join('')||'<li class="empty">Nessuna tappa: aggiungine dal tab Altro.</li>'}</ol>`
+    <p class="leg">${d==='all'?'Tutte le tappe di tutti i giorni: ogni colore è un giorno e i numeri indicano l\'ordine delle tappe; i cerchi vuoti sono altri luoghi non in programma. Tocca un segnaposto per i dettagli.':d==='o'?'Cerchi vuoti: altri luoghi non in programma. Tocca un segnaposto per i dettagli.':'Numeri: tappe del giorno selezionato; i puntini piccoli sono gli altri giorni. Tocca un segnaposto per i dettagli.'}</p>
+    <div class="day">${d==='all'?allHtml(t):day?`<h3>${esc(day.theme)}</h3>${day.base?`<p class="tr" style="margin:0 0 6px">Notte a ${esc(day.base)}</p>`:''}<ol class="stops">${day.stops.map((s,k)=>stopHtml(t,d,s,k)).join('')||'<li class="empty">Nessuna tappa: aggiungine dal tab Altro.</li>'}</ol>`
       :`<h3>Altri luoghi da vedere</h3><ol class="stops">${t.others.map((o,k)=>otherHtml(t,o,k)).join('')||'<li class="empty">Nessun altro luogo.</li>'}</ol>
       <form class="newpoi"><input placeholder="Aggiungi un luogo a mano" aria-label="Nuovo luogo"><button class="primary">Aggiungi</button></form>`}</div>
     <div class="extras">${list('Da prenotare in anticipo',t.book_ahead)}${list('Pass e trasporti',t.passes)}${list('Se piove',t.if_rain)}</div>
     <form class="refine"><input placeholder="Chiedi all'agente: es. riorganizza gli orari del giorno 2" aria-label="Richiesta di modifica"><button class="primary">Chiedi</button><span class="status rs" aria-live="polite"></span></form>
     </article>`}).join('');
   out.querySelectorAll('.trip').forEach(el=>{
-    const i=+el.dataset.i,t=trips[i],dd=sel[i]??0,d=dd==='o'?'o':(t.days[dd]?dd:0);
-    el.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{sel[i]=b.dataset.d==='o'?'o':+b.dataset.d;render()});
+    const i=+el.dataset.i,t=trips[i],dd=sel[i]??0,d=(dd==='o'||dd==='all')?dd:(t.days[dd]?dd:0);
+    el.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{sel[i]=(b.dataset.d==='o'||b.dataset.d==='all')?b.dataset.d:+b.dataset.d;render()});
+    el.querySelectorAll('.gotoday').forEach(b=>b.onclick=()=>{sel[i]=+b.dataset.d;render();el.scrollIntoView({block:'start'})});
     el.querySelector('.rm').onclick=()=>{trips.splice(i,1);sel={};render()};
     const un=el.querySelector('.un');if(un)un.onclick=()=>{trips[i]=JSON.parse(hist[i].pop());saveTrip(trips[i]);render()};
-    el.querySelector('.mp').onclick=()=>{const u=URL.createObjectURL(new Blob([mapHtml(t)],{type:'text/html'}));const w=window.open(u,'_blank');if(!w)location.href=u};
+    el.querySelector('.mp').onclick=()=>{
+      // la mappa a schermo intero è una pagina del sito (mappa.html): così OpenStreetMap vede da dove arriva la richiesta e serve le tessere
+      let okS=false;try{localStorage.setItem('wfp-fullmap',JSON.stringify({city:t.city,title:t.title||t.city,days:t.days,others:t.others,stages:t.stages||[],col:COL}));okS=true}catch(err){}
+      if(okS){const w=window.open('mappa.html','_blank');if(!w)location.href='mappa.html'}
+      else{const u=URL.createObjectURL(new Blob([mapHtml(t)],{type:'text/html'}));const w=window.open(u,'_blank');if(!w)location.href=u}};
     el.querySelector('.cp').onclick=async e=>{try{await navigator.clipboard.writeText(toText(t));e.target.textContent='Copiato'}catch(err){e.target.textContent='Copia non riuscita'}};
     const S=()=>t.days[d].stops;
     el.querySelectorAll('.tin').forEach(x=>x.onchange=()=>mut(i,()=>{S()[+x.dataset.k].time=x.value.trim()}));
@@ -442,12 +452,12 @@ function initMap(box,t,d,i){
   const m=L.map(box,{scrollWheelZoom:false});m._key=`${i}|${t.city}|${d}`;maps.push(m);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(m);
   const focus=[],all=[];
-  t.days.forEach((x,j)=>{const c=COL[j%COL.length],h=j===d,pts=[];
+  t.days.forEach((x,j)=>{const c=COL[j%COL.length],h=d==='all'||j===d,pts=[];
     x.stops.forEach((s,k)=>{if(!ok(s))return;const ll=[+s.lat,+s.lng];pts.push(ll);all.push(ll);if(h)focus.push(ll);
       L.marker(ll,{icon:h?icon('',k+1,26,c):icon('f','',12,c),zIndexOffset:h?1000:0}).bindPopup(pop(s,x.label,t.city)).addTo(m)});
-    if(pts.length>1)L.polyline(pts,{color:c,weight:h?4:2,opacity:h?.85:.3,dashArray:h?null:'4 6'}).addTo(m)});
+    if(pts.length>1)L.polyline(pts,{color:c,weight:h?4:2,opacity:h?(d==='all'?.7:.85):.3,dashArray:h?null:'4 6'}).addTo(m)});
   t.others.forEach(o=>{if(!ok(o))return;const ll=[+o.lat,+o.lng];all.push(ll);if(d==='o')focus.push(ll);
-    L.marker(ll,{icon:icon('o','',18),opacity:d==='o'?1:.5}).bindPopup(pop(o,o.area||'Altro',t.city)).addTo(m)});
+    L.marker(ll,{icon:icon('o','',18),opacity:(d==='o'||d==='all')?1:.5}).bindPopup(pop(o,o.area||'Altro',t.city)).addTo(m)});
   (t.stages||[]).forEach((g,j)=>{if(!ok(g))return;const ll=[+g.lat,+g.lng];all.push(ll);
     L.marker(ll,{icon:icon('s',j+1,22)}).bindPopup(pop(g,g.nights?g.nights+' notti':'Base',t.city)).addTo(m)});
   const v=lastView[m._key];
