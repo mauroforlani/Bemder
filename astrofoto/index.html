@@ -301,6 +301,7 @@ main{max-width:1440px;margin:0 auto;padding:40px 64px 100px}
 .sk-bottom .sk-pill{height:36px;border-radius:18px;padding:0 12px;width:auto;font:11px 'IBM Plex Mono',monospace}
 .sk-bottom input[type=date],.sk-bottom input[type=time]{background:#0b1020cc;border:1px solid #ffffff30;color:#fff;border-radius:18px;height:36px;padding:0 10px;font:12px 'IBM Plex Mono',monospace;color-scheme:dark}
 #skSlider{width:100%}
+.sk-modal-btn2{margin-top:8px!important;background:var(--bg)!important;color:var(--ink)!important}
 .sk-modal-btn{margin-top:16px;width:100%;padding:12px;border-radius:4px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:500 13px 'Inter',sans-serif;cursor:pointer}
 @media(min-width:700px){.sk-card{left:auto;right:70px;margin:0;bottom:130px}}
 
@@ -5509,6 +5510,10 @@ function injectEntryPoints(){
           b=document.createElement('button');b.id='modalSkyBtn';b.className='sk-modal-btn';b.textContent='Dettagli';
           b.onclick=()=>openDetails(obj);
           body.appendChild(b);
+          const old=$('modalSkyBtn2');if(old)old.remove();
+          const b2=document.createElement('button');b2.id='modalSkyBtn2';b2.className='sk-modal-btn sk-modal-btn2';b2.textContent='✦ Planetario';
+          b2.onclick=()=>{const ovl=$('modalOverlay');ovl.dataset.origin='catalog';closeModal();openSky(obj);};
+          body.appendChild(b2);
         }
       }catch(e){}
       return r;
