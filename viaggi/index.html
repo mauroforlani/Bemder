@@ -390,7 +390,18 @@ Arrivo primo giorno: ${o.arr||'giornata piena'}
 Partenza ultimo giorno: ${o.dep||'giornata piena'}
 Preferenze: ${o.extra||'nessuna'}`;
 }
-function parse(t){const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('risposta non valida');return JSON.parse(t.slice(a,b+1))}
+function parse(t){
+  // estrae il primo oggetto JSON completo (anche se Claude aggiunge testo o ```json prima/dopo) e ripara i difetti più comuni
+  const a=t.indexOf('{');if(a<0)throw {code:'parse',message:'nessun JSON nella risposta'};
+  let depth=0,inS=false,esc=false,out='';
+  for(let i=a;i<t.length;i++){const c=t[i];
+    if(inS){if(esc){esc=false;out+=c}else if(c==='\\'){esc=true;out+=c}else if(c==='"'){inS=false;out+=c}else if(c==='\n'||c==='\r'||c==='\t')out+=' ';else out+=c;continue}
+    if(c==='"'){inS=true;out+=c;continue}
+    out+=c;if(c==='{'||c==='[')depth++;else if(c==='}'||c===']'){depth--;if(depth===0)break}}
+  if(depth>0)throw {code:'trunc'};
+  try{return JSON.parse(out)}catch(e1){
+    try{return JSON.parse(out.replace(/,\s*([}\]])/g,'$1'))}catch(e2){throw {code:'parse',message:e1.message}}}
+}
 
 const API={key:()=>{try{return localStorage.getItem('wfp-key')||''}catch(e){return''}},model:()=>{try{return localStorage.getItem('wfp-model')||'claude-sonnet-5-5'}catch(e){return'claude-sonnet-5-5'}}};
 async function callClaude(prompt,{maxTokens=32000,onText}={}){
@@ -413,7 +424,12 @@ async function callClaude(prompt,{maxTokens=32000,onText}={}){
 async function ask(p,status){
   status.textContent='Contatto Claude…';
   const t=await callClaude(p,{onText:x=>{status.textContent=`Sto scrivendo l'itinerario… (${x.length} caratteri)`}});
-  return parse(t);
+  try{return parse(t)}catch(e){
+    if(!e||e.code!=='parse')throw e;
+    status.textContent='La risposta non era leggibile, riprovo…';        // un solo nuovo tentativo automatico
+    const t2=await callClaude(p+'\n\nIMPORTANTE: rispondi SOLO con un unico oggetto JSON valido (virgolette interne escapate, nessuna virgola finale, nessun testo fuori dal JSON).',{onText:x=>{status.textContent=`Riprovo… (${x.length} caratteri)`}});
+    return parse(t2);
+  }
 }
 
 const COL=['#1f47c9','#ff5a3c','#0e9f8e','#9b3ad6','#d98a00','#d6336c','#2a8fd6'];
@@ -567,7 +583,7 @@ if(all.length)show('all');else map.setView([45,10],4);
 }
 function toText(t){let s=`${t.title||t.city}\n${t.intro||''}\n`;if(t.stages&&t.stages.length)s+='\nTappe: '+t.stages.map(g=>`${g.name}${g.nights?' ('+g.nights+' notti)':''}`).join(' → ')+'\n';(t.days||[]).forEach(d=>{s+=`\n${d.label} – ${d.theme||''}${d.base?' · notte a '+d.base:''}\n`;(d.stops||[]).forEach(x=>s+=`  ${x.time}  ${x.name}${x.duration?' ('+x.duration+')':''} – ${x.why||''}${x.transit?'\n         ↳ '+x.transit:''}\n`)});
   [['Altri luoghi',(t.others||[]).map(o=>o.name)],['Da prenotare',t.book_ahead],['Pass e trasporti',t.passes],['Se piove',t.if_rain]].forEach(([k,a])=>{if(a&&a.length)s+=`\n${k}:\n`+a.map(x=>'  • '+x).join('\n')+'\n'});return s}
-function msg(e){const c=e&&e.code;return c==='nokey'?"Inserisci prima la tua chiave API (pulsante «Chiave API» in alto).":c==='auth'?'Chiave API non valida o senza credito: controllala nelle impostazioni.':c==='rate_limited'?'Troppe richieste, riprova tra un minuto.':c==='overloaded'?'Claude è sovraccarico in questo momento, riprova tra poco.':c==='trunc'?'Il programma è troppo lungo per una sola risposta: prova con meno giorni.':c==='net'?'Connessione non riuscita: controlla internet.':c==='api'?'Errore da Claude: '+(e.message||'richiesta non valida'):'Qualcosa è andato storto, riprova.'}
+function msg(e){const c=e&&e.code;return c==='nokey'?"Inserisci prima la tua chiave API (pulsante «Chiave API» in alto).":c==='auth'?'Chiave API non valida o senza credito: controllala nelle impostazioni.':c==='rate_limited'?'Troppe richieste, riprova tra un minuto.':c==='overloaded'?'Claude è sovraccarico in questo momento, riprova tra poco.':c==='trunc'?'Il programma è troppo lungo per una sola risposta: prova con meno giorni.':c==='net'?'Connessione non riuscita: controlla internet.':c==='parse'?'La risposta di Claude non era leggibile nemmeno al secondo tentativo ('+(e.message||'JSON non valido')+'): riprova, o scegli meno giorni.':c==='api'?'Errore da Claude: '+(e.message||'richiesta non valida'):'Qualcosa è andato storto'+(e&&e.message?' ('+e.message+')':'')+', riprova.'}
 let mode='weekend';
 const kindOf=t=>t.kind==='tour'?'tour':'weekend';
 function saveTrip(t){t._u=Date.now();const all=store.get().filter(x=>!(x.city===t.city&&kindOf(x)===kindOf(t)));all.unshift(t);store.set(all);drawSaved();SYNC.schedule()}
