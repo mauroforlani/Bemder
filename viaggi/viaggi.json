@@ -1,5 +1,347 @@
 [
  {
+  "city": "Madrid",
+  "title": "Madrid in 3 giorni: Austrias, arte e parchi",
+  "intro": "Un itinerario a ritmo medio tra il centro storico asburgico e il Palazzo Reale, il Prado con il Retiro e il Paseo del Arte. Il primo giorno parte alle 12:00 dopo l'arrivo e l'ultimo si chiude con comodo prima della partenza delle 20:00.",
+  "days": [
+   {
+    "label": "Giorno 1",
+    "theme": "Centro storico (Sol, Austrias) e Palazzo Reale, Plaza de España",
+    "stops": [
+     {
+      "time": "12:00",
+      "name": "Puerta del Sol",
+      "duration": "30m",
+      "why": "Il cuore di Madrid, con il Km 0, la statua dell'Orso e il Madrono e la Real Casa de Correos.",
+      "transit": "Dall'alloggio in metro fino a Sol (linee 1, 2, 3).",
+      "lat": 40.41692,
+      "lng": -3.70356
+     },
+     {
+      "time": "12:40",
+      "name": "Plaza Mayor",
+      "duration": "40m",
+      "why": "La grande piazza porticata del XVII secolo, simbolo della Madrid storica.",
+      "transit": "A piedi 5 minuti da Puerta del Sol lungo Calle Mayor.",
+      "lat": 40.4154,
+      "lng": -3.7074
+     },
+     {
+      "time": "13:30",
+      "name": "Plaza de la Villa",
+      "duration": "20m",
+      "why": "Una delle piazze più antiche, con la Casa de la Villa e la Torre de los Lujanes.",
+      "transit": "A piedi 5 minuti da Plaza Mayor lungo Calle Mayor.",
+      "lat": 40.41555,
+      "lng": -3.7104
+     },
+     {
+      "time": "13:50",
+      "name": "Pausa",
+      "duration": "1h",
+      "why": "Pausa nella zona di Plaza de la Villa.",
+      "transit": "Sul posto.",
+      "lat": 40.41555,
+      "lng": -3.7104
+     },
+     {
+      "time": "14:50",
+      "name": "Cattedrale dell'Almudena",
+      "duration": "45m",
+      "why": "Cattedrale neoclassica con interno neogotico e cripta, di fronte al Palazzo Reale.",
+      "transit": "A piedi 5 minuti da Plaza de la Villa lungo Calle Mayor.",
+      "lat": 40.4157,
+      "lng": -3.7144
+     },
+     {
+      "time": "15:40",
+      "name": "Palazzo Reale",
+      "duration": "1h30",
+      "why": "La più grande residenza reale d'Europa per superficie, con sale sfarzose e l'Armeria Real.",
+      "transit": "A piedi 3 minuti attraversando Plaza de la Armería.",
+      "lat": 40.418,
+      "lng": -3.7143
+     },
+     {
+      "time": "17:15",
+      "name": "Jardines de Sabatini",
+      "duration": "20m",
+      "why": "Giardino geometrico con vista sulla facciata nord del Palazzo Reale.",
+      "transit": "A piedi 3 minuti, lungo il lato nord del Palazzo Reale.",
+      "lat": 40.4197,
+      "lng": -3.7145
+     },
+     {
+      "time": "17:45",
+      "name": "Templo de Debod",
+      "duration": "45m",
+      "why": "Tempio egizio autentico del IV secolo a.C. in un parco, ottimo punto per il tramonto. L'orario del tramonto varia con la stagione, quindi anticipa o posticipa la tappa di conseguenza.",
+      "transit": "A piedi 12 minuti da Sabatini attraverso Calle Ferraz o il Parque de la Montaña.",
+      "lat": 40.42401,
+      "lng": -3.71776
+     },
+     {
+      "time": "18:45",
+      "name": "Plaza de España",
+      "duration": "30m",
+      "why": "Grande piazza con il monumento a Cervantes e gli edifici Edificio España e Torre de Madrid.",
+      "transit": "A piedi 8 minuti da Templo de Debod lungo Calle Ferraz.",
+      "lat": 40.4234,
+      "lng": -3.7122
+     }
+    ]
+   },
+   {
+    "label": "Giorno 2",
+    "theme": "Prado, Retiro e Paseo de la Castellana/Gran Vía",
+    "stops": [
+     {
+      "time": "10:00",
+      "name": "Museo del Prado",
+      "duration": "2h30",
+      "why": "Uno dei maggiori musei d'arte al mondo: Velázquez (Las Meninas), Goya, El Greco, Bosch.",
+      "transit": "Metro linea 2 fino a Banco de España e 10 minuti a piedi, oppure linea 1 fino ad Atocha e 10 minuti a piedi.",
+      "lat": 40.4138,
+      "lng": -3.6921
+     },
+     {
+      "time": "12:45",
+      "name": "Parco del Retiro e Palacio de Cristal",
+      "duration": "1h15",
+      "why": "Il grande parco storico di Madrid, con il Palacio de Cristal in vetro e ferro e il laghetto adiacente.",
+      "transit": "A piedi 10 minuti dal Prado fino alla Puerta de Felipe IV, poi dentro il parco.",
+      "lat": 40.4152,
+      "lng": -3.6826
+     },
+     {
+      "time": "14:00",
+      "name": "Pausa",
+      "duration": "1h",
+      "why": "Pausa nel parco o nelle sue vicinanze.",
+      "transit": "Sul posto.",
+      "lat": 40.4152,
+      "lng": -3.6826
+     },
+     {
+      "time": "15:00",
+      "name": "Estanque Grande e Monumento ad Alfonso XII",
+      "duration": "30m",
+      "why": "Il laghetto con il grande monumento è l'immagine classica del Retiro.",
+      "transit": "A piedi 10 minuti dal Palacio de Cristal.",
+      "lat": 40.4199,
+      "lng": -3.6843
+     },
+     {
+      "time": "15:45",
+      "name": "Puerta de Alcalá",
+      "duration": "15m",
+      "why": "Arco trionfale neoclassico, simbolo della città.",
+      "transit": "A piedi 8 minuti dall'uscita Puerta de la Independencia.",
+      "lat": 40.42,
+      "lng": -3.6889
+     },
+     {
+      "time": "16:15",
+      "name": "Plaza de Cibeles e Palacio de Cibeles",
+      "duration": "1h",
+      "why": "Piazza con la fontana simbolo di Madrid. Il mirador del Palacio de Cibeles offre una bella vista (verifica gli orari).",
+      "transit": "A piedi 7 minuti lungo Calle de Alcalá.",
+      "lat": 40.4189,
+      "lng": -3.6925
+     },
+     {
+      "time": "17:30",
+      "name": "Gran Vía ed Edificio Metrópolis",
+      "duration": "45m",
+      "why": "Il grande viale dei primi del Novecento con edifici in stile eclettico e Art Déco.",
+      "transit": "A piedi 10 minuti lungo Calle de Alcalá.",
+      "lat": 40.41844,
+      "lng": -3.69911
+     },
+     {
+      "time": "18:30",
+      "name": "Azotea del Círculo de Bellas Artes",
+      "duration": "45m",
+      "why": "Terrazza panoramica a 360° sul centro, ideale per il tramonto (l'orario varia con la stagione). L'accesso è a pagamento.",
+      "transit": "A piedi 2 minuti dall'Edificio Metrópolis.",
+      "lat": 40.41873,
+      "lng": -3.69838
+     }
+    ]
+   },
+   {
+    "label": "Giorno 3",
+    "theme": "Paseo del Arte e Barrio de las Letras",
+    "stops": [
+     {
+      "time": "10:00",
+      "name": "Museo Reina Sofía",
+      "duration": "2h",
+      "why": "Arte moderno e contemporaneo, con il Guernica di Picasso. Chiuso il martedì: in tal caso scambia questa giornata con il Giorno 2.",
+      "transit": "Metro linea 1 fino ad Atocha, 5 minuti a piedi.",
+      "lat": 40.408,
+      "lng": -3.6945
+     },
+     {
+      "time": "12:20",
+      "name": "Real Jardín Botánico",
+      "duration": "1h",
+      "why": "Giardino ottocentesco accanto al Prado, ottimo per una passeggiata tranquilla.",
+      "transit": "A piedi 12 minuti dal Reina Sofía lungo Paseo del Prado.",
+      "lat": 40.4111,
+      "lng": -3.6903
+     },
+     {
+      "time": "13:30",
+      "name": "Pausa",
+      "duration": "1h15",
+      "why": "Pausa nella zona del Paseo del Prado.",
+      "transit": "Sul posto.",
+      "lat": 40.4111,
+      "lng": -3.6903
+     },
+     {
+      "time": "14:45",
+      "name": "Museo Thyssen-Bornemisza",
+      "duration": "1h30",
+      "why": "Una collezione che attraversa sette secoli di storia dell'arte, dal Rinascimento al Novecento.",
+      "transit": "A piedi 15 minuti dal Jardín Botánico lungo Paseo del Prado.",
+      "lat": 40.4161,
+      "lng": -3.6947
+     },
+     {
+      "time": "16:30",
+      "name": "Plaza de Santa Ana e Barrio de las Letras",
+      "duration": "1h",
+      "why": "Il quartiere letterario, con le vie dove vissero Cervantes e Lope de Vega.",
+      "transit": "A piedi 8 minuti dal Thyssen lungo Calle de Zorrilla.",
+      "lat": 40.4147,
+      "lng": -3.7007
+     },
+     {
+      "time": "17:45",
+      "name": "Pausa",
+      "duration": "1h",
+      "why": "Tempo per recuperare i bagagli prima della partenza delle 20:00.",
+      "transit": "A piedi 5 minuti verso Puerta del Sol.",
+      "lat": 40.41692,
+      "lng": -3.70356
+     }
+    ]
+   }
+  ],
+  "others": [
+   {
+    "name": "Stadio Santiago Bernabéu",
+    "area": "Chamartín",
+    "duration": "2h",
+    "why": "Lo stadio del Real Madrid con tour e museo.",
+    "lat": 40.45309,
+    "lng": -3.68835
+   },
+   {
+    "name": "Plaza de Toros de Las Ventas",
+    "area": "Salamanca",
+    "duration": "1h",
+    "why": "La più importante arena di Madrid, in stile neomudéjar.",
+    "lat": 40.43194,
+    "lng": -3.66167
+   },
+   {
+    "name": "Museo Sorolla",
+    "area": "Chamberí",
+    "duration": "1h15",
+    "why": "Casa-museo del pittore Joaquín Sorolla, con un bel giardino andaluso.",
+    "lat": 40.43623,
+    "lng": -3.69139
+   },
+   {
+    "name": "Museo Arqueológico Nacional",
+    "area": "Salamanca",
+    "duration": "1h30",
+    "why": "Dalla preistoria al Medioevo, con la replica della grotta di Altamira.",
+    "lat": 40.4239,
+    "lng": -3.689
+   },
+   {
+    "name": "Faro de Moncloa",
+    "area": "Moncloa",
+    "duration": "45m",
+    "why": "Torre panoramica con vista a 360° sulla città.",
+    "lat": 40.4353,
+    "lng": -3.7222
+   },
+   {
+    "name": "Teleférico de Madrid e Casa de Campo",
+    "area": "Parque del Oeste",
+    "duration": "1h30",
+    "why": "Funivia sopra il parco con vista sul Palazzo Reale e sulla città.",
+    "lat": 40.4237,
+    "lng": -3.7199
+   },
+   {
+    "name": "Basílica de San Francisco el Grande",
+    "area": "La Latina",
+    "duration": "45m",
+    "why": "Chiesa neoclassica con una delle cupole più grandi di Spagna.",
+    "lat": 40.4108,
+    "lng": -3.7183
+   },
+   {
+    "name": "Museo Cerralbo",
+    "area": "Argüelles",
+    "duration": "1h",
+    "why": "Palazzo-museo ottocentesco con interni conservati intatti.",
+    "lat": 40.4239,
+    "lng": -3.7139
+   },
+   {
+    "name": "Real Monasterio de las Descalzas Reales",
+    "area": "Centro",
+    "duration": "1h",
+    "why": "Convento reale del XVI secolo con collezioni d'arte (visite guidate).",
+    "lat": 40.4182,
+    "lng": -3.7059
+   },
+   {
+    "name": "Parque del Capricho",
+    "area": "Barajas",
+    "duration": "1h30",
+    "why": "Giardino romantico del XVIII secolo, poco turistico.",
+    "lat": 40.451,
+    "lng": -3.597
+   },
+   {
+    "name": "Toledo (gita in giornata)",
+    "area": "Fuori città, circa 35 minuti in treno",
+    "duration": "giornata",
+    "why": "Città storica patrimonio UNESCO.",
+    "lat": 39.8628,
+    "lng": -4.0273
+   }
+  ],
+  "book_ahead": [
+   "Palazzo Reale: prenota per evitare la coda nei periodi di alta stagione.",
+   "Museo del Prado: biglietto online con fascia oraria per entrare all'apertura senza fila.",
+   "Museo Reina Sofía e Thyssen: prenota online, soprattutto nei fine settimana e nelle fasce gratuite.",
+   "Bernabéu Tour: prenota se lo inserisci nel programma.",
+   "Azotea del Círculo de Bellas Artes: biglietto online per evitare attese."
+  ],
+  "passes": [
+   "Abono Turístico di Madrid (1-7 giorni, zona A): conveniente se usi molto metro e bus; per il supplemento aeroporto verifica le tariffe.",
+   "Paseo del Arte (biglietto combinato Prado, Reina Sofía, Thyssen): verifica il prezzo, può convenire se visiti tutti e tre."
+  ],
+  "if_rain": [
+   "Museo del Prado, Reina Sofía e Thyssen (anche per più tempo).",
+   "Palazzo Reale e Cattedrale dell'Almudena.",
+   "Palacio de Cristal (struttura in vetro al Retiro).",
+   "Museo Arqueológico Nacional.",
+   "Museo Sorolla o Museo Cerralbo.",
+   "Real Monasterio de las Descalzas Reales."
+  ],
+  "_u": 1796064909406
+ },
+ {
   "city": "Londra",
   "title": "Londra in 3 giorni: i grandi classici",
   "intro": "Tre giorni pieni per vedere i simboli di Londra, da Westminster alla City, fino a musei e parchi. Ogni giornata è organizzata per zone vicine, con i luoghi più affollati all'apertura e i panorami verso il tramonto.",
