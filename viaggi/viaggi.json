@@ -1,5 +1,1258 @@
 [
  {
+  "kind": "tour",
+  "city": "Yellowstone, Grand Teton, Zion",
+  "title": "Grande anello dei parchi: Yellowstone, Grand Teton, Arches e Zion da Salt Lake City",
+  "intro": "Un anello di 16 giorni in auto a noleggio da Salt Lake City: geyser e fauna di Yellowstone, le vette del Grand Teton, i canyon rossi dello Utah e infine Zion. Si dorme in 7 basi senza tornare indietro e si rientra a Salt Lake City.",
+  "stages": [
+   {
+    "name": "West Yellowstone",
+    "nights": 2,
+    "why": "Ingresso ovest di Yellowstone, vicino a Old Faithful, Grand Prismatic e ai bacini geotermali.",
+    "lat": 44.6623,
+    "lng": -111.1041
+   },
+   {
+    "name": "Gardiner",
+    "nights": 2,
+    "why": "Ingresso nord storico, comodo per Mammoth Hot Springs e per Lamar Valley, la zona migliore per vedere la fauna.",
+    "lat": 45.0328,
+    "lng": -110.7094
+   },
+   {
+    "name": "Jackson",
+    "nights": 3,
+    "why": "Base per il Grand Teton: laghi, panorami sulla catena montuosa e sentieri facili.",
+    "lat": 43.4799,
+    "lng": -110.7624
+   },
+   {
+    "name": "Vernal",
+    "nights": 2,
+    "why": "Tappa di collegamento verso sud con Flaming Gorge e Dinosaur National Monument.",
+    "lat": 40.4555,
+    "lng": -109.5287
+   },
+   {
+    "name": "Moab",
+    "nights": 2,
+    "why": "Base per Arches e Canyonlands, tra archi di roccia rossa e panorami sul deserto.",
+    "lat": 38.5733,
+    "lng": -109.5498
+   },
+   {
+    "name": "Bryce Canyon City",
+    "nights": 2,
+    "why": "Vicino agli anfiteatri di hoodoo arancioni di Bryce Canyon, con tramonti e albe molto scenografici.",
+    "lat": 37.6743,
+    "lng": -112.1573
+   },
+   {
+    "name": "Springdale",
+    "nights": 2,
+    "why": "Porta d'ingresso di Zion National Park, con navetta e sentieri tra pareti verticali.",
+    "lat": 37.1889,
+    "lng": -112.9986
+   }
+  ],
+  "days": [
+   {
+    "label": "Giorno 1",
+    "base": "West Yellowstone",
+    "theme": "Salt Lake City → Idaho Falls → West Yellowstone",
+    "stops": [
+     {
+      "time": "8:30",
+      "name": "Temple Square",
+      "duration": "1h15",
+      "why": "Il cuore storico di Salt Lake City, con il Tempio, il Tabernacolo e i giardini, prima di lasciare la città.",
+      "transit": "Partenza in auto dal centro di Salt Lake City, parcheggio in zona, poi a piedi",
+      "lat": 40.77072,
+      "lng": -111.89105
+     },
+     {
+      "time": "12:45",
+      "name": "Idaho Falls Greenbelt e cascate sullo Snake River",
+      "duration": "1h",
+      "why": "Passeggiata lungo le cascate in pieno centro, una pausa piacevole a metà del lungo trasferimento.",
+      "transit": "In auto lungo l'I-15 verso nord, circa 3h (330 km)",
+      "lat": 43.4941,
+      "lng": -112.0359
+     },
+     {
+      "time": "15:15",
+      "name": "Upper Mesa Falls",
+      "duration": "1h15",
+      "why": "Una cascata larga circa 90 m sul Henrys Fork, raggiungibile con brevi passerelle panoramiche.",
+      "transit": "In auto da Idaho Falls lungo la Mesa Falls Scenic Byway, circa 1h15",
+      "lat": 44.1692,
+      "lng": -111.2994
+     },
+     {
+      "time": "17:45",
+      "name": "Grizzly & Wolf Discovery Center",
+      "duration": "1h15",
+      "why": "Un primo incontro con orsi e lupi in sicurezza, ideale per prepararsi al parco il giorno dopo.",
+      "transit": "In auto verso est fino a West Yellowstone, circa 1h15",
+      "lat": 44.6577,
+      "lng": -111.0999
+     }
+    ]
+   },
+   {
+    "label": "Giorno 2",
+    "base": "West Yellowstone",
+    "theme": "Yellowstone: Old Faithful, Upper Geyser Basin e Grand Prismatic",
+    "stops": [
+     {
+      "time": "8:00",
+      "name": "Firehole Canyon Drive e Firehole Falls",
+      "duration": "45m",
+      "why": "Breve strada panoramica a senso unico lungo un canyon di roccia vulcanica con una bella cascata.",
+      "transit": "In auto dall'ingresso ovest, circa 30 min (23 km)",
+      "lat": 44.5615,
+      "lng": -110.8651
+     },
+     {
+      "time": "9:00",
+      "name": "Fountain Paint Pot",
+      "duration": "1h",
+      "why": "Pozze di fango ribollente, fumarole e piccoli geyser in un circuito breve e vario.",
+      "transit": "In auto, circa 10 min",
+      "lat": 44.5486,
+      "lng": -110.8079
+     },
+     {
+      "time": "10:15",
+      "name": "Midway Geyser Basin – Grand Prismatic Spring",
+      "duration": "1h15",
+      "why": "La più grande sorgente calda degli USA, con i celebri colori arcobaleno visibili dalla passerella.",
+      "transit": "In auto, circa 10 min",
+      "lat": 44.5251,
+      "lng": -110.838
+     },
+     {
+      "time": "11:45",
+      "name": "Grand Prismatic Overlook",
+      "duration": "1h",
+      "why": "Dal belvedere si vede l'intera sorgente dall'alto, con i suoi anelli di colore.",
+      "transit": "In auto fino al parcheggio di Fairy Falls, poi 15 min a piedi",
+      "lat": 44.5231,
+      "lng": -110.8342
+     },
+     {
+      "time": "13:15",
+      "name": "Old Faithful e Visitor Education Center",
+      "duration": "1h",
+      "why": "Il geyser più famoso al mondo: conviene controllare in anticipo l'orario previsto dell'eruzione.",
+      "transit": "In auto, circa 20 min",
+      "lat": 44.46049,
+      "lng": -110.8281
+     },
+     {
+      "time": "14:30",
+      "name": "Upper Geyser Basin e Morning Glory Pool",
+      "duration": "2h15",
+      "why": "Il bacino con più geyser al mondo, con passerelle fino alla pozza azzurra di Morning Glory.",
+      "transit": "A piedi dall'area di Old Faithful lungo le passerelle",
+      "lat": 44.475,
+      "lng": -110.8381
+     },
+     {
+      "time": "16:45",
+      "name": "Old Faithful Inn (visita della hall)",
+      "duration": "45m",
+      "why": "Lodge storico del 1904, tra i più grandi edifici in tronchi al mondo.",
+      "transit": "A piedi, circa 5 min",
+      "lat": 44.4599,
+      "lng": -110.8284
+     }
+    ]
+   },
+   {
+    "label": "Giorno 3",
+    "base": "Gardiner",
+    "theme": "Trasferimento: Norris Geyser Basin, Mammoth Hot Springs, Gardiner",
+    "stops": [
+     {
+      "time": "8:15",
+      "name": "Gibbon Falls",
+      "duration": "30m",
+      "why": "Cascata di circa 25 m sul bordo della caldera, subito visibile dalla strada.",
+      "transit": "In auto da West Yellowstone, circa 30 min (25 km)",
+      "lat": 44.6469,
+      "lng": -110.8321
+     },
+     {
+      "time": "9:00",
+      "name": "Artists' Paintpots",
+      "duration": "1h",
+      "why": "Breve sentiero nel bosco fino a pozze di fango colorate e sorgenti calde.",
+      "transit": "In auto, circa 20 min",
+      "lat": 44.6969,
+      "lng": -110.7853
+     },
+     {
+      "time": "10:15",
+      "name": "Norris Geyser Basin",
+      "duration": "2h",
+      "why": "Il bacino geotermico più caldo e dinamico del parco, con Steamboat Geyser e Porcelain Basin.",
+      "transit": "In auto, circa 10 min",
+      "lat": 44.7261,
+      "lng": -110.7033
+     },
+     {
+      "time": "12:30",
+      "name": "Roaring Mountain",
+      "duration": "20m",
+      "why": "Un pendio fumante di fumarole visibile direttamente dalla strada.",
+      "transit": "In auto verso nord, circa 15 min",
+      "lat": 44.7896,
+      "lng": -110.7205
+     },
+     {
+      "time": "13:00",
+      "name": "Golden Gate e Rustic Falls",
+      "duration": "30m",
+      "why": "Strettoia panoramica con pareti dorate e una piccola cascata, lungo la strada verso Mammoth.",
+      "transit": "In auto, circa 25 min",
+      "lat": 44.9638,
+      "lng": -110.7177
+     },
+     {
+      "time": "13:45",
+      "name": "Mammoth Hot Springs",
+      "duration": "2h30",
+      "why": "Terrazze di travertino bianco modellate dall'acqua calda, con passerelle e l'adiacente Fort Yellowstone.",
+      "transit": "In auto, circa 10 min, poi a piedi",
+      "lat": 44.9766,
+      "lng": -110.7035
+     },
+     {
+      "time": "16:30",
+      "name": "Roosevelt Arch",
+      "duration": "30m",
+      "why": "L'arco monumentale del 1903 all'ingresso nord storico del parco, simbolo di Gardiner.",
+      "transit": "In auto, circa 15 min (8 km)",
+      "lat": 45.0319,
+      "lng": -110.7053
+     }
+    ]
+   },
+   {
+    "label": "Giorno 4",
+    "base": "Gardiner",
+    "theme": "Yellowstone nord: Lamar Valley, Tower Fall e Grand Canyon di Yellowstone",
+    "stops": [
+     {
+      "time": "7:00",
+      "name": "Lamar Valley",
+      "duration": "2h",
+      "why": "La grande valle della fauna selvatica, con bisonti, lupi e orsi, è più bella nelle prime ore del giorno.",
+      "transit": "In auto da Gardiner via Mammoth e Tower-Roosevelt, circa 1h15",
+      "lat": 44.8977,
+      "lng": -110.2574
+     },
+     {
+      "time": "9:30",
+      "name": "Slough Creek",
+      "duration": "45m",
+      "why": "Prateria panoramica con un torrente tra i più belli del parco, ottima per osservare la fauna.",
+      "transit": "In auto da Lamar Valley, circa 20 minuti",
+      "lat": 44.9161,
+      "lng": -110.3269
+     },
+     {
+      "time": "10:45",
+      "name": "Tower Fall",
+      "duration": "1h",
+      "why": "Cascata alta 40 metri tra guglie di roccia vulcanica, raggiungibile con un breve sentiero.",
+      "transit": "In auto da Slough Creek, circa 20 minuti",
+      "lat": 44.892,
+      "lng": -110.388
+     },
+     {
+      "time": "12:00",
+      "name": "Dunraven Pass",
+      "duration": "30m",
+      "why": "Passo a quasi 2.800 metri con vista sul Monte Washburn e sulle montagne circostanti.",
+      "transit": "In auto da Tower Fall, circa 25 minuti",
+      "lat": 44.7946,
+      "lng": -110.4421
+     },
+     {
+      "time": "13:15",
+      "name": "North Rim Drive: Lookout Point e Brink of Lower Falls",
+      "duration": "1h30",
+      "why": "Viste spettacolari sulla Lower Falls, alta 94 metri, nel canyon giallo.",
+      "transit": "In auto da Dunraven Pass, circa 30 minuti, poi brevi tratti a piedi",
+      "lat": 44.7217,
+      "lng": -110.4985
+     },
+     {
+      "time": "15:00",
+      "name": "Artist Point",
+      "duration": "1h",
+      "why": "Il panorama più celebre del Grand Canyon di Yellowstone, con la cascata sullo sfondo.",
+      "transit": "In auto lungo la South Rim Drive, circa 10 minuti",
+      "lat": 44.7181,
+      "lng": -110.4813
+     },
+     {
+      "time": "16:15",
+      "name": "Upper Falls Viewpoint",
+      "duration": "30m",
+      "why": "Punto di vista più semplice sull'Upper Falls, comodo prima del rientro.",
+      "transit": "In auto da Artist Point, circa 10 minuti",
+      "lat": 44.7258,
+      "lng": -110.4987
+     },
+     {
+      "time": "17:00",
+      "name": "Roosevelt Arch",
+      "duration": "30m",
+      "why": "Storico arco in pietra all'ingresso nord del parco, simbolo di Gardiner.",
+      "transit": "In auto da Canyon via Norris e Mammoth, circa 2h",
+      "lat": 45.0314,
+      "lng": -110.705
+     }
+    ]
+   },
+   {
+    "label": "Giorno 5",
+    "base": "Jackson",
+    "theme": "Yellowstone Lake, West Thumb, ingresso sud e arrivo nel Grand Teton",
+    "stops": [
+     {
+      "time": "7:30",
+      "name": "Hayden Valley",
+      "duration": "1h",
+      "why": "Ampia valle fluviale dove si osservano bisonti, alci e uccelli lungo il fiume Yellowstone.",
+      "transit": "In auto da Gardiner via Norris e Canyon, circa 2h",
+      "lat": 44.635,
+      "lng": -110.47
+     },
+     {
+      "time": "9:00",
+      "name": "Mud Volcano",
+      "duration": "1h",
+      "why": "Area termale con fanghi ribollenti e fumarole, raggiungibile con una breve passerella.",
+      "transit": "In auto da Hayden Valley, circa 10 minuti",
+      "lat": 44.6254,
+      "lng": -110.435
+     },
+     {
+      "time": "10:30",
+      "name": "Fishing Bridge e Yellowstone Lake",
+      "duration": "1h",
+      "why": "Prima vista sul grande lago di alta quota, il più esteso del Nord America sopra i 2.000 metri.",
+      "transit": "In auto da Mud Volcano, circa 20 minuti",
+      "lat": 44.564,
+      "lng": -110.375
+     },
+     {
+      "time": "12:00",
+      "name": "West Thumb Geyser Basin",
+      "duration": "1h15",
+      "why": "Pozze termali e geyser direttamente sulla riva del lago, con passerelle panoramiche.",
+      "transit": "In auto lungo il lago, circa 30 minuti",
+      "lat": 44.415,
+      "lng": -110.575
+     },
+     {
+      "time": "13:45",
+      "name": "Lewis Falls",
+      "duration": "30m",
+      "why": "Bella cascata visibile dalla strada nel tratto verso l'uscita sud.",
+      "transit": "In auto da West Thumb, circa 25 minuti",
+      "lat": 44.133,
+      "lng": -110.637
+     },
+     {
+      "time": "14:45",
+      "name": "Colter Bay e Jackson Lake",
+      "duration": "1h15",
+      "why": "Prima vista sul lago Jackson con la catena dei Teton che si alza sullo sfondo.",
+      "transit": "In auto attraverso l'ingresso sud e il Rockefeller Parkway, circa 40 minuti",
+      "lat": 43.905,
+      "lng": -110.635
+     },
+     {
+      "time": "16:30",
+      "name": "Snake River Overlook",
+      "duration": "45m",
+      "why": "Il celebre belvedere sulle anse del fiume Snake con le vette dei Teton, reso famoso da Ansel Adams.",
+      "transit": "In auto da Colter Bay, circa 35 minuti",
+      "lat": 43.758,
+      "lng": -110.587
+     },
+     {
+      "time": "18:00",
+      "name": "Town Square di Jackson",
+      "duration": "1h",
+      "why": "Cuore western della città con i famosi archi di corna di cervo.",
+      "transit": "In auto da Snake River Overlook, circa 45 minuti",
+      "lat": 43.4799,
+      "lng": -110.7624
+     }
+    ]
+   },
+   {
+    "label": "Giorno 6",
+    "base": "Jackson",
+    "theme": "Grand Teton: Jenny Lake, Signal Mountain e Mormon Row",
+    "stops": [
+     {
+      "time": "7:00",
+      "name": "Mormon Row",
+      "duration": "1h15",
+      "why": "Fienili storici con le montagne alle spalle, uno dei luoghi più fotografati del parco.",
+      "transit": "In auto da Jackson, circa 25 minuti",
+      "lat": 43.6577,
+      "lng": -110.6032
+     },
+     {
+      "time": "8:45",
+      "name": "Chapel of the Transfiguration",
+      "duration": "30m",
+      "why": "Piccola cappella storica con una grande vetrata affacciata sui Teton.",
+      "transit": "In auto da Mormon Row, circa 20 minuti",
+      "lat": 43.6563,
+      "lng": -110.7098
+     },
+     {
+      "time": "9:30",
+      "name": "Jenny Lake",
+      "duration": "1h",
+      "why": "Lago cristallino ai piedi delle vette principali, punto di partenza per i sentieri più belli.",
+      "transit": "In auto da Moose, circa 25 minuti",
+      "lat": 43.749,
+      "lng": -110.721
+     },
+     {
+      "time": "10:45",
+      "name": "Hidden Falls e Inspiration Point",
+      "duration": "2h30",
+      "why": "Breve escursione con traghetto o sentiero fino a una cascata e a un panorama sul lago.",
+      "transit": "In battello attraverso il lago, circa 10 minuti, poi a piedi",
+      "lat": 43.754,
+      "lng": -110.74
+     },
+     {
+      "time": "14:15",
+      "name": "Signal Mountain Summit Road",
+      "duration": "1h15",
+      "why": "Strada panoramica con vista a 360 gradi sulla valle, sul lago e sui Teton.",
+      "transit": "In auto da Jenny Lake, circa 25 minuti",
+      "lat": 43.8441,
+      "lng": -110.6016
+     },
+     {
+      "time": "16:00",
+      "name": "Jackson Lake Dam",
+      "duration": "45m",
+      "why": "Punto aperto sul lago con il Monte Moran e i riflessi nelle ore più dolci.",
+      "transit": "In auto da Signal Mountain, circa 15 minuti",
+      "lat": 43.845,
+      "lng": -110.585
+     },
+     {
+      "time": "17:30",
+      "name": "Teton Point Turnout",
+      "duration": "30m",
+      "why": "Belvedere lungo la strada del ritorno con vista ampia sulla catena dei Teton.",
+      "transit": "In auto da Jackson Lake Dam, circa 40 minuti",
+      "lat": 43.814,
+      "lng": -110.544
+     }
+    ]
+   },
+   {
+    "label": "Giorno 7",
+    "base": "Jackson",
+    "theme": "Grand Teton: Oxbow Bend, Schwabacher Landing e centro di Jackson",
+    "stops": [
+     {
+      "time": "6:45",
+      "name": "Oxbow Bend Turnout",
+      "duration": "1h15",
+      "why": "Alba sul Mount Moran riflesso nel fiume Snake, con buone possibilità di vedere alci e uccelli acquatici.",
+      "transit": "In auto da Jackson, circa 50 min (US-26/89 verso nord)",
+      "lat": 43.865,
+      "lng": -110.5196
+     },
+     {
+      "time": "8:30",
+      "name": "Schwabacher Landing",
+      "duration": "1h",
+      "why": "Breve sentiero sul fiume Snake con il classico riflesso della catena dei Teton.",
+      "transit": "In auto da Oxbow Bend, circa 30 min; poi 10 min a piedi dal parcheggio",
+      "lat": 43.7889,
+      "lng": -110.6733
+     },
+     {
+      "time": "10:00",
+      "name": "Menor's Ferry e Chapel of the Transfiguration",
+      "duration": "1h",
+      "why": "Angolo storico della valle con la piccola cappella che incornicia i Teton dalla finestra.",
+      "transit": "In auto da Schwabacher Landing, circa 20 min",
+      "lat": 43.656,
+      "lng": -110.713
+     },
+     {
+      "time": "11:15",
+      "name": "Moose Visitor Center (Craig Thomas)",
+      "duration": "45m",
+      "why": "Informazioni aggiornate su sentieri e fauna e panorami sul fiume Snake.",
+      "transit": "A piedi o 3 min in auto da Menor's Ferry",
+      "lat": 43.6547,
+      "lng": -110.7183
+     },
+     {
+      "time": "12:30",
+      "name": "National Elk Refuge",
+      "duration": "1h",
+      "why": "Vasta prateria protetta alle porte di Jackson, ottima per vedere la fauna selvatica.",
+      "transit": "In auto da Moose, circa 25 min",
+      "lat": 43.4905,
+      "lng": -110.762
+     },
+     {
+      "time": "14:15",
+      "name": "Town Square e archi di palchi di cervo",
+      "duration": "1h30",
+      "why": "Il cuore western di Jackson con gli iconici archi di corna, le passeggiate sotto i portici e i negozi storici.",
+      "transit": "In auto dal Refuge, circa 8 min; poi a piedi",
+      "lat": 43.47983,
+      "lng": -110.7624
+     },
+     {
+      "time": "16:30",
+      "name": "Snow King Mountain, panorama su Jackson",
+      "duration": "1h30",
+      "why": "Vista ampia sulla valle di Jackson Hole e sui Teton dall'alto, ideale per il tramonto.",
+      "transit": "In auto dal centro, circa 5 min; salita con cabinovia o sentiero",
+      "lat": 43.4707,
+      "lng": -110.7578
+     }
+    ]
+   },
+   {
+    "label": "Giorno 8",
+    "base": "Vernal",
+    "theme": "Trasferimento: Jackson → Flaming Gorge → Vernal",
+    "stops": [
+     {
+      "time": "8:00",
+      "name": "Hoback Canyon",
+      "duration": "30m",
+      "why": "Strada panoramica lungo il fiume Hoback tra pareti rocciose, con soste fotografiche.",
+      "transit": "In auto da Jackson, circa 35 min (US-189/191 verso sud)",
+      "lat": 43.27,
+      "lng": -110.53
+     },
+     {
+      "time": "9:45",
+      "name": "Pinedale e Museum of the Mountain Man",
+      "duration": "1h",
+      "why": "Cittadina storica del Wyoming con museo sulla storia dei cacciatori di pellicce e vista sulle Wind River Range.",
+      "transit": "In auto da Hoback Canyon, circa 1h15 (US-191)",
+      "lat": 42.8684,
+      "lng": -109.8621
+     },
+     {
+      "time": "12:30",
+      "name": "Firehole Canyon",
+      "duration": "1h15",
+      "why": "Breve strada panoramica tra rocce rosse e il fiume Green, ingresso al Flaming Gorge National Recreation Area.",
+      "transit": "In auto da Pinedale, circa 2h (US-191 verso sud, poi Firehole Canyon Road)",
+      "lat": 41.4687,
+      "lng": -109.6798
+     },
+     {
+      "time": "15:00",
+      "name": "Flaming Gorge Dam e Visitor Center",
+      "duration": "1h",
+      "why": "Diga sul Green River con vista sul canyon rosso e sul grande lago artificiale.",
+      "transit": "In auto da Firehole Canyon, circa 1h15 (via WY-530 e US-191)",
+      "lat": 40.9144,
+      "lng": -109.4217
+     },
+     {
+      "time": "16:30",
+      "name": "Vernal",
+      "duration": "1h30",
+      "why": "Arrivo alla base per due notti e sistemazione; breve passeggiata in centro prima di cena.",
+      "transit": "In auto dalla diga, circa 50 min (US-191, con tornanti panoramici)",
+      "lat": 40.4555,
+      "lng": -109.5287
+     }
+    ]
+   },
+   {
+    "label": "Giorno 9",
+    "base": "Vernal",
+    "theme": "Dinosaur National Monument e Flaming Gorge Scenic Byway",
+    "stops": [
+     {
+      "time": "9:00",
+      "name": "Quarry Exhibit Hall, Dinosaur National Monument",
+      "duration": "1h30",
+      "why": "Parete con oltre 1.500 fossili di dinosauri ancora incastonati nella roccia.",
+      "transit": "In auto da Vernal, circa 30 min (UT-149); in alta stagione navetta dal parcheggio",
+      "lat": 40.4436,
+      "lng": -109.3027
+     },
+     {
+      "time": "10:45",
+      "name": "Split Mountain e Green River Overlook",
+      "duration": "1h",
+      "why": "Panorami sul canyon scavato dal Green River e sul tratto Journey Through Time.",
+      "transit": "In auto dal Quarry, circa 10 min",
+      "lat": 40.4372,
+      "lng": -109.249
+     },
+     {
+      "time": "12:15",
+      "name": "Utah Field House of Natural History",
+      "duration": "1h",
+      "why": "Museo cittadino con scheletri di dinosauri e giardino con sculture a grandezza naturale.",
+      "transit": "In auto dal parco, circa 30 min",
+      "lat": 40.456,
+      "lng": -109.527
+     },
+     {
+      "time": "14:00",
+      "name": "Sheep Creek Geological Loop",
+      "duration": "1h15",
+      "why": "Strada ad anello tra strati rocciosi colorati e pieghe geologiche spettacolari.",
+      "transit": "In auto da Vernal, circa 50 min (US-191 verso nord)",
+      "lat": 40.905,
+      "lng": -109.669
+     },
+     {
+      "time": "15:45",
+      "name": "Red Canyon Overlook",
+      "duration": "1h",
+      "why": "Belvedere a 800 m sopra il lago Flaming Gorge con vista sul canyon rosso.",
+      "transit": "In auto da Sheep Creek, circa 25 min (UT-44)",
+      "lat": 40.916,
+      "lng": -109.556
+     },
+     {
+      "time": "17:15",
+      "name": "Rientro a Vernal",
+      "duration": "1h",
+      "why": "Ritorno lungo la Flaming Gorge-Uintas Scenic Byway con luce serale sul canyon.",
+      "transit": "In auto, circa 50 min (US-191)",
+      "lat": 40.4555,
+      "lng": -109.5287
+     }
+    ]
+   },
+   {
+    "label": "Giorno 10",
+    "base": "Moab",
+    "theme": "Vernal → Moab con soste panoramiche",
+    "stops": [
+     {
+      "time": "9:00",
+      "name": "Utah Field House of Natural History",
+      "duration": "1h",
+      "why": "Museo con scheletri di dinosauri e fossili della regione, ideale per salutare Vernal.",
+      "transit": "In auto dal centro di Vernal, 5 minuti",
+      "lat": 40.4558,
+      "lng": -109.5217
+     },
+     {
+      "time": "12:40",
+      "name": "Helper, Western Mining and Railroad Museum",
+      "duration": "45m",
+      "why": "Pittoresca cittadina mineraria con museo sulla storia di ferrovie e miniere dello Utah.",
+      "transit": "In auto da Vernal, circa 2h40 lungo US-40 e US-191 (Indian Canyon Scenic Byway)",
+      "lat": 39.685,
+      "lng": -110.856
+     },
+     {
+      "time": "14:45",
+      "name": "John Wesley Powell River History Museum, Green River",
+      "duration": "1h",
+      "why": "Racconta le esplorazioni di Powell lungo i fiumi Green e Colorado, con una bella vista sul fiume.",
+      "transit": "In auto da Helper, circa 1h10 lungo US-6",
+      "lat": 38.9925,
+      "lng": -110.1587
+     },
+     {
+      "time": "16:45",
+      "name": "Sego Canyon, arte rupestre",
+      "duration": "45m",
+      "why": "Tre stili di petroglifi e pittogrammi, fra i più antichi e suggestivi dello Utah, vicino al villaggio fantasma di Thompson Springs.",
+      "transit": "In auto da Green River, 35 minuti lungo I-70 (uscita Thompson Springs)",
+      "lat": 39,
+      "lng": -109.694
+     },
+     {
+      "time": "18:30",
+      "name": "Matheson Wetlands Preserve",
+      "duration": "45m",
+      "why": "Passerella sulle zone umide del fiume Colorado con le pareti rosse di Moab sullo sfondo, ottima per il tramonto.",
+      "transit": "In auto da Sego Canyon, circa 1h verso Moab lungo US-191",
+      "lat": 38.605,
+      "lng": -109.585
+     }
+    ]
+   },
+   {
+    "label": "Giorno 11",
+    "base": "Moab",
+    "theme": "Arches National Park e Canyonlands Island in the Sky",
+    "stops": [
+     {
+      "time": "7:30",
+      "name": "Arches National Park, Park Avenue e Courthouse Towers",
+      "duration": "45m",
+      "why": "Grandi pareti e torri di arenaria a forma di grattacieli, con luce morbida del mattino.",
+      "transit": "In auto da Moab, 10 minuti fino all'ingresso e poi 5 minuti nel parco",
+      "lat": 38.6265,
+      "lng": -109.595
+     },
+     {
+      "time": "8:30",
+      "name": "Balanced Rock",
+      "duration": "20m",
+      "why": "Iconica roccia in equilibrio alta 39 metri, visibile da un breve sentiero ad anello.",
+      "transit": "In auto lungo la strada panoramica, 15 minuti",
+      "lat": 38.7012,
+      "lng": -109.5665
+     },
+     {
+      "time": "9:00",
+      "name": "Windows Section e Turret Arch",
+      "duration": "1h15",
+      "why": "Gruppo di grandi archi raggiungibili con sentieri facili, tra cui North Window, South Window e Turret Arch.",
+      "transit": "In auto, 10 minuti da Balanced Rock",
+      "lat": 38.688,
+      "lng": -109.535
+     },
+     {
+      "time": "10:30",
+      "name": "Delicate Arch Viewpoint",
+      "duration": "45m",
+      "why": "Il punto panoramico più semplice per vedere il simbolo dello Utah, senza affrontare il sentiero completo.",
+      "transit": "In auto, 20 minuti dal Windows Section",
+      "lat": 38.7409,
+      "lng": -109.5142
+     },
+     {
+      "time": "11:30",
+      "name": "Devils Garden e Landscape Arch",
+      "duration": "1h30",
+      "why": "Sentiero facile fino a uno degli archi naturali più lunghi del mondo, con fantastiche formazioni di roccia.",
+      "transit": "In auto, 25 minuti dal Delicate Arch Viewpoint",
+      "lat": 38.7833,
+      "lng": -109.595
+     },
+     {
+      "time": "14:15",
+      "name": "Dead Horse Point State Park",
+      "duration": "45m",
+      "why": "Panorama spettacolare su un'ansa del fiume Colorado a 600 metri di profondità, sulla strada per Canyonlands.",
+      "transit": "In auto da Arches, circa 1h15 via US-191 e UT-313",
+      "lat": 38.4842,
+      "lng": -109.7404
+     },
+     {
+      "time": "15:15",
+      "name": "Mesa Arch, Canyonlands",
+      "duration": "45m",
+      "why": "Arco naturale sul bordo del precipizio con vista sui canyon e sulle montagne La Sal.",
+      "transit": "In auto, 25 minuti da Dead Horse Point",
+      "lat": 38.3894,
+      "lng": -109.8632
+     },
+     {
+      "time": "16:15",
+      "name": "Grand View Point",
+      "duration": "1h",
+      "why": "Il grande panorama di Island in the Sky sui livelli di canyon e sulle White Rim.",
+      "transit": "In auto, 15 minuti da Mesa Arch",
+      "lat": 38.3024,
+      "lng": -109.8422
+     }
+    ]
+   },
+   {
+    "label": "Giorno 12",
+    "base": "Bryce Canyon City",
+    "theme": "Trasferimento: Capitol Reef e Scenic Byway 12 verso Bryce",
+    "stops": [
+     {
+      "time": "10:05",
+      "name": "Factory Butte Overlook",
+      "duration": "20m",
+      "why": "Isolata montagna di argilla grigia in un paesaggio lunare, ottima sosta fotografica lungo la UT-24.",
+      "transit": "In auto da Moab, circa 2h35 via US-191, I-70 e UT-24",
+      "lat": 38.435,
+      "lng": -110.811
+     },
+     {
+      "time": "11:05",
+      "name": "Capitol Reef, pannello dei petroglifi",
+      "duration": "30m",
+      "why": "Petroglifi della cultura Fremont incisi nelle pareti di arenaria, accessibili da una breve passerella.",
+      "transit": "In auto da Factory Butte, 50 minuti lungo UT-24",
+      "lat": 38.2881,
+      "lng": -111.242
+     },
+     {
+      "time": "11:45",
+      "name": "Fruita Historic District",
+      "duration": "1h",
+      "why": "Villaggio dei pionieri mormoni con frutteti, vecchia scuola e casa Gifford, circondato dalle scogliere rosse del parco.",
+      "transit": "In auto, 5 minuti dai petroglifi",
+      "lat": 38.2864,
+      "lng": -111.2603
+     },
+     {
+      "time": "13:00",
+      "name": "Goosenecks Overlook",
+      "duration": "45m",
+      "why": "Belvedere su una profonda ansa del Sulphur Creek, con vista sul Waterpocket Fold.",
+      "transit": "In auto, 10 minuti da Fruita",
+      "lat": 38.297,
+      "lng": -111.306
+     },
+     {
+      "time": "15:45",
+      "name": "Larb Hollow Overlook",
+      "duration": "30m",
+      "why": "Panorama sulla Scenic Byway 12, attraverso la Boulder Mountain, con vista ampia su canyon e mesas.",
+      "transit": "In auto da Capitol Reef via Torrey e Boulder Mountain, circa 1h30",
+      "lat": 37.9,
+      "lng": -111.43
+     },
+     {
+      "time": "16:45",
+      "name": "Hogback, Scenic Byway 12",
+      "duration": "30m",
+      "why": "Tratto di strada in cresta con vista a 360° sui canyon del Grand Staircase-Escalante.",
+      "transit": "In auto da Larb Hollow, 40 minuti via Boulder",
+      "lat": 37.81,
+      "lng": -111.42
+     },
+     {
+      "time": "18:45",
+      "name": "Sunset Point, Bryce Canyon",
+      "duration": "45m",
+      "why": "Primo sguardo agli hoodoo dell'anfiteatro al tramonto, per un arrivo scenografico.",
+      "transit": "In auto da Hogback, circa 1h45 via Escalante, Cannonville e Tropic",
+      "lat": 37.6283,
+      "lng": -112.1668
+     }
+    ]
+   },
+   {
+    "label": "Giorno 13",
+    "base": "Bryce Canyon City",
+    "theme": "Bryce Canyon: anfiteatro, Navajo Loop e Rainbow Point",
+    "stops": [
+     {
+      "time": "7:30",
+      "name": "Sunrise Point",
+      "duration": "1h",
+      "why": "All'alba gli hoodoo si accendono di arancio e rosso, è la luce migliore del parco.",
+      "transit": "In auto 10 minuti da Bryce Canyon City",
+      "lat": 37.6284,
+      "lng": -112.1662
+     },
+     {
+      "time": "8:45",
+      "name": "Navajo Loop e Queen's Garden (combinato)",
+      "duration": "2h30",
+      "why": "Discesa tra gli hoodoo, Wall Street e le Thor's Hammer: il sentiero più iconico del parco.",
+      "transit": "A piedi dal Sunrise Point (sentiero lungo il bordo e discesa)",
+      "lat": 37.6266,
+      "lng": -112.1664
+     },
+     {
+      "time": "11:45",
+      "name": "Sunset Point e Inspiration Point",
+      "duration": "1h",
+      "why": "Viste panoramiche sull'anfiteatro dall'alto, con i punti più fotografati del parco.",
+      "transit": "A piedi lungo il Rim Trail o in auto 5 minuti",
+      "lat": 37.6233,
+      "lng": -112.167
+     },
+     {
+      "time": "13:15",
+      "name": "Bryce Point",
+      "duration": "45min",
+      "why": "Offre il panorama più ampio sull'intero anfiteatro di Bryce.",
+      "transit": "In auto 5 minuti da Inspiration Point",
+      "lat": 37.6093,
+      "lng": -112.1632
+     },
+     {
+      "time": "14:30",
+      "name": "Natural Bridge",
+      "duration": "30min",
+      "why": "Grande arco di roccia rossa lungo la strada panoramica.",
+      "transit": "In auto 15 minuti verso sud sulla Scenic Drive",
+      "lat": 37.6034,
+      "lng": -112.1531
+     },
+     {
+      "time": "15:15",
+      "name": "Farview Point e Piracy Point",
+      "duration": "45min",
+      "why": "Viste a distanza di oltre 150 km sull'altopiano del Colorado.",
+      "transit": "In auto 15 minuti",
+      "lat": 37.5761,
+      "lng": -112.1492
+     },
+     {
+      "time": "16:15",
+      "name": "Rainbow Point",
+      "duration": "1h",
+      "why": "Il punto più alto del parco (2.778 m), con foresta di pini e vista sull'intera regione.",
+      "transit": "In auto 10 minuti",
+      "lat": 37.4669,
+      "lng": -112.2491
+     }
+    ]
+   },
+   {
+    "label": "Giorno 14",
+    "base": "Springdale",
+    "theme": "Red Canyon, Zion-Mount Carmel Highway e primo pomeriggio a Zion",
+    "stops": [
+     {
+      "time": "8:30",
+      "name": "Red Canyon",
+      "duration": "1h",
+      "why": "Archi rossi e hoodoo lungo la strada, con brevi sentieri e un paesaggio anticipo di Bryce.",
+      "transit": "In auto 20 minuti da Bryce Canyon City sulla UT-12/US-89",
+      "lat": 37.7428,
+      "lng": -112.3465
+     },
+     {
+      "time": "10:00",
+      "name": "Mount Carmel Junction e US-89 verso Zion",
+      "duration": "20min",
+      "why": "Sosta panoramica nella valle prima dell'ingresso est del parco.",
+      "transit": "In auto 1h da Red Canyon via US-89",
+      "lat": 37.2547,
+      "lng": -112.6453
+     },
+     {
+      "time": "11:00",
+      "name": "Checkerboard Mesa",
+      "duration": "30min",
+      "why": "Famosa montagna di arenaria a scacchiera, subito dopo l'ingresso est.",
+      "transit": "In auto 15 minuti dall'incrocio sulla UT-9",
+      "lat": 37.2478,
+      "lng": -112.8953
+     },
+     {
+      "time": "11:45",
+      "name": "Zion-Mount Carmel Highway e Tunnel",
+      "duration": "1h",
+      "why": "Strada panoramica a tornanti con il tunnel storico scavato nella roccia nel 1930.",
+      "transit": "In auto 10 minuti da Checkerboard Mesa",
+      "lat": 37.2199,
+      "lng": -112.939
+     },
+     {
+      "time": "13:00",
+      "name": "Canyon Overlook Trail",
+      "duration": "1h",
+      "why": "Breve sentiero con vista spettacolare su Zion Canyon dall'alto.",
+      "transit": "In auto 5 minuti dal tunnel est (parcheggio limitato)",
+      "lat": 37.2123,
+      "lng": -112.9405
+     },
+     {
+      "time": "15:00",
+      "name": "Zion Human History Museum e Court of the Patriarchs",
+      "duration": "1h",
+      "why": "Introduzione al parco e vista sulle tre grandi cime dei Patriarchi.",
+      "transit": "In auto 25 minuti, poi navetta del parco",
+      "lat": 37.2008,
+      "lng": -112.9862
+     },
+     {
+      "time": "16:30",
+      "name": "Springdale e Zion Canyon Visitor Center",
+      "duration": "1h30",
+      "why": "Passeggiata nel paese all'ingresso del parco con le pareti rosse sullo sfondo.",
+      "transit": "In navetta o a piedi dal Visitor Center",
+      "lat": 37.1971,
+      "lng": -112.9987
+     }
+    ]
+   },
+   {
+    "label": "Giorno 15",
+    "base": "Springdale",
+    "theme": "Zion Canyon: Riverside Walk, Emerald Pools e Zion Canyon Scenic Drive",
+    "stops": [
+     {
+      "time": "7:30",
+      "name": "Zion Canyon Scenic Drive (navetta)",
+      "duration": "40min",
+      "why": "Percorso panoramico di 10 km in navetta dentro il canyon.",
+      "transit": "In navetta dal Visitor Center (a piedi da Springdale)",
+      "lat": 37.2001,
+      "lng": -112.9873
+     },
+     {
+      "time": "8:15",
+      "name": "Weeping Rock",
+      "duration": "1h",
+      "why": "Breve sentiero fino a una parete rocciosa da cui gocciola acqua con felci e muschi.",
+      "transit": "In navetta, fermata 7",
+      "lat": 37.269,
+      "lng": -112.9484
+     },
+     {
+      "time": "9:30",
+      "name": "Big Bend",
+      "duration": "30min",
+      "why": "Punto panoramico sull'ansa del fiume Virgin con Angels Landing sullo sfondo.",
+      "transit": "In navetta, fermata 8",
+      "lat": 37.2852,
+      "lng": -112.9518
+     },
+     {
+      "time": "10:15",
+      "name": "Riverside Walk (Temple of Sinawava)",
+      "duration": "1h30",
+      "why": "Passeggiata facile lungo il fiume fino all'inizio dei Narrows, tra pareti altissime.",
+      "transit": "In navetta, ultima fermata",
+      "lat": 37.285,
+      "lng": -112.9475
+     },
+     {
+      "time": "12:30",
+      "name": "Zion Lodge e Emerald Pools",
+      "duration": "2h30",
+      "why": "Sentieri con cascate e piscine naturali, con vista sul canyon.",
+      "transit": "In navetta, fermata 5",
+      "lat": 37.2508,
+      "lng": -112.9589
+     },
+     {
+      "time": "15:30",
+      "name": "The Grotto e Angels Landing (vista dal sentiero)",
+      "duration": "1h",
+      "why": "Punto di partenza del celebre sentiero, con vista sulla guglia di Angels Landing.",
+      "transit": "In navetta, fermata 6 (a piedi 10 minuti dal Lodge)",
+      "lat": 37.2594,
+      "lng": -112.9512
+     },
+     {
+      "time": "17:00",
+      "name": "Pa'rus Trail e Canyon Junction",
+      "duration": "1h",
+      "why": "Sentiero facile lungo il fiume con luce dorata di fine giornata sulle pareti rosse.",
+      "transit": "In navetta fino a Canyon Junction e rientro a piedi verso Springdale",
+      "lat": 37.2119,
+      "lng": -112.981
+     }
+    ]
+   },
+   {
+    "label": "Giorno 16",
+    "base": "Salt Lake City",
+    "theme": "Rientro: Springdale → Salt Lake City con soste lungo l'I-15",
+    "stops": [
+     {
+      "time": "8:00",
+      "name": "Kolob Canyons Road e Kolob Canyons Viewpoint (Zion)",
+      "duration": "1h30",
+      "why": "Il settore meno frequentato di Zion offre pareti rosse e canyon profondi, ed è quasi sulla strada del ritorno.",
+      "transit": "In auto da Springdale via UT-9 e I-15 nord (uscita 40), circa 1h",
+      "lat": 37.4365,
+      "lng": -113.2197
+     },
+     {
+      "time": "11:15",
+      "name": "Cove Fort",
+      "duration": "45m",
+      "why": "Fortezza pioniera in pietra e basalto del 1867, sosta storica comoda proprio all'uscita dell'I-15.",
+      "transit": "In auto sull'I-15 nord, circa 1h15 (uscita 135)",
+      "lat": 38.6,
+      "lng": -112.5817
+     },
+     {
+      "time": "12:45",
+      "name": "Fillmore Territorial Statehouse",
+      "duration": "45m",
+      "why": "Primo edificio governativo dello Utah, piccolo museo storico dell'epoca dei pionieri.",
+      "transit": "In auto sull'I-15 nord, circa 30 min",
+      "lat": 38.9687,
+      "lng": -112.3236
+     },
+     {
+      "time": "14:30",
+      "name": "Mount Nebo Scenic Loop (belvedere)",
+      "duration": "1h15",
+      "why": "Strada panoramica sulla vetta più alta dei Wasatch, con vista sulle montagne prima di rientrare in città.",
+      "transit": "In auto sull'I-15 nord fino a Nephi, poi salita panoramica, circa 1h",
+      "lat": 39.822,
+      "lng": -111.76
+     },
+     {
+      "time": "17:00",
+      "name": "Temple Square",
+      "duration": "1h15",
+      "why": "Il cuore storico di Salt Lake City, con il Tempio e gli edifici simbolo della città.",
+      "transit": "In auto sull'I-15 nord, circa 1h30, poi a piedi nel centro",
+      "lat": 40.77072,
+      "lng": -111.89105
+     },
+     {
+      "time": "18:30",
+      "name": "Utah State Capitol",
+      "duration": "45m",
+      "why": "Imponente Campidoglio neoclassico su una collina, con bella vista sulla valle di Salt Lake.",
+      "transit": "In auto, 5 min da Temple Square",
+      "lat": 40.7774,
+      "lng": -111.8882
+     }
+    ]
+   }
+  ],
+  "others": [
+   {
+    "name": "Craters of the Moon National Monument",
+    "area": "Idaho",
+    "duration": "2h",
+    "why": "Paesaggio lavico unico lungo un percorso alternativo verso nord.",
+    "lat": 43.416,
+    "lng": -113.516
+   },
+   {
+    "name": "Mesa Falls",
+    "area": "Ashton, Idaho",
+    "duration": "1h",
+    "why": "Cascata scenografica facilmente raggiungibile sulla strada per Yellowstone.",
+    "lat": 44.175,
+    "lng": -111.28
+   },
+   {
+    "name": "Bear Lake",
+    "area": "Utah/Idaho",
+    "duration": "2h",
+    "why": "Lago turchese noto come i Caraibi delle Montagne Rocciose.",
+    "lat": 41.95,
+    "lng": -111.33
+   },
+   {
+    "name": "Buffalo Bill Center of the West",
+    "area": "Cody, Wyoming",
+    "duration": "3h",
+    "why": "Grande museo del vecchio West, sulla strada est di Yellowstone.",
+    "lat": 44.523,
+    "lng": -109.062
+   },
+   {
+    "name": "Dead Horse Point State Park",
+    "area": "Moab",
+    "duration": "1h30",
+    "why": "Panorama spettacolare sul meandro del fiume Colorado.",
+    "lat": 38.4841,
+    "lng": -109.7409
+   },
+   {
+    "name": "Goblin Valley State Park",
+    "area": "Utah centrale",
+    "duration": "1h30",
+    "why": "Valle di rocce a forma di funghi e goblin, adatta a brevi passeggiate.",
+    "lat": 38.57,
+    "lng": -110.708
+   },
+   {
+    "name": "Natural Bridges National Monument",
+    "area": "Utah sud-est",
+    "duration": "2h",
+    "why": "Grandi ponti naturali di arenaria con brevi sentieri.",
+    "lat": 37.601,
+    "lng": -110.013
+   },
+   {
+    "name": "Kolob Canyons",
+    "area": "Zion, Utah",
+    "duration": "2h",
+    "why": "Settore tranquillo di Zion con pareti rosse e belvedere.",
+    "lat": 37.454,
+    "lng": -113.223
+   },
+   {
+    "name": "Cedar Breaks National Monument",
+    "area": "Utah",
+    "duration": "1h30",
+    "why": "Anfiteatro di roccia colorata a più di 3000 m di quota.",
+    "lat": 37.646,
+    "lng": -112.848
+   },
+   {
+    "name": "Snow Canyon State Park",
+    "area": "St. George, Utah",
+    "duration": "2h",
+    "why": "Canyon di arenaria rossa e colate laviche vicino a St. George.",
+    "lat": 37.203,
+    "lng": -113.637
+   },
+   {
+    "name": "Horseshoe Bend",
+    "area": "Page, Arizona",
+    "duration": "1h",
+    "why": "Celebre meandro del Colorado, deviazione possibile verso sud.",
+    "lat": 36.8791,
+    "lng": -111.5104
+   },
+   {
+    "name": "Temple Square",
+    "area": "Salt Lake City",
+    "duration": "1h30",
+    "why": "Cuore storico di Salt Lake City, utile prima o dopo il tour.",
+    "lat": 40.7706,
+    "lng": -111.891
+   },
+   {
+    "name": "Antelope Island State Park",
+    "area": "Salt Lake City",
+    "duration": "3h",
+    "why": "Isola nel Great Salt Lake con bisonti e panorami, vicina all'aeroporto.",
+    "lat": 40.95,
+    "lng": -112.23
+   }
+  ],
+  "book_ahead": [
+   "Alloggi dentro o vicino a Yellowstone, Grand Teton e Zion: i posti si esauriscono con 6-12 mesi di anticipo, soprattutto in estate.",
+   "Auto a noleggio con ritiro e riconsegna a Salt Lake City: prenotare presto, scegliere un veicolo adatto a lunghe distanze e controllare le assicurazioni.",
+   "Arches National Park: in alcuni periodi richiede un ingresso a fascia oraria, da prenotare online.",
+   "Zion: verificare permessi o regole di accesso per i percorsi più esposti, come Angels Landing, che richiede una lotteria.",
+   "Bryce Canyon e Zion: controllare orari di navetta e parcheggi, spesso pieni a metà giornata.",
+   "Escursioni guidate o noleggi di barche nel Grand Teton, come la traversata del Jenny Lake, se si vuole evitare le code."
+  ],
+  "passes": [
+   "America the Beautiful Annual Pass (circa 80 $): copre Yellowstone, Grand Teton, Arches, Canyonlands, Capitol Reef, Bryce Canyon e Zion; conviene perché i singoli ingressi costano molto di più."
+  ],
+  "if_rain": [
+   "Yellowstone: Museum of the Yellowstone Caldera a West Yellowstone o i centri visitatori di Old Faithful e Canyon.",
+   "Grand Teton: Craig Thomas Discovery Center e National Museum of Wildlife Art a Jackson.",
+   "Vernal: Utah Field House of Natural History per dinosauri e geologia.",
+   "Moab: Museum of Moab e centro visitatori di Arches.",
+   "Bryce e Zion: centri visitatori con mostre e film; con pioggia evitare i canyon stretti per il rischio di piene improvvise.",
+   "Salt Lake City: Natural History Museum of Utah o Temple Square."
+  ],
+  "nat": true,
+  "move": "auto",
+  "_u": 1796068177191
+ },
+ {
   "city": "Madrid",
   "title": "Madrid in 3 giorni: Austrias, arte e parchi",
   "intro": "Un itinerario a ritmo medio tra il centro storico asburgico e il Palazzo Reale, il Prado con il Retiro e il Paseo del Arte. Il primo giorno parte alle 12:00 dopo l'arrivo e l'ultimo si chiude con comodo prima della partenza delle 20:00.",
