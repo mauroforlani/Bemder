@@ -379,6 +379,26 @@ Giorni: ${v.days} (notti: ${v.days-1})
 Date: ${v.from?`${v.from} → ${v.to||'?'}`:'non indicate'}
 Ritmo: ${v.pace}
 Preferenze: ${v.extra||'nessuna'}`}
+// Tour a blocchi: prima lo scheletro (basi, giorni, elenchi), poi le tappe di 3 giorni alla volta, così nessuna risposta è troppo lunga.
+async function buildTour(v,st){
+  const base=promptTour(v);
+  if(v.days<=5)return await ask(base,st);
+  st.textContent='Preparo il percorso generale…';
+  const sk=await ask(base+'\n\nFASE 1 DI 2: restituisci solo lo scheletro del tour. In "days" metti per ogni giorno solo label, base e theme, con "stops":[] vuoto. Compila invece stages, intro, title, others, book_ahead, passes, if_rain. Esattamente '+v.days+' giorni.',st);
+  sk.days=sk.days||[];
+  const N=sk.days.length;if(!N)throw {code:'parse',message:'nessun giorno nello scheletro'};
+  const brief=JSON.stringify({city:sk.city,stages:(sk.stages||[]).map(x=>({name:x.name,nights:x.nights})),days:sk.days.map((d,i)=>({n:i+1,label:d.label,base:d.base,theme:d.theme}))});
+  const STEP=3;
+  for(let a=0;a<N;a+=STEP){
+    const b=Math.min(N,a+STEP);
+    st.textContent=`Scrivo i giorni ${a+1}-${b} di ${N}…`;
+    const r=await ask(`${rulesTour(v.nat,v.move)}\n\nPaese: ${v.country}\nRitmo: ${v.pace}\nPreferenze: ${v.extra||'nessuna'}\n\nIl tour è già pianificato così (giorni, basi e temi vanno rispettati):\n${brief}\n\nFASE 2 DI 2: scrivi ora SOLO i giorni da ${a+1} a ${b}, con tutte le tappe. Restituisci SOLO questo JSON: {"days":[{"label":"","base":"","theme":"","stops":[{"time":"9:30","name":"","duration":"1h30","why":"","transit":"","lat":0,"lng":0}]}]} con esattamente ${b-a} giorni, nell'ordine.`,st);
+    const got=(r&&r.days)||[];
+    for(let k=0;k<b-a;k++){const d=got[k];if(!d||!Array.isArray(d.stops)||!d.stops.length)throw {code:'parse',message:'giorno '+(a+k+1)+' mancante'};
+      Object.assign(sk.days[a+k],{stops:d.stops,label:d.label||sk.days[a+k].label,base:d.base||sk.days[a+k].base,theme:d.theme||sk.days[a+k].theme})}
+  }
+  return sk;
+}
 function prompt(c,o){
   return `${RULES}
 
@@ -625,7 +645,7 @@ $('#fv').onsubmit=async e=>{
   const cd=c=>c?`${label(c)}${c.it&&c.it!==c.n?' ('+c.n+')':''}, coordinate ${c.lat}, ${c.lng}`:'';
   const v={country:paese(cc),zone:$('#vz').value.trim(),start:cd(VS.chosen),end:cd(VE.chosen),days:Math.min(21,Math.max(4,+$('#vd').value||10)),from:$('#vfr').value,to:$('#vto').value,pace:$('#vp').value,move:$('#vm').value,nat:$('#vn').checked,extra:$('#vx').value.trim()};
   const st=$('#vst'),go=$('#vgo');go.disabled=true;
-  try{st.textContent='Preparo il tour…';const t=norm(await ask(promptTour(v),st));
+  try{st.textContent='Preparo il tour…';const t=norm(await buildTour(v,st));
     Object.assign(t,{kind:'tour',nat:v.nat,move:v.move,city:v.zone||t.city||v.country});trips=[t];sel={};saveTrip(t);render();st.textContent='Fatto.';$('#out').scrollIntoView({behavior:'smooth'})}
   catch(err){st.textContent=msg(err)}
   go.disabled=false;
