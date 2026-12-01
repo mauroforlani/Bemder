@@ -24571,6 +24571,8 @@
       "generatedAt": "2026-11-25T20:16:25.629Z"
     }
   },
-  "pianoChecks": {},
+  "pianoChecks": {
+    "piano-check-road-w1-1": true
+  },
   "pianoFeedback": {}
 }
