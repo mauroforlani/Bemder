@@ -1,6 +1,31 @@
 {
   "workouts": [
     {
+      "id": "g-2026-12-01 19:44:28-ykr",
+      "date": "2026-12-01",
+      "type": "running",
+      "activityType": "Running",
+      "title": "Milan Running",
+      "distance": 10,
+      "duration": 57.78333333333333,
+      "elevGain": 32,
+      "elevLoss": 20,
+      "maxAlt": 150,
+      "minAlt": 134,
+      "avgHR": 153,
+      "maxHR": 168,
+      "aerobicTE": 3.9,
+      "avgPace": "5:47",
+      "bestPace": "3:38",
+      "paceSeconds": 347,
+      "calories": 817,
+      "avgCadence": 176,
+      "bodyBatteryDrain": null,
+      "perceivedEffort": null,
+      "notes": "",
+      "source": "garmin_import"
+    },
+    {
       "id": "g-2026-11-20 19:42:01-54f",
       "date": "2026-11-20",
       "type": "running",
