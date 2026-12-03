@@ -24619,7 +24619,8 @@
     }
   },
   "pianoChecks": {
-    "piano-check-road-w1-1": true
+    "piano-check-road-w1-1": true,
+    "piano-check-road-w1-2": true
   },
   "pianoFeedback": {}
 }
