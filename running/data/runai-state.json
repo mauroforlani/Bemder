@@ -23875,8 +23875,8 @@
               "giorno": "Mercoledì",
               "tipo": "Medio",
               "km": 10,
-              "durata": 55,
-              "passo": "5:30/km",
+              "durata": "53min",
+              "passo": "5:16",
               "descrizione": "Riscaldamento: 2km @6:00/km. Struttura principale: 6km @5:10/km (passo medio sostenuto, FC 155-162 bpm). Defaticamento: 2km @6:00/km. Focus sul mantenere il ritmo in modo costante senza accelerazioni."
             },
             {
@@ -24615,12 +24615,20 @@
         "Trail/hiking del weekend: nella settimana 11 l'uscita è ancora consentita per mantenere il volume aerobico totale, ma nella settimana 12 è essenziale saltarla per arrivare con le gambe fresche alla gara. Il trail su terreno irregolare accumula fatica muscolare non sempre percepibile immediatamente."
       ],
       "distanza": "Maratona (42 km)",
-      "generatedAt": "2026-11-25T20:16:25.629Z"
+      "generatedAt": "2026-11-25T20:16:25.629Z",
+      "updatedAt": "2026-12-03T21:17:23.371Z"
     }
   },
   "pianoChecks": {
     "piano-check-road-w1-1": true,
     "piano-check-road-w1-2": true
   },
-  "pianoFeedback": {}
+  "pianoFeedback": {
+    "piano-check-road-w1-2": {
+      "valutazione": "norma",
+      "workoutId": "g-2026-12-03 19:50:32-e8e",
+      "note": "",
+      "completedAt": "2026-12-03T21:17:23.371Z"
+    }
+  }
 }
