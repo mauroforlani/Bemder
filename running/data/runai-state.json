@@ -1,6 +1,31 @@
 {
   "workouts": [
     {
+      "id": "g-2026-12-03 19:50:32-e8e",
+      "date": "2026-12-03",
+      "type": "running",
+      "activityType": "Running",
+      "title": "Milan - 6km@5.10min",
+      "distance": 10,
+      "duration": 52.65,
+      "elevGain": 30,
+      "elevLoss": 21,
+      "maxAlt": 167,
+      "minAlt": 153,
+      "avgHR": 164,
+      "maxHR": 178,
+      "aerobicTE": 4.5,
+      "avgPace": "5:16",
+      "bestPace": "3:46",
+      "paceSeconds": 316,
+      "calories": 799,
+      "avgCadence": 176,
+      "bodyBatteryDrain": null,
+      "perceivedEffort": null,
+      "notes": "",
+      "source": "garmin_import"
+    },
+    {
       "id": "g-2026-12-01 19:44:28-ykr",
       "date": "2026-12-01",
       "type": "running",
