@@ -441,6 +441,34 @@
   ],
   "modified": [
     {
+      "id": "ngc1893",
+      "lx": 3,
+      "name": "IC 410",
+      "cat": "IC 410 · Tadpoles Nebula",
+      "type": "nebula",
+      "ra": 80.72,
+      "dec": 33.419999999999995,
+      "months": [
+        11,
+        12,
+        1,
+        2
+      ],
+      "nasaQ": "IC 410 Tadpoles Nebula NGC 1893",
+      "mag": 7.5,
+      "size": "40'",
+      "diff": 3,
+      "best": [
+        336,
+        750
+      ],
+      "notes": "\"Girini\" in Hα che emergono dal nucleo. Struttura a due pilastri molto fotogenica.",
+      "_origSize": "40'",
+      "_origRA": 80.72,
+      "_origDec": 33.42,
+      "_modified": true
+    },
+    {
       "id": "ngc4649",
       "lx": 0,
       "name": "NGC 4649",
