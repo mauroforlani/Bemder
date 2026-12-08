@@ -259,7 +259,6 @@ body[data-app="budget"] .wrap { padding: 0 var(--hub-pad) 90px; }
 body[data-app="running"] .app { padding: 0 var(--hub-pad) 80px; }
 
 /* 4.3 intestazione di pagina: chiara, bordo sottile, titolo in serif */
-body[data-app="astrofoto"] #landing { top: var(--hub-shell-h); }
 body[data-app="astrofoto"] header {
   background: var(--hub-paper); color: var(--hub-text);
   border-bottom: 1px solid var(--hub-line); padding-top: 22px; padding-bottom: 20px;
@@ -268,12 +267,6 @@ body[data-app="astrofoto"] header::after { display: none; }
 body[data-app="astrofoto"] .brand-eye { display: none; }
 body[data-app="astrofoto"] .brand-title { color: var(--hub-text); font-size: clamp(28px, 3.4vw, 40px); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
 body[data-app="astrofoto"] .brand-title em { color: var(--hub-soft); }
-body[data-app="astrofoto"] #btnBackHome {
-  background: var(--hub-paper) !important; border: 1px solid var(--hub-line) !important; color: var(--hub-soft) !important;
-  border-radius: var(--hub-radius-sm) !important; font-family: var(--hub-body) !important; font-size: 13px !important;
-  font-weight: 500; letter-spacing: 0 !important; text-transform: none !important; padding: 8px 12px !important;
-}
-body[data-app="astrofoto"] #btnBackHome:hover { background: var(--hub-surface) !important; color: var(--hub-text) !important; }
 body[data-app="astrofoto"] .chip { background: var(--hub-surface); border: 1px solid var(--hub-line); border-radius: var(--hub-radius-sm); }
 body[data-app="astrofoto"] .chip.interactive:hover { background: var(--hub-paper); border-color: var(--hub-c-astrofoto); }
 body[data-app="astrofoto"] .chip-lbl { color: var(--hub-faint); }
@@ -299,7 +292,7 @@ body[data-app="budget"] .gh-status.err .dot { background: #c13a2e; }
 body[data-app="budget"] .gh-status.busy .dot { background: #b4842a; }
 body[data-app="budget"] #data-banner { background: var(--hub-surface); border: 1px solid var(--hub-line); }
 
-body[data-app="running"] header { border-bottom: 1px solid var(--hub-line); padding: 18px 0 16px; }
+body[data-app="running"] header { border-bottom: 1px solid var(--hub-line); padding: 22px 0 20px; }
 
 body:is([data-app="attivita"], [data-app="registro"]) .site-nav { background: var(--hub-paper); backdrop-filter: none; border-bottom: 1px solid var(--hub-line); }
 

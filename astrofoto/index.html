@@ -351,6 +351,61 @@ main{max-width:1440px;margin:0 auto;padding:40px 64px 100px}
 .dt-row i{font-style:normal;color:var(--ink3);font-size:11px}
 .dt-tag{font:600 10px 'Inter',sans-serif;padding:2px 8px;border-radius:10px;white-space:nowrap}
 .dt-tag.ok{background:#dff3e6;color:#17663a}.dt-tag.sm{background:#fff0d1;color:#8a5a00}.dt-tag.bg{background:#fde0d6;color:#a03a14}
+
+/* ══ LAYOUT UNIFORME AL RESTO DEL SITO ══════════════════════════ */
+body{background:#fff}
+header.af-head{background:#fff;color:var(--ink);padding:22px var(--hub-pad,24px) 20px;border-bottom:1px solid var(--border);overflow:visible}
+header.af-head::after{display:none}
+header.af-head .header-inner{max-width:var(--hub-maxw,1200px);margin:0 auto;gap:4px;padding:0}
+header.af-head .brand-title{font-family:'Source Serif 4',serif;font-size:clamp(28px,3.4vw,40px);font-weight:600;letter-spacing:-.02em;line-height:1.1;color:var(--ink);margin:0}
+.af-sub{margin:0;color:var(--ink3);font-size:.95rem;font-weight:400}
+.af-tabs{background:#fff;border-bottom:1px solid var(--border)}
+.af-tabs-in{max-width:var(--hub-maxw,1200px);margin:0 auto;padding:0 var(--hub-pad,24px);display:flex;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none}
+.af-tabs-in::-webkit-scrollbar{display:none}
+.af-tab{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:14px 14px 12px;font:500 14px 'Inter',sans-serif;color:var(--ink3);cursor:pointer;white-space:nowrap}
+.af-tab:hover{color:var(--ink)}
+.af-tab.active{color:var(--ink);font-weight:600;border-bottom-color:var(--hub-accent,#4f46e5)}
+.af-tab-side{margin-left:auto;align-self:center;background:#fff;border:1px solid var(--border);border-radius:8px;padding:7px 12px;font:500 13px 'Inter',sans-serif;color:var(--ink3);cursor:pointer;white-space:nowrap}
+.af-tab-side:hover{background:var(--bg2);color:var(--ink)}
+.af-view[hidden]{display:none!important}
+.af-bar{background:#fff;border-bottom:1px solid var(--border)}
+.af-bar-in{max-width:var(--hub-maxw,1200px);margin:0 auto;padding:14px var(--hub-pad,24px)}
+.af-bar .chip-val select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238a93a1'/%3E%3C/svg%3E")}
+/* sotto-sezioni a pagina intera */
+.af-page{min-height:calc(100vh - var(--hub-shell-h,46px));background:#fff}
+.af-page-in{max-width:var(--hub-maxw,1200px);margin:0 auto;padding:28px var(--hub-pad,24px) 64px;box-sizing:border-box}
+.af-page-title{font-family:'Source Serif 4',serif;font-weight:600;font-size:clamp(22px,2.6vw,28px);letter-spacing:-.01em;margin:0 0 18px;color:var(--ink)}
+/* ricerca su sfondo chiaro */
+#viewSearch .search-bar{display:flex;align-items:center;background:#fff;border:1px solid var(--border);border-radius:10px;max-width:760px}
+#viewSearch .search-bar:focus-within{border-color:var(--hub-accent,#4f46e5);box-shadow:0 0 0 3px color-mix(in srgb,var(--hub-accent,#4f46e5) 18%,transparent)}
+#viewSearch .search-icon{color:var(--ink4);font-size:18px}
+#viewSearch #landingSearch{color:var(--ink);caret-color:var(--ink);font-size:16px;font-weight:400;padding:14px 0}
+#viewSearch #landingSearch::placeholder{color:var(--ink4)}
+#viewSearch .search-hint{color:var(--ink4);letter-spacing:.5px;font-size:11px;max-width:760px}
+#viewSearch .search-results{background:#fff;border:1px solid var(--border);border-radius:10px;max-width:760px;max-height:none}
+#viewSearch .sr-item{border-bottom:1px solid var(--border)}
+#viewSearch .sr-item:hover{background:var(--bg2)}
+#viewSearch .sr-name{color:var(--ink);font-size:14px}
+#viewSearch .sr-cat{color:var(--ink4);font-size:10px}
+#viewSearch .sr-type{background:var(--bg2);color:var(--ink3);font-size:9px;letter-spacing:1px}
+#viewSearch .sr-empty{color:var(--ink4)}
+/* finestre di modifica/aggiunta: pagina intera sotto la barra del sito */
+#editOverlay,#addTargetOverlay{top:var(--hub-shell-h,46px);padding:0;background:#fff;backdrop-filter:none;align-items:flex-start;overflow-y:auto}
+#editOverlay .modal,#addTargetOverlay .modal{max-width:none!important;width:100%;max-height:none;min-height:100%;overflow:visible;border-radius:0;box-shadow:none;transform:none}
+#editOverlay .modal>div,#addTargetOverlay .modal>div{max-width:760px;margin:0 auto}
+/* GitHub */
+.af-gh{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+.af-gh-h{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--ink4);margin-bottom:8px}
+.af-gh-st{margin:0 0 10px;font-size:13px;color:var(--ink3)}
+.af-gh-st.ok{color:#1a7a4a}
+.af-gh-row{display:flex;gap:8px;flex-wrap:wrap}
+.af-gh-row .at-inp{flex:1;min-width:220px}
+.af-gh-note{margin:8px 0 0;font-size:12px;color:var(--ink4);line-height:1.5}
+.af-btn{background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font:600 13px 'Inter',sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap}
+.af-btn:hover{background:var(--bg2)}
+.af-btn-primary{background:var(--hub-accent,#4f46e5);border-color:var(--hub-accent,#4f46e5);color:#fff}
+.af-btn-primary:hover{background:color-mix(in srgb,var(--hub-accent,#4f46e5) 86%,#000)}
+@media(max-width:640px){.af-tab{padding:12px 10px 10px;font-size:13px}.af-tab-side{font-size:12px;padding:6px 9px}}
 </style>
   <!-- PWA -->
   <meta name="theme-color" content="#12161c">
@@ -370,60 +425,40 @@ main{max-width:1440px;margin:0 auto;padding:40px 64px 100px}
 <body>
 <script src="../assets/hub.js" data-app="astrofoto"></script>
 
-<!-- ══ LANDING PAGE ════════════════════════════════════════════════ -->
-<div id="landing">
-  <canvas id="starField"></canvas>
-  <div class="landing-grid"></div>
-  <div class="landing-inner">
-    <div class="landing-header">
-      <div class="landing-eye">// Astrofotografia · Europa</div>
-    </div>
-    <div class="landing-body">
-      <div>
-        <h1 class="landing-title">Astrofotografia</h1>
-        <p class="landing-sub">Tool per l'astrofotografia</p>
-      </div>
-      <div class="landing-actions">
-        <button class="land-btn land-btn-primary" id="btnCatalog">
-          <span class="land-btn-lbl">Esplora</span>
-          <span class="land-btn-val">Catalogo completo →</span>
-        </button>
-        <button class="land-btn land-btn-secondary" id="btnSearch">
-          <span class="land-btn-lbl">Cerca oggetto</span>
-          <span class="land-btn-val">Ricerca per nome</span>
-        </button>
-
-      </div>
-      <div style="margin-top:8px;display:flex;gap:20px;align-items:center">
-        <button id="btnAdmin" style="background:none;border:none;color:rgba(255,255,255,.15);font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:2px;cursor:pointer;padding:4px 0;transition:color .2s" onmouseover="this.style.color='rgba(255,255,255,.35)'" onmouseout="this.style.color='rgba(255,255,255,.15)'">⚙ gestione catalogo</button>
-        <button id="btnClearCache" style="background:none;border:none;color:rgba(255,255,255,.15);font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:2px;cursor:pointer;padding:4px 0;transition:color .2s" onmouseover="this.style.color='rgba(255,255,255,.35)'" onmouseout="this.style.color='rgba(255,255,255,.15)'">↺ aggiorna da github</button>
-      </div>
-
-      <div class="landing-search" id="searchPanel" style="display:none">
-        <div class="search-bar">
-          <span class="search-icon">⊹</span>
-          <input type="text" id="landingSearch" placeholder="M42, Andromeda, Nebulosa Anello…" autocomplete="off" spellcheck="false">
-        </div>
-        <div class="search-hint">Cerca per nome, catalogo o tipo · premi Invio per aprire</div>
-        <div class="search-results" id="searchResults"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ HEADER ══════════════════════════════════════════════════════ -->
-<header>
+<!-- ══ INTESTAZIONE (come le altre sezioni) ═════════════════════════ -->
+<header class="af-head">
   <div class="header-inner">
-    <div class="header-top">
-      <div style="display:flex;align-items:center;gap:20px">
-      <button id="btnBackHome" title="Torna alla home" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:3px;color:rgba(255,255,255,.6);font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:8px 14px;cursor:pointer;transition:all .15s" onmouseover="this.style.background='rgba(255,255,255,.14)'" onmouseout="this.style.background='rgba(255,255,255,.08)'">← Home</button>
-      <div class="brand">
-        <div class="brand-eye">// Astrofotografia</div>
-        <h1 class="brand-title">Astrofotografia</h1>
-      </div>
-      </div>
+    <h1 class="brand-title">Astrofotografia</h1>
+    <p class="af-sub">Cosa fotografare mese per mese, con la tua camera e le tue focali</p>
+  </div>
+</header>
+
+<!-- ══ SOTTO-SEZIONI ══════════════════════════════════════════════ -->
+<nav class="af-tabs" aria-label="Sezioni di Astrofotografia"><div class="af-tabs-in">
+  <button class="af-tab active" type="button" data-view="catalog" id="tabCatalog">Catalogo</button>
+  <button class="af-tab" type="button" data-view="search" id="btnSearch">Ricerca per nome</button>
+  <button class="af-tab" type="button" data-view="sky" id="btnSky">Mappa del cielo</button>
+  <button class="af-tab" type="button" data-view="admin" id="btnAdmin">Gestione catalogo</button>
+  <button class="af-tab-side" type="button" id="btnClearCache" title="Svuota la cache e ricarica i dati da GitHub">↺ Aggiorna da GitHub</button>
+</div></nav>
+
+<!-- ══ VISTA: RICERCA PER NOME (pagina intera) ════════════════════ -->
+<section id="viewSearch" class="af-view af-page" hidden>
+  <div class="af-page-in">
+    <h2 class="af-page-title">Ricerca per nome</h2>
+    <div class="search-bar">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="landingSearch" placeholder="M42, Andromeda, Nebulosa Anello…" autocomplete="off" spellcheck="false">
     </div>
-    <div class="header-chips">
+    <div class="search-hint">Cerca per nome, catalogo o tipo · premi Invio per aprire il primo risultato</div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</section>
+
+<!-- ══ VISTA: CATALOGO ════════════════════════════════════════════ -->
+<div id="viewCatalog" class="af-view">
+<div class="af-bar"><div class="af-bar-in">
+<div class="header-chips">
       <div class="chip interactive">
         <span class="chip-lbl">Camera</span>
         <span class="chip-val">
@@ -487,8 +522,7 @@ main{max-width:1440px;margin:0 auto;padding:40px 64px 100px}
         <span class="chip-val" id="totCount">…</span>
       </div>
     </div>
-  </div>
-</header>
+</div></div>
 
 <!-- ══ CONTROLS ════════════════════════════════════════════════════ -->
 <div class="ctrl">
@@ -552,6 +586,7 @@ main{max-width:1440px;margin:0 auto;padding:40px 64px 100px}
 <nav class="mnav"><div class="mnav-track" id="mnav"></div></nav>
 
 <main id="main"></main>
+</div><!-- /viewCatalog -->
 
 <!-- ══ MODAL ═══════════════════════════════════════════════════════ -->
 <div class="modal-overlay" id="modalOverlay">
@@ -578,25 +613,13 @@ main{max-width:1440px;margin:0 auto;padding:40px 64px 100px}
 </div>
 
 <!-- ══ ADMIN MODAL ══════════════════════════════════════════════════ -->
-<div class="modal-overlay" id="adminOverlay" style="align-items:flex-start;overflow-y:auto;padding:0">
-  <div id="adminModal" style="background:var(--bg);width:100%;min-height:100vh;max-width:640px;margin:0 auto;padding:40px 32px 60px;box-sizing:border-box">
-    <button class="modal-close" id="adminClose" style="position:fixed;top:16px;right:16px;z-index:10">✕</button>
+<section id="viewAdmin" class="af-view af-page" hidden>
+  <div id="adminModal" class="af-page-in">
     <div>
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--ink4);margin-bottom:6px">Accesso riservato</div>
-      <div style="font-family:'Source Serif 4',serif;font-size:28px;font-weight:700;letter-spacing:-1px;margin-bottom:20px">Gestione catalogo</div>
-
-      <!-- Password screen -->
-      <div id="adminAuth">
-        <div style="font-size:12px;color:var(--ink3);margin-bottom:12px">Inserisci la password per accedere</div>
-        <div style="display:flex;gap:8px">
-          <input type="password" id="adminPwd" class="at-inp" placeholder="Password" style="flex:1" onkeydown="if(event.key==='Enter')document.getElementById('adminAuthBtn').click()">
-          <button id="adminAuthBtn" style="background:var(--ink);border:none;border-radius:3px;padding:10px 18px;font-family:'Inter',sans-serif;font-size:12px;cursor:pointer;color:#fff;white-space:nowrap">Accedi</button>
-        </div>
-        <div id="adminAuthErr" style="display:none;font-size:10px;color:var(--red);margin-top:8px;font-family:'IBM Plex Mono',monospace">Password errata</div>
-      </div>
+      <h2 class="af-page-title">Gestione catalogo</h2>
 
       <!-- Admin panel -->
-      <div id="adminPanel" style="display:none">
+      <div id="adminPanel">
         <!-- Camera management -->
         <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
           <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--ink4);margin-bottom:10px">CAMERE</div>
@@ -623,6 +646,18 @@ main{max-width:1440px;margin:0 auto;padding:40px 64px 100px}
           <div id="recalcLog" style="display:none;margin-top:8px;background:var(--bg2);border-radius:3px;padding:10px;font-family:'IBM Plex Mono',monospace;font-size:8px;line-height:1.8;color:var(--ink3)"></div>
         </div>
 
+        <!-- GITHUB: chiave salvata nel browser -->
+        <div class="af-gh" id="ghTokenBox">
+          <div class="af-gh-h">GITHUB</div>
+          <p class="af-gh-st" id="ghTokenStatus"></p>
+          <div class="af-gh-row">
+            <input type="password" id="ghTokenInput" class="at-inp" placeholder="Incolla qui il token (github_pat_… o ghp_…)" autocomplete="off">
+            <button type="button" class="af-btn af-btn-primary" id="ghTokenSave">Salva token</button>
+            <button type="button" class="af-btn" id="ghTokenForget">Rimuovi</button>
+          </div>
+          <p class="af-gh-note">Il token resta solo in questo browser, mai nel repository: una volta salvato non ti verrà più chiesto. Usa un token fine-grained limitato a questo repository con permesso <b>Contents: Read and write</b>. Non salvarlo su dispositivi condivisi.</p>
+        </div>
+
         <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:10px">
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
             <div style="font-family:'IBM Plex Mono',monospace;font-size:8px;color:var(--ink4);letter-spacing:1px;line-height:1.5">Pubblica su GitHub Pages<br>automaticamente</div>
@@ -642,7 +677,7 @@ main{max-width:1440px;margin:0 auto;padding:40px 64px 100px}
         <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
         <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--ink4);margin-bottom:10px">OGGETTI NEL CATALOGO — clicca per rimuovere</div>
         <input type="text" id="adminSearch" class="at-inp" placeholder="Cerca per nome o catalogo..." style="margin-bottom:10px;width:100%;box-sizing:border-box" oninput="filterAdminList(this.value)">
-        <div id="adminList" style="max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:2px"></div>
+        <div id="adminList" style="max-height:min(60vh,640px);overflow-y:auto;display:flex;flex-direction:column;gap:2px"></div>
         <div id="adminEmpty" style="display:none;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink4);text-align:center;padding:24px">Nessun oggetto nel catalogo</div>
         </div>
 
@@ -661,7 +696,7 @@ main{max-width:1440px;margin:0 auto;padding:40px 64px 100px}
       </div>
     </div>
   </div>
-</div>
+</section>
 
 <!-- ══ CONFIRM DIALOG ═══════════════════════════════════════════════ -->
 <div id="confirmOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2000;align-items:center;justify-content:center">
@@ -2354,7 +2389,6 @@ function closeModal(){
   overlay.style.zIndex = '';
   overlay.classList.remove('open');
   document.body.style.overflow='';
-  if(origin==='landing') showLanding();
 }
 
 // ═══════════════════════════════════════════════════════
@@ -2444,24 +2478,30 @@ function updateTotCount(){
 // ═══════════════════════════════════════════════════════
 // LANDING PAGE
 // ═══════════════════════════════════════════════════════
-function enterCatalog(){
-  const landing = document.getElementById('landing');
-  landing.style.transition = 'opacity .5s, transform .5s';
-  landing.style.opacity = '0';
-  landing.style.transform = 'translateY(-16px)';
-  setTimeout(()=>{ landing.style.display='none'; }, 500);
+// Sotto-sezioni: Catalogo · Ricerca per nome · Mappa del cielo · Gestione catalogo
+let _afView='catalog';
+function showView(v){
+  _afView=v;
+  document.getElementById('viewCatalog').hidden = v!=='catalog';
+  document.getElementById('viewSearch').hidden = v!=='search';
+  document.getElementById('viewAdmin').hidden = v!=='admin';
+  markTab(v);
+  window.scrollTo(0,0);
+  if(v==='search') setTimeout(()=>document.getElementById('landingSearch').focus(),50);
 }
-
-function showLanding(){
-  const landing = document.getElementById('landing');
-  landing.style.display = 'flex';
-  landing.style.opacity = '0';
-  landing.style.transform = 'translateY(-16px)';
-  requestAnimationFrame(()=>{
-    landing.style.transition = 'opacity .4s, transform .4s';
-    landing.style.opacity = '1';
-    landing.style.transform = 'translateY(0)';
-  });
+function markTab(v){
+  document.querySelectorAll('.af-tab').forEach(b=>b.classList.toggle('active', b.dataset.view===v));
+}
+function enterCatalog(){ showView('catalog'); }
+function showLanding(){ /* la vecchia home non esiste più: si apre direttamente il catalogo */ }
+function initTabs(){
+  document.getElementById('tabCatalog').addEventListener('click',()=>showView('catalog'));
+  document.getElementById('btnSearch').addEventListener('click',()=>showView('search'));
+  document.getElementById('btnSky').addEventListener('click',()=>{ if(window.openSky) window.openSky(); });
+  document.getElementById('btnAdmin').addEventListener('click',()=>{ if(window.openAdmin) window.openAdmin(); else showView('admin'); });
+  // la Mappa del cielo è a schermo intero: la scheda resta evidenziata finché è aperta
+  const sky=document.getElementById('skyOv');
+  if(sky) new MutationObserver(()=>markTab(sky.hidden?_afView:'sky')).observe(sky,{attributes:true,attributeFilter:['hidden']});
 }
 
 function switchMonth(n){
@@ -2504,44 +2544,6 @@ function calcVisibleMonths(ra, dec){
 }
 
 function initLanding(){
-  // Star field
-  const sc = document.getElementById('starField');
-  const sctx = sc.getContext('2d');
-  function drawStars(){
-    sc.width = window.innerWidth; sc.height = window.innerHeight;
-    sctx.clearRect(0,0,sc.width,sc.height);
-    const rng = ()=>Math.random();
-    for(let i=0;i<220;i++){
-      const x=rng()*sc.width, y=rng()*sc.height;
-      const r=rng()<0.05?rng()*1.5+0.5:rng()*0.5+0.1;
-      const br=rng()*0.45+0.08;
-      sctx.beginPath(); sctx.arc(x,y,r,0,Math.PI*2);
-      const colors=['rgba(200,215,255,','rgba(255,240,210,','rgba(180,200,255,'];
-      sctx.fillStyle=colors[Math.floor(rng()*3)]+br+')';
-      sctx.fill();
-    }
-  }
-  drawStars();
-  window.addEventListener('resize', drawStars);
-
-  // Catalog button
-  document.getElementById('btnCatalog').addEventListener('click', enterCatalog);
-
-  // Search toggle
-  document.getElementById('btnSearch').addEventListener('click', ()=>{
-    const panel = document.getElementById('searchPanel');
-    panel.style.display = 'flex';
-    document.getElementById('landingSearch').focus();
-  });
-
-  // Back to landing button (in main app header)
-  document.getElementById('btnBackHome').addEventListener('click', ()=>{
-    showLanding();
-    // reset search
-    document.getElementById('landingSearch').value = '';
-    document.getElementById('searchResults').classList.remove('show'); document.body.style.overflow = '';
-  });
-
   // Search logic
   const TYPE_IT = {nebula:'Nebulosa',galaxy:'Galassia',cluster:'Ammasso',planet:'Pianeta',double:'Doppia'};
 
@@ -2562,17 +2564,12 @@ function initLanding(){
     document.querySelectorAll('.mnav-btn').forEach(b=>b.classList.toggle('active',+b.dataset.n===month));
     document.querySelectorAll('.month-sec').forEach(s=>s.classList.toggle('active',+s.id.replace('sec-','')===month));
     renderGrid(month);
-    // Raise modal above landing page temporarily
-    const overlay = document.getElementById('modalOverlay');
-    overlay.style.zIndex = '1100';
-    openModal(obj, month, 'landing');
+    openModal(obj, month, 'search');
   }
 
   function renderSearchResults(results){
     const el = document.getElementById('searchResults');
     el.classList.add('show');
-    // Prevent background scroll on mobile
-    if(window.innerWidth <= 768) document.body.style.overflow = 'hidden';
     if(!results.length){
       el.innerHTML='<div class="sr-empty">NESSUN RISULTATO</div>';
       return;
@@ -3194,14 +3191,45 @@ function _ghLockRelease(btnEl){
   if(btnEl){ btnEl.disabled=false; btnEl.style.opacity='1'; }
 }
 
-function getGHToken(){
-  return (prompt('GitHub Personal Access Token (scope: repo):') || '').trim();
+// Token GitHub: chiesto una volta sola e poi ricordato in questo browser
+const GH_TOKEN_KEY = 'astrofoto_gh_config_v1';
+function ownGHToken(){
+  try { const o = JSON.parse(localStorage.getItem(GH_TOKEN_KEY)||'null'); if(o && o.token) return o.token; } catch(e){}
+  return '';
+}
+function savedGHToken(){
+  return ownGHToken() || ((window.HUB && HUB.token) ? HUB.token() : '');
+}
+function storeGHToken(t){
+  try { localStorage.setItem(GH_TOKEN_KEY, JSON.stringify({token:t})); } catch(e){}
+}
+function forgetGHToken(){
+  try { localStorage.removeItem(GH_TOKEN_KEY); } catch(e){}
+}
+function getGHToken(label){
+  let t = savedGHToken();
+  if(t) return t;
+  t = (prompt('Token GitHub per salvare' + (label ? ' "' + label + '"' : '') + '.\nVerrà ricordato in questo browser: non ti sarà più chiesto.') || '').trim();
+  if(t){ storeGHToken(t); renderGhTokenBox(); }
+  return t;
+}
+function isBadCredentials(err){ return /bad credentials|requires authentication|401/i.test(String(err && err.message || err)); }
+function renderGhTokenBox(msg){
+  const st = document.getElementById('ghTokenStatus');
+  if(!st) return;
+  const own = ownGHToken(), any = savedGHToken();
+  st.classList.toggle('ok', !!any);
+  st.textContent = msg ? msg :
+    own ? 'Token salvato in questo browser ✓ — le modifiche vengono salvate su GitHub senza chiederlo.' :
+    any ? 'Uso il token GitHub già salvato in un’altra sezione del sito ✓' :
+    'Nessun token salvato: incollalo qui sotto una volta e verrà ricordato.';
 }
 
 async function publishToGitHub(){
   const GH_USER = HUB.owner;
   const GH_REPO = HUB.repo;
-  const GH_TOKEN = getGHToken();
+  const GH_TOKEN = getGHToken('pubblicazione');
+  if(!GH_TOKEN) return;
   const API = 'https://api.github.com/repos/' + GH_USER + '/' + GH_REPO + '/contents/astrofoto/';
 
   const statusEl = document.getElementById('publishStatus');
@@ -3336,6 +3364,7 @@ async function publishToGitHub(){
     setStatus('✓ Pubblicato! Visibile dopo ~2 min', '#1a7a4a');
 
   } catch(err){
+    if(isBadCredentials(err)){ forgetGHToken(); renderGhTokenBox('Token non valido o scaduto: inseriscine uno nuovo.'); }
     setStatus('✗ Errore: '+err.message, '#c0392b');
   }
 
@@ -3352,8 +3381,8 @@ async function syncDataJson(label){
   const GH_REPO = HUB.repo;
   const API = 'https://api.github.com/repos/' + GH_USER + '/' + GH_REPO + '/contents/astrofoto/';
 
-  // Ask for token — if user cancels or leaves empty, abort without touching anything
-  const GH_TOKEN = (prompt('GitHub Personal Access Token (scope: repo) per salvare "' + label + '":') || '').trim();
+  // Token salvato (chiesto solo la prima volta) — se manca e l'utente annulla, non tocca nulla
+  const GH_TOKEN = getGHToken(label);
   if(!GH_TOKEN) return;
 
   const statusEl = document.getElementById('publishStatus');
@@ -3484,6 +3513,7 @@ async function syncDataJson(label){
     setStatus('✓ Salvato: ' + label, '#1a7a4a');
 
   } catch(err){
+    if(isBadCredentials(err)){ forgetGHToken(); renderGhTokenBox('Token non valido o scaduto: inseriscine uno nuovo.'); }
     setStatus('✗ Sync fallita (' + label + '): ' + err.message + ' — dati locali intatti', '#c0392b');
     console.warn('syncDataJson error:', err);
   }
@@ -3701,26 +3731,15 @@ function checkMissingPhotos(){
 }
 
 function initAdmin(){
-  const ADMIN_PWD = 'mr030317';
-  const overlay = document.getElementById('adminOverlay');
-
   function openAdmin(){
-    document.getElementById('adminAuth').style.display = 'block';
-    document.getElementById('adminPanel').style.display = 'none';
-    document.getElementById('adminPwd').value = '';
-    document.getElementById('adminAuthErr').style.display = 'none';
-    overlay.style.zIndex = '1100';
-    overlay.classList.add('open');
-    overlay.style.display = 'flex';
-    document.body.style.overflow = 'hidden';
-    setTimeout(()=>document.getElementById('adminPwd').focus(), 100);
+    showView('admin');
+    document.getElementById('adminSearch').value = '';
+    renderAdminList();
+    renderGhTokenBox();
   }
+  window.openAdmin = openAdmin;
 
-  function closeAdmin(){
-    overlay.classList.remove('open');
-    overlay.style.display = 'none';
-    document.body.style.overflow = '';
-  }
+  function closeAdmin(){ showView('catalog'); }
 
   window.filterAdminList = function filterAdminList(query){
     const q = query.trim().toLowerCase();
@@ -3890,25 +3909,16 @@ function initAdmin(){
   // Show token section if not configured
   // Show token section so user can update token if needed
   
-  document.getElementById('btnAdmin').addEventListener('click', openAdmin);
-  document.getElementById('adminClose').addEventListener('click', closeAdmin);
-  overlay.addEventListener('click', e=>{ if(e.target===overlay) closeAdmin(); });
-
-  // btnExportIndex now uses onclick=publishToGitHub() directly
-
-  document.getElementById('adminAuthBtn').addEventListener('click', ()=>{
-    const pwd = document.getElementById('adminPwd').value;
-    if(pwd === ADMIN_PWD){
-      document.getElementById('adminAuth').style.display = 'none';
-      document.getElementById('adminPanel').style.display = 'block';
-      document.getElementById('adminSearch').value = '';
-      renderAdminList();
-    } else {
-      document.getElementById('adminAuthErr').style.display = 'block';
-      document.getElementById('adminPwd').value = '';
-      document.getElementById('adminPwd').focus();
-    }
+  // Token GitHub salvato nel browser
+  document.getElementById('ghTokenSave').addEventListener('click', ()=>{
+    const inp = document.getElementById('ghTokenInput');
+    const t = inp.value.trim();
+    if(!t){ inp.focus(); return; }
+    storeGHToken(t); inp.value = ''; renderGhTokenBox('Token salvato ✓');
   });
+  document.getElementById('ghTokenInput').addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('ghTokenSave').click(); });
+  document.getElementById('ghTokenForget').addEventListener('click', ()=>{ forgetGHToken(); renderGhTokenBox('Token rimosso da questo browser'); });
+  renderGhTokenBox();
 }
 
 // ═══════════════════════════════════════════════════════
@@ -3916,8 +3926,8 @@ function initAdmin(){
 // ═══════════════════════════════════════════════════════
 document.getElementById('btnClearCache').addEventListener('click', async () => {
   const btn = document.getElementById('btnClearCache');
-  btn.textContent = '↺ pulizia...';
-  btn.style.color = 'rgba(255,255,255,.4)';
+  btn.textContent = '↺ Aggiornamento…';
+  btn.disabled = true;
   try {
     const keys = (await caches.keys()).filter(k => k.indexOf('astrofoto') === 0);
     await Promise.all(keys.map(k => caches.delete(k)));
@@ -3994,6 +4004,7 @@ injectCustomCameras();
   } catch(e){}
 })();
 renderGrid(activeMonth);
+initTabs();
 initLanding();
 initAddTarget();
 initAdmin();
@@ -5486,18 +5497,6 @@ window.openDetails=openDetails;
 
 /* ───────────── bootstrap ───────────── */
 function injectEntryPoints(){
-  const chips=document.querySelector('.header-chips');
-  if(chips&&!$('chipSky')){
-    const c=document.createElement('div');c.className='chip interactive';c.id='chipSky';
-    c.innerHTML='<span class="chip-lbl">Planetario</span><span class="chip-val">✦ Mappa del cielo</span>';
-    c.onclick=()=>openSky();chips.insertBefore(c,chips.firstChild);
-  }
-  const bs=$('btnSearch');
-  if(bs&&!$('btnSky')){
-    const b=document.createElement('button');b.className='land-btn land-btn-secondary';b.id='btnSky';
-    b.innerHTML='<span class="land-btn-lbl">Planetario</span><span class="land-btn-val">Mappa del cielo ✦</span>';
-    b.onclick=()=>{try{enterCatalog();}catch(e){}openSky();};bs.parentNode.insertBefore(b,bs.nextSibling);
-  }
   const om=window.openModal;
   if(typeof om==='function'&&!om._skyWrapped){
     const w=function(obj,month,origin){

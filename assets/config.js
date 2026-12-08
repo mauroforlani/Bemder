@@ -44,7 +44,7 @@
      freschi) -> raw.githubusercontent.com (con parametro anti-cache) -> file del sito.
      Fuori da GitHub Pages (localhost, file locale) legge direttamente il sito. */
   H.token = function () {
-    var keys = ['runai-github', 'sentieri_gh_config_v1', 'finanze_gh_config_v1', 'ghSettings'];
+    var keys = ['astrofoto_gh_config_v1', 'runai-github', 'sentieri_gh_config_v1', 'finanze_gh_config_v1', 'ghSettings'];
     for (var i = 0; i < keys.length; i++) {
       try { var o = JSON.parse(localStorage.getItem(keys[i]) || 'null'); if (o && o.token) return o.token; } catch (e) {}
     }

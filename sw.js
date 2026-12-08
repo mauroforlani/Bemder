@@ -1,6 +1,6 @@
 /* Service worker dell'Hub: rete per prima (così gli aggiornamenti si vedono subito),
    copia in cache come ripiego quando non c'è connessione. */
-const CACHE = 'hub-v1';
+const CACHE = 'hub-v2';
 const PRECACHE = ['./', 'assets/hub.css', 'assets/hub.js', 'assets/config.js', 'assets/icon-192.png', 'manifest.json'];
 
 self.addEventListener('install', e => {

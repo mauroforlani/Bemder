@@ -259,6 +259,25 @@ select.form-input{cursor:pointer;}
 .btn-danger:hover{background:var(--red);color:#fff;}
 
 ::-webkit-scrollbar{width:6px;height:4px;} ::-webkit-scrollbar-track{background:var(--bg2);} ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+
+/* HOME uniformata alle altre sezioni del sito */
+header.rn-head{align-items:flex-end;padding:22px 0 20px;border-bottom:1px solid var(--border);margin-bottom:22px}
+.rn-title{cursor:pointer;min-width:0}
+.rn-title h1{font-family:var(--font-head);font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;line-height:1.1;margin:0;color:var(--text)}
+.rn-sub{margin:4px 0 0;color:#5b6573;font-size:.95rem}
+.rn-h2{font-family:var(--font-head);font-weight:600;font-size:1.25rem;letter-spacing:-.01em;margin:0 0 12px}
+.rn-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-bottom:24px}
+.rn-card{--c:var(--accent);position:relative;display:flex;flex-direction:column;gap:4px;text-align:left;background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px 20px 18px;cursor:pointer;font-family:var(--font-body);color:var(--text);transition:border-color .15s,box-shadow .15s}
+.rn-card:hover,.rn-card:focus-visible{border-color:var(--c);box-shadow:0 1px 2px rgba(18,22,28,.05),0 6px 20px rgba(18,22,28,.06);outline:none}
+.rn-card-t{display:flex;align-items:center;gap:9px;font-family:var(--font-head);font-weight:600;font-size:20px;letter-spacing:-.01em}
+.rn-card-t i{width:9px;height:9px;border-radius:50%;background:var(--c);flex-shrink:0}
+.rn-card-d{font-size:13px;color:#5b6573;padding-left:18px}
+.rn-card-a{position:absolute;right:18px;top:50%;transform:translateY(-50%);color:var(--c);opacity:.35;font-size:18px;transition:opacity .15s,transform .15s}
+.rn-card:hover .rn-card-a{opacity:.9;transform:translate(3px,-50%)}
+.home-strip{justify-content:flex-start;gap:36px;max-width:none;margin:0 0 24px;padding:16px 20px;border:1px solid var(--border);border-radius:12px;box-shadow:none}
+.home-stat-val,.home-stat-lbl{text-align:left}
+.home-stat-val{font-weight:600}
+@media(max-width:600px){.rn-cards{grid-template-columns:1fr 1fr;gap:10px}.rn-card{padding:14px}.rn-card-t{font-size:17px}.rn-card-d{padding-left:0}.rn-card-a{display:none}.home-strip{gap:18px 28px}}
 </style>
 
 <link rel="manifest" href="../manifest.json">
@@ -278,54 +297,24 @@ select.form-input{cursor:pointer;}
 <script src="../assets/hub.js" data-app="running"></script>
 <div class="app">
 
-<header>
-  <div class="logo" onclick="goHome()">RUN<span>AI</span><small>Fitness Monitor</small></div>
+<header class="rn-head">
+  <div class="rn-title" onclick="goHome()" role="link" tabindex="0" title="Torna all'inizio di Running" onkeydown="if(event.key==='Enter')goHome()">
+    <h1>Running</h1>
+    <p class="rn-sub">Il tuo monitor di forma personale</p>
+  </div>
   <div class="header-btns" id="header-btns"></div>
 </header>
 
 <!-- ═══ HOME ═══ -->
 <div id="page-home">
-  <div class="home-hero">
-    <h1>RUN<span style="color:var(--accent)">AI</span></h1>
-    <p>Il tuo monitor di forma personale. Scegli la disciplina per iniziare.</p>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;max-width:900px;margin:0 auto 28px">
-    <div class="home-card home-card-run" onclick="openSection('road')" style="border-radius:12px;padding:24px 20px">
-      <span class="home-card-emoji" style="font-size:40px"></span>
-      <div class="home-card-title" style="font-size:20px">Running</div>
-      <div class="home-card-desc">Road, asfalto, pista</div>
-      <div class="home-card-arrow">→</div>
-    </div>
-    <div class="home-card" onclick="openSection('trail')" style="border-radius:12px;padding:24px 20px;background:linear-gradient(135deg,var(--trail-bg) 0%,#dde1f5 100%);border-color:#c5cceb">
-      <span class="home-card-emoji" style="font-size:40px"></span>
-      <div class="home-card-title" style="font-size:20px;color:var(--trail)">Trail Running</div>
-      <div class="home-card-desc">Off-road, montagna</div>
-      <div class="home-card-arrow" style="color:var(--trail)">→</div>
-    </div>
-    <div class="home-card home-card-hike" onclick="openSection('hiking')" style="border-radius:12px;padding:24px 20px">
-      <span class="home-card-emoji" style="font-size:40px"></span>
-      <div class="home-card-title" style="font-size:20px">Hiking</div>
-      <div class="home-card-desc">Escursioni, trekking</div>
-      <div class="home-card-arrow">→</div>
-    </div>
-    <div class="home-card" onclick="openSection('roadtrail')" style="border-radius:12px;padding:24px 20px;background:linear-gradient(135deg,#e7f4fb 0%,var(trail-bg) 100%);border-color:var(--accent-mid)">
-      <span class="home-card-emoji" style="font-size:40px"></span>
-      <div class="home-card-title" style="font-size:18px;color:var(--accent)">Run + Trail</div>
-      <div class="home-card-desc">Tutto il running</div>
-      <div class="home-card-arrow">→</div>
-    </div>
-    <div class="home-card" onclick="openSection('trailhike')" style="border-radius:12px;padding:24px 20px;background:linear-gradient(135deg,var(--trail-bg) 0%,var(--hike-bg) 100%);border-color:#bfe0cf">
-      <span class="home-card-emoji" style="font-size:40px"></span>
-      <div class="home-card-title" style="font-size:18px;color:var(--trail)">Trail + Hike</div>
-      <div class="home-card-desc">Montagna totale</div>
-      <div class="home-card-arrow">→</div>
-    </div>
-    <div class="home-card" onclick="openSection('all')" style="border-radius:12px;padding:24px 20px;background:linear-gradient(135deg,var(--all-bg) 0%,#dbe6ee 100%);border-color:var(--all-mid)">
-      <span class="home-card-emoji" style="font-size:40px"></span>
-      <div class="home-card-title" style="font-size:18px;color:var(--all)">Tutti gli sport</div>
-      <div class="home-card-desc">Running + Trail + Hike</div>
-      <div class="home-card-arrow" style="color:var(--all)">→</div>
-    </div>
+  <h2 class="rn-h2">Scegli la disciplina</h2>
+  <div class="rn-cards">
+    <button type="button" class="rn-card" style="--c:var(--accent)" onclick="openSection('road')"><span class="rn-card-t"><i></i>Running</span><span class="rn-card-d">Road, asfalto, pista</span><span class="rn-card-a" aria-hidden="true">→</span></button>
+    <button type="button" class="rn-card" style="--c:var(--trail)" onclick="openSection('trail')"><span class="rn-card-t"><i></i>Trail Running</span><span class="rn-card-d">Off-road, montagna</span><span class="rn-card-a" aria-hidden="true">→</span></button>
+    <button type="button" class="rn-card" style="--c:var(--hike)" onclick="openSection('hiking')"><span class="rn-card-t"><i></i>Hiking</span><span class="rn-card-d">Escursioni, trekking</span><span class="rn-card-a" aria-hidden="true">→</span></button>
+    <button type="button" class="rn-card" style="--c:var(--accent)" onclick="openSection('roadtrail')"><span class="rn-card-t"><i></i>Run + Trail</span><span class="rn-card-d">Tutto il running</span><span class="rn-card-a" aria-hidden="true">→</span></button>
+    <button type="button" class="rn-card" style="--c:var(--trail)" onclick="openSection('trailhike')"><span class="rn-card-t"><i></i>Trail + Hike</span><span class="rn-card-d">Montagna totale</span><span class="rn-card-a" aria-hidden="true">→</span></button>
+    <button type="button" class="rn-card" style="--c:var(--all)" onclick="openSection('all')"><span class="rn-card-t"><i></i>Tutti gli sport</span><span class="rn-card-d">Running + Trail + Hike</span><span class="rn-card-a" aria-hidden="true">→</span></button>
   </div>
   <div class="home-strip" id="home-strip"></div>
 
@@ -1211,7 +1200,7 @@ function renderHeaderBtns(){
         <input type="file" id="csv-hike" accept=".csv" style="display:none" onchange="handleHikeCSV(this)">
         <button class="btn btn-primary btn-sm" onclick="openModal('workout-modal')" style="padding:7px 12px">+ Run</button>
         <button class="btn btn-hike btn-sm" onclick="openModal('hike-modal')" style="padding:7px 12px">+ Hike</button>
-        <button class="btn btn-secondary btn-sm" onclick="openAdminModal()" style="padding:7px 10px"></button>
+        <button class="btn btn-secondary btn-sm" onclick="openAdminModal()" style="padding:7px 10px">Admin</button>
       </div>`;
   }
 }
