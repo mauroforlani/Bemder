@@ -1407,5 +1407,40 @@
   "deleted": [
     "ngc5194b",
     "custom_ngc_1491_1796717362609"
-  ]
+  ],
+  "telescopes": {
+    "list": [
+      {
+        "id": "tel_135",
+        "name": "Ottica 135 mm",
+        "focal": 135,
+        "aperture": null
+      },
+      {
+        "id": "tel_336",
+        "name": "Ottica 336 mm",
+        "focal": 336,
+        "aperture": null
+      },
+      {
+        "id": "tel_750",
+        "name": "Ottica 750 mm",
+        "focal": 750,
+        "aperture": null
+      },
+      {
+        "id": "tel_1085",
+        "name": "Ottica 1085 mm",
+        "focal": 1085,
+        "aperture": null
+      },
+      {
+        "id": "tel_1625",
+        "name": "Ottica 1625 mm",
+        "focal": 1625,
+        "aperture": null
+      }
+    ],
+    "updatedAt": 1796751534614
+  }
 }
