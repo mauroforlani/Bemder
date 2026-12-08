@@ -376,38 +376,6 @@
       "_custom": true
     },
     {
-      "id": "custom_ngc_1491_1796717362609",
-      "name": "NGC 1491",
-      "cat": "Fossil Footprint Nebula",
-      "type": "nebula",
-      "months": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12
-      ],
-      "ra": 61.354166666666664,
-      "dec": 51.39722222222222,
-      "mag": 11.25,
-      "size": "9.3'",
-      "diff": 1,
-      "lx": 0,
-      "best": [
-        1085,
-        1625
-      ],
-      "notes": "La Nebulosa Impronta Fossile (nota anche come Fossil Footprint Nebula o NGC 1491) è una nebulosa a emissione (regione H II) situata nella costellazione di Perseo, a circa 11.400 anni luce dalla Terra",
-      "_custom": true
-    },
-    {
       "id": "custom_ngc_1491_1796717483626",
       "name": "NGC 1491",
       "cat": "Fossil Footprint Nebula",
@@ -1377,6 +1345,7 @@
     "custom_ngc_1491_1796717483626": "img/custom_ngc_1491_1796717483626.jpg"
   },
   "deleted": [
-    "ngc5194b"
+    "ngc5194b",
+    "custom_ngc_1491_1796717362609"
   ]
 }
