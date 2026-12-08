@@ -374,6 +374,70 @@
       ],
       "notes": "La Nube di Rho Ophiuchi è una nube molecolare gigante composta in parte da idrogeno ionizzato luminoso e in gran parte da polveri oscure; deve il suo nome alla stella che domina la regione in cui si trova, ρ Ophiuchi, situata tre gradi a nord di Antares, nella costellazione dell'Ofiuco.",
       "_custom": true
+    },
+    {
+      "id": "custom_ngc_1491_1796717362609",
+      "name": "NGC 1491",
+      "cat": "Fossil Footprint Nebula",
+      "type": "nebula",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "ra": 61.354166666666664,
+      "dec": 51.39722222222222,
+      "mag": 11.25,
+      "size": "9.3'",
+      "diff": 1,
+      "lx": 0,
+      "best": [
+        1085,
+        1625
+      ],
+      "notes": "La Nebulosa Impronta Fossile (nota anche come Fossil Footprint Nebula o NGC 1491) è una nebulosa a emissione (regione H II) situata nella costellazione di Perseo, a circa 11.400 anni luce dalla Terra",
+      "_custom": true
+    },
+    {
+      "id": "custom_ngc_1491_1796717483626",
+      "name": "NGC 1491",
+      "cat": "Fossil Footprint Nebula",
+      "type": "nebula",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "ra": 61.354166666666664,
+      "dec": 51.39722222222222,
+      "mag": 11.25,
+      "size": "9.3'",
+      "diff": 1,
+      "lx": 0,
+      "best": [
+        1085,
+        1625
+      ],
+      "notes": "NGC 1491 (detta anche Nebulosa Orma Fossile, Sh2-206 o LBN 704) è una nebulosa a emissione (regione H II) situata nella costellazione di Perseo",
+      "_custom": true
     }
   ],
   "modified": [
@@ -1308,7 +1372,9 @@
     "custom_ngc_1530_1773472846609": "img/custom_ngc_1530_1773472846609.jpg",
     "custom_ngc_7023_1783609105428": "img/custom_ngc_7023_1783609105428.jpg",
     "custom_m81__m82_1783609505333": "img/custom_m81__m82_1783609505333.jpg",
-    "custom_rho_ophiuchi_1783611698943": "img/custom_rho_ophiuchi_1783611698943.jpg"
+    "custom_rho_ophiuchi_1783611698943": "img/custom_rho_ophiuchi_1783611698943.jpg",
+    "custom_ngc_1491_1796717362609": "img/custom_ngc_1491_1796717362609.jpg",
+    "custom_ngc_1491_1796717483626": "img/custom_ngc_1491_1796717483626.jpg"
   },
   "deleted": [
     "ngc5194b"
