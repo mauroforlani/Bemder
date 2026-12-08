@@ -1439,8 +1439,14 @@
         "name": "Ottica 1625 mm",
         "focal": 1625,
         "aperture": null
+      },
+      {
+        "id": "tel_1796751551009",
+        "name": "Ottica 50 mm",
+        "focal": 50,
+        "aperture": null
       }
     ],
-    "updatedAt": 1796751534614
+    "updatedAt": 1796751551009
   }
 }
