@@ -406,6 +406,37 @@
       ],
       "notes": "NGC 1491 (detta anche Nebulosa Orma Fossile, Sh2-206 o LBN 704) è una nebulosa a emissione (regione H II) situata nella costellazione di Perseo",
       "_custom": true
+    },
+    {
+      "id": "custom_m78__barnard_loop_1796750606057",
+      "name": "M78 & Barnard Loop",
+      "cat": "M78 & Barnard Loop",
+      "type": "nebula",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "ra": 87.04166666666667,
+      "dec": 0.09,
+      "mag": 8,
+      "size": "—",
+      "diff": 1,
+      "lx": 0,
+      "best": [
+        336
+      ],
+      "notes": "Oggetto personalizzato.",
+      "_custom": true
     }
   ],
   "modified": [
@@ -1342,7 +1373,8 @@
     "custom_m81__m82_1783609505333": "img/custom_m81__m82_1783609505333.jpg",
     "custom_rho_ophiuchi_1783611698943": "img/custom_rho_ophiuchi_1783611698943.jpg",
     "custom_ngc_1491_1796717362609": "img/custom_ngc_1491_1796717362609.jpg",
-    "custom_ngc_1491_1796717483626": "img/custom_ngc_1491_1796717483626.jpg"
+    "custom_ngc_1491_1796717483626": "img/custom_ngc_1491_1796717483626.jpg",
+    "custom_m78__barnard_loop_1796750606057": "img/custom_m78__barnard_loop_1796750606057.jpg"
   },
   "deleted": [
     "ngc5194b",
