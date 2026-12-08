@@ -406,6 +406,26 @@ header.af-head .brand-title{font-family:'Source Serif 4',serif;font-size:clamp(2
 .af-btn-primary{background:var(--hub-accent,#4f46e5);border-color:var(--hub-accent,#4f46e5);color:#fff}
 .af-btn-primary:hover{background:color-mix(in srgb,var(--hub-accent,#4f46e5) 86%,#000)}
 @media(max-width:640px){.af-tab{padding:12px 10px 10px;font-size:13px}.af-tab-side{font-size:12px;padding:6px 9px}}
+
+/* Telescopi */
+.af-tel{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+.af-tel-list{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.af-tel-item{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--bg2);border-radius:6px}
+.af-tel-name{font:500 13px 'Inter',sans-serif;color:var(--ink);flex:1;min-width:0}
+.af-tel-spec{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink3);white-space:nowrap}
+.af-tel-btn{background:none;border:1px solid var(--border);border-radius:4px;padding:3px 8px;font:500 11px 'Inter',sans-serif;color:var(--ink3);cursor:pointer}
+.af-tel-btn:hover{background:#fff;color:var(--ink)}
+.af-tel-form{background:var(--bg2);border-radius:8px;padding:14px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
+.af-tel-form[hidden]{display:none}
+.af-tel-form-h{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1.5px;color:var(--ink4)}
+.af-tel-row{display:flex;gap:8px;flex-wrap:wrap}
+.af-tel-row .at-inp{flex:1;min-width:160px}
+.af-tel-note{font-size:12px;color:var(--ink4);line-height:1.5}
+.af-tel-err{font-size:12px;color:#c0392b}
+.af-tel-actions{display:flex;gap:8px;justify-content:flex-end}
+.af-tel-add{width:100%;background:none;border:1px dashed var(--border);border-radius:6px;padding:9px;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--ink4);cursor:pointer}
+.af-tel-add:hover{color:var(--ink);border-color:var(--ink4)}
+@media(max-width:640px){.af-tel-item{flex-wrap:wrap}.af-tel-spec{order:3;width:100%}}
 </style>
   <!-- PWA -->
   <meta name="theme-color" content="#12161c">
@@ -490,11 +510,6 @@ header.af-head .brand-title{font-family:'Source Serif 4',serif;font-size:clamp(2
         <span class="chip-val">
           <select id="filterFocal">
             <option value="0">Tutte</option>
-            <option value="135">135mm</option>
-            <option value="336">336mm</option>
-            <option value="750">750mm</option>
-            <option value="1085">1085mm</option>
-            <option value="1625">1625mm</option>
           </select>
         </span>
       </div>
@@ -646,6 +661,27 @@ header.af-head .brand-title{font-family:'Source Serif 4',serif;font-size:clamp(2
           <div id="recalcLog" style="display:none;margin-top:8px;background:var(--bg2);border-radius:3px;padding:10px;font-family:'IBM Plex Mono',monospace;font-size:8px;line-height:1.8;color:var(--ink3)"></div>
         </div>
 
+        <!-- Telescope management -->
+        <div class="af-tel">
+          <div class="af-gh-h">TELESCOPI E OBIETTIVI</div>
+          <div id="adminTelList" class="af-tel-list"></div>
+          <div id="adminTelForm" class="af-tel-form" hidden>
+            <div class="af-tel-form-h" id="telFormTitle">NUOVO TELESCOPIO</div>
+            <input type="text" id="telName" class="at-inp" placeholder="Nome (es. Sky-Watcher 150/750)">
+            <div class="af-tel-row">
+              <input type="number" id="telFocal" class="at-inp" placeholder="Focale mm (es. 750)" min="1" step="1">
+              <input type="number" id="telAp" class="at-inp" placeholder="Diametro mm (facoltativo, es. 150)" min="1" step="1">
+            </div>
+            <div class="af-tel-note">La focale serve a calcolare il campo inquadrato di ogni camera. Se usi un riduttore o un barlow, inserisci la focale risultante (es. 750 × 0,85 = 638).</div>
+            <div class="af-tel-err" id="telErr" hidden></div>
+            <div class="af-tel-actions">
+              <button type="button" class="af-btn" onclick="closeTelForm()">Annulla</button>
+              <button type="button" class="af-btn af-btn-primary" id="telSaveBtn" onclick="saveTelescope()">Aggiungi</button>
+            </div>
+          </div>
+          <button type="button" class="af-tel-add" id="telAddBtn" onclick="openTelForm()">+ AGGIUNGI TELESCOPIO</button>
+        </div>
+
         <!-- GITHUB: chiave salvata nel browser -->
         <div class="af-gh" id="ghTokenBox">
           <div class="af-gh-h">GITHUB</div>
@@ -775,13 +811,7 @@ header.af-head .brand-title{font-family:'Source Serif 4',serif;font-size:clamp(2
 
       <div class="at-field">
         <label class="at-lbl">Focali consigliate</label>
-        <div class="at-type-row" id="editFocals">
-          <button class="at-focal-btn" data-focal="135">135mm</button>
-          <button class="at-focal-btn" data-focal="336">336mm</button>
-          <button class="at-focal-btn" data-focal="750">750mm</button>
-          <button class="at-focal-btn" data-focal="1085">1085mm</button>
-          <button class="at-focal-btn" data-focal="1625">1625mm</button>
-        </div>
+        <div class="at-type-row" id="editFocals"></div>
       </div>
 
       <div class="at-field"><label class="at-lbl">Descrizione</label><textarea id="editNotes" class="at-inp" rows="3" style="resize:vertical;line-height:1.6"></textarea></div>
@@ -853,13 +883,7 @@ header.af-head .brand-title{font-family:'Source Serif 4',serif;font-size:clamp(2
 
       <div class="at-field">
         <label class="at-lbl">Focali consigliate</label>
-        <div class="at-type-row" id="atFocals">
-          <button class="at-focal-btn" data-focal="135">135mm</button>
-          <button class="at-focal-btn" data-focal="336">336mm</button>
-          <button class="at-focal-btn" data-focal="750">750mm</button>
-          <button class="at-focal-btn" data-focal="1085">1085mm</button>
-          <button class="at-focal-btn" data-focal="1625">1625mm</button>
-        </div>
+        <div class="at-type-row" id="atFocals"></div>
         <div style="font-size:9px;color:var(--ink3);font-family:'IBM Plex Mono',monospace;margin-top:6px;letter-spacing:1px">Seleziona le focali con cui intendi fotografare questo oggetto</div>
       </div>
 
@@ -1406,7 +1430,7 @@ function drawDouble(ctx,W,H,cx,cy,rng,obj,large){
 // ═══════════════════════════════════════════════════════
 // ALT STYLING
 // ═══════════════════════════════════════════════════════
-const FOCALS=[135,336,750,1085,1625];
+let FOCALS=[135,336,750,1085,1625]; // sostituite dalle focali dei telescopi (vedi TELESCOPI)
 const TYPE_N={nebula:'Nebulosa',galaxy:'Galassia',cluster:'Ammasso',planet:'Pianeta',double:'Doppia'};
 const DIFF_N=['—','Facile','Media','Intermedia','Avanzata','Expert'];
 const MIN_ALT=8;
@@ -2677,6 +2701,7 @@ function initAddTarget(){
     document.getElementById('atNotes').value = '';
     ['atRAh','atRAm','atRAs','atDecd','atDecm','atDecs'].forEach(id=>{ document.getElementById(id).value=''; });
     document.getElementById('atMonthsPreview').textContent = '';
+    renderFocalControls();
     document.querySelectorAll('#atFocals .at-focal-btn').forEach(b=>b.classList.remove('on'));
     document.querySelectorAll('#addTargetModal .at-type-btn[data-type]').forEach(b=>b.classList.toggle('on', b.dataset.type==='nebula'));
     document.querySelectorAll('.at-month-btn').forEach(b=>b.classList.remove('on'));
@@ -2748,8 +2773,9 @@ function initAddTarget(){
   });
 
   // Focal selector
-  document.querySelectorAll('#atFocals .at-focal-btn').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
+  document.getElementById('atFocals').addEventListener('click', e=>{
+    const hit = e.target.closest('.at-focal-btn'); if(!hit) return;
+    [hit].forEach(btn=>{
       const f = +btn.dataset.focal;
       if(selectedFocals.includes(f)){
         selectedFocals = selectedFocals.filter(x=>x!==f);
@@ -2947,6 +2973,7 @@ function openEditModal(obj){
 
   // Focals
   const best = obj.best||[];
+  renderFocalControls();
   document.querySelectorAll('#editFocals .at-focal-btn').forEach(b=>
     b.classList.toggle('on', best.includes(+b.dataset.focal)));
 
@@ -3046,8 +3073,8 @@ function initEdit(){
   });
 
   // Focal buttons
-  document.querySelectorAll('#editFocals .at-focal-btn').forEach(btn=>{
-    btn.addEventListener('click', ()=>btn.classList.toggle('on'));
+  document.getElementById('editFocals').addEventListener('click', e=>{
+    const btn = e.target.closest('.at-focal-btn'); if(btn) btn.classList.toggle('on');
   });
 
   // Live month preview
@@ -3327,7 +3354,7 @@ async function publishToGitHub(){
     // Deleted: union of remote + local
     const localDeleted = JSON.parse(localStorage.getItem('astrofoto_deleted')||'[]');
     const deleted = [...new Set([...(remote.deleted||[]), ...localDeleted])];
-    const dataJson = JSON.stringify({customs, modified, imgs:newImgs, deleted}, null, 2);
+    const dataJson = JSON.stringify({customs, modified, imgs:newImgs, deleted, telescopes: telescopesPayload(remote)}, null, 2);
 
     // Upload photos
     const photoEntries = Object.entries(photoMap);
@@ -3477,7 +3504,7 @@ async function syncDataJson(label){
     const localDeleted = JSON.parse(localStorage.getItem('astrofoto_deleted')||'[]');
     const deleted = [...new Set([...(remote.deleted||[]), ...localDeleted])];
 
-    const dataJson = JSON.stringify({customs, modified, imgs:newImgs, deleted}, null, 2);
+    const dataJson = JSON.stringify({customs, modified, imgs:newImgs, deleted, telescopes: telescopesPayload(remote)}, null, 2);
 
     const photoEntries = Object.entries(photoMap);
     for(let i=0; i<photoEntries.length; i++){
@@ -3521,6 +3548,148 @@ async function syncDataJson(label){
   _ghLockRelease(null);
 }
 
+
+// ═══════════════════════════════════════════════════════
+// TELESCOPI — le loro focali alimentano FOCALS, i campi delle camere e i filtri
+// ═══════════════════════════════════════════════════════
+const TEL_KEY = 'astrofoto_telescopes';
+const DEFAULT_TELESCOPES = [135,336,750,1085,1625].map(f => ({id:'tel_'+f, name:'Ottica '+f+' mm', focal:f, aperture:null}));
+let TELESCOPES = DEFAULT_TELESCOPES.map(t => ({...t}));
+let TEL_UPDATED = 0;   // 0 = mai modificati su questo dispositivo
+
+function loadTelescopesLocal(){
+  try {
+    const o = JSON.parse(localStorage.getItem(TEL_KEY)||'null');
+    if(o && Array.isArray(o.list) && o.list.length){ TELESCOPES = o.list; TEL_UPDATED = o.updatedAt||0; }
+  } catch(e){}
+}
+function saveTelescopesLocal(){
+  TEL_UPDATED = Date.now();
+  try { localStorage.setItem(TEL_KEY, JSON.stringify({list:TELESCOPES, updatedAt:TEL_UPDATED})); } catch(e){}
+}
+// Dati remoti (data.json): vince la versione modificata più di recente
+function adoptRemoteTelescopes(remote){
+  if(!remote || !Array.isArray(remote.list) || !remote.list.length) return false;
+  if((remote.updatedAt||0) <= TEL_UPDATED) return false;
+  TELESCOPES = remote.list; TEL_UPDATED = remote.updatedAt||0;
+  try { localStorage.setItem(TEL_KEY, JSON.stringify({list:TELESCOPES, updatedAt:TEL_UPDATED})); } catch(e){}
+  return true;
+}
+function telescopesPayload(remote){
+  const r = remote && remote.telescopes;
+  if(r && Array.isArray(r.list) && (r.updatedAt||0) > TEL_UPDATED) return r;
+  if(!TEL_UPDATED) return r || undefined;
+  return {list:TELESCOPES, updatedAt:TEL_UPDATED};
+}
+function telNamesFor(f){ return TELESCOPES.filter(t => +t.focal === +f && !/^Ottica \d+ mm$/.test(t.name)).map(t => t.name).join(', '); }
+
+function applyTelescopes(){
+  const fs = [...new Set(TELESCOPES.map(t => Math.round(+t.focal)).filter(f => f > 0))].sort((a,b)=>a-b);
+  FOCALS = fs.length ? fs : [135,336,750,1085,1625];
+  Object.values(CAMERAS).forEach(cam => {
+    if(!(cam.w && cam.h)) return;
+    cam.fovs = calcFovs(cam.w, cam.h);
+    if(String(cam.id).startsWith('custom_')){
+      cam.maxSize = Math.round(cam.fovs[0][1] * 0.9);
+      cam.minSize = Math.max(0.3, Math.round(cam.fovs[cam.fovs.length-1][2] * 0.15));
+    }
+  });
+  if(activeFilt.focal && !FOCALS.includes(activeFilt.focal)) activeFilt.focal = null;
+  renderFocalControls();
+}
+
+function renderFocalControls(){
+  const sel = document.getElementById('filterFocal');
+  if(sel){
+    const cur = activeFilt.focal || 0;
+    sel.innerHTML = '<option value="0">Tutte</option>' + FOCALS.map(f =>
+      `<option value="${f}">${f} mm${telNamesFor(f) ? ' · ' + escHtml(telNamesFor(f)) : ''}</option>`).join('');
+    sel.value = String(FOCALS.includes(cur) ? cur : 0);
+  }
+  ['atFocals','editFocals'].forEach(id => {
+    const box = document.getElementById(id); if(!box) return;
+    const on = new Set([...box.querySelectorAll('.at-focal-btn.on')].map(b => +b.dataset.focal));
+    box.innerHTML = FOCALS.map(f =>
+      `<button type="button" class="at-focal-btn${on.has(f)?' on':''}" data-focal="${f}" title="${escHtml(telNamesFor(f))}">${f}mm</button>`).join('');
+  });
+}
+function escHtml(x){ return String(x==null?'':x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function renderAdminTelList(){
+  const list = document.getElementById('adminTelList'); if(!list) return;
+  const items = [...TELESCOPES].sort((a,b) => a.focal - b.focal);
+  list.innerHTML = items.map(t => {
+    const spec = [t.focal + ' mm'];
+    if(t.aperture){ spec.push('Ø ' + t.aperture + ' mm'); spec.push('f/' + (t.focal/t.aperture).toFixed(1).replace(/\.0$/,'')); }
+    return `<div class="af-tel-item">
+      <span class="af-tel-name">${escHtml(t.name)}</span>
+      <span class="af-tel-spec">${spec.join(' · ')}</span>
+      <button type="button" class="af-tel-btn" data-tel-edit="${escHtml(t.id)}">Modifica</button>
+      <button type="button" class="af-tel-btn" data-tel-del="${escHtml(t.id)}" title="Elimina">×</button>
+    </div>`;
+  }).join('') || '<div class="af-tel-note">Nessun telescopio: aggiungine almeno uno.</div>';
+}
+
+let editingTelId = null;
+window.openTelForm = function(id){
+  editingTelId = id || null;
+  const t = id ? TELESCOPES.find(x => x.id === id) : null;
+  document.getElementById('telFormTitle').textContent = t ? 'MODIFICA TELESCOPIO' : 'NUOVO TELESCOPIO';
+  document.getElementById('telSaveBtn').textContent = t ? 'Salva' : 'Aggiungi';
+  document.getElementById('telName').value = t ? t.name : '';
+  document.getElementById('telFocal').value = t ? t.focal : '';
+  document.getElementById('telAp').value = t && t.aperture ? t.aperture : '';
+  document.getElementById('telErr').hidden = true;
+  document.getElementById('adminTelForm').hidden = false;
+  document.getElementById('telAddBtn').hidden = true;
+  document.getElementById('telName').focus();
+};
+window.closeTelForm = function(){
+  editingTelId = null;
+  document.getElementById('adminTelForm').hidden = true;
+  document.getElementById('telAddBtn').hidden = false;
+};
+function telChanged(label){
+  saveTelescopesLocal();
+  applyTelescopes();
+  renderAdminTelList();
+  refreshAll();
+  // salva anche su GitHub (data.json), così i telescopi sono uguali su tutti i dispositivi
+  syncDataJson(label);
+}
+window.saveTelescope = function(){
+  const name = document.getElementById('telName').value.trim();
+  const focal = Math.round(parseFloat(document.getElementById('telFocal').value));
+  const apRaw = parseFloat(document.getElementById('telAp').value);
+  const aperture = apRaw > 0 ? Math.round(apRaw) : null;
+  const err = document.getElementById('telErr');
+  if(!name || !(focal > 0)){ err.textContent = 'Inserisci almeno nome e focale.'; err.hidden = false; return; }
+  if(focal > 20000){ err.textContent = 'Focale non plausibile: inseriscila in millimetri.'; err.hidden = false; return; }
+  if(editingTelId){
+    const t = TELESCOPES.find(x => x.id === editingTelId);
+    if(t){ t.name = name; t.focal = focal; t.aperture = aperture; }
+  } else {
+    TELESCOPES.push({id:'tel_' + Date.now(), name, focal, aperture});
+  }
+  const label = (editingTelId ? 'Telescopio modificato: ' : 'Nuovo telescopio: ') + name;
+  closeTelForm();
+  telChanged(label);
+};
+function deleteTelescope(id){
+  if(TELESCOPES.length <= 1){ alert('Serve almeno un telescopio per calcolare le inquadrature.'); return; }
+  const t = TELESCOPES.find(x => x.id === id); if(!t) return;
+  showConfirm({
+    title: 'Elimina telescopio',
+    msg: 'Vuoi eliminare ' + t.name + ' (' + t.focal + ' mm)?',
+    icon: '✕', okLabel: 'Elimina', okColor: '#c0392b',
+    onOk: () => { TELESCOPES = TELESCOPES.filter(x => x.id !== id); telChanged('Telescopio eliminato: ' + t.name); }
+  });
+}
+document.addEventListener('click', e => {
+  const ed = e.target.closest('[data-tel-edit]'); if(ed){ openTelForm(ed.dataset.telEdit); return; }
+  const dl = e.target.closest('[data-tel-del]'); if(dl) deleteTelescope(dl.dataset.telDel);
+});
+loadTelescopesLocal();
 
 // ═══════════════════════════════════════════════════════
 // CAMERA MANAGEMENT
@@ -3735,6 +3904,7 @@ function initAdmin(){
     showView('admin');
     document.getElementById('adminSearch').value = '';
     renderAdminList();
+    renderAdminTelList();
     renderGhTokenBox();
   }
   window.openAdmin = openAdmin;
@@ -3944,6 +4114,7 @@ initCameraSelect();
 initGlobalFilters();
 // Inject custom cameras before boot
 injectCustomCameras();
+applyTelescopes();
 
 // Load remote data.json then boot
 (async function bootWithData(){
@@ -3972,6 +4143,8 @@ injectCustomCameras();
           if(obj) Object.assign(obj, mod);
         });
       }
+      // Telescopi salvati su GitHub
+      if(adoptRemoteTelescopes(data.telescopes)) applyTelescopes();
       // Apply remote img paths
       if(data.imgs){
         Object.entries(data.imgs).forEach(([id,path])=>{ LOCAL_IMGS[id]=path; });
