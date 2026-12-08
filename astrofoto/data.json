@@ -437,6 +437,37 @@
       ],
       "notes": "Oggetto personalizzato.",
       "_custom": true
+    },
+    {
+      "id": "custom_california_ngc_1499__pleiadi_m45_1796751664169",
+      "name": "California (NGC 1499) &  Pleiadi (M45)",
+      "cat": "California (NGC 1499) &  Pleiadi (M45)",
+      "type": "nebula",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "ra": 58.96666666666667,
+      "dec": 31.965,
+      "mag": 6,
+      "size": "—",
+      "diff": 1,
+      "lx": 0,
+      "best": [
+        50
+      ],
+      "notes": "Oggetto personalizzato.",
+      "_custom": true
     }
   ],
   "modified": [
@@ -1402,7 +1433,8 @@
     "custom_rho_ophiuchi_1783611698943": "img/custom_rho_ophiuchi_1783611698943.jpg",
     "custom_ngc_1491_1796717362609": "img/custom_ngc_1491_1796717362609.jpg",
     "custom_ngc_1491_1796717483626": "img/custom_ngc_1491_1796717483626.jpg",
-    "custom_m78__barnard_loop_1796750606057": "img/custom_m78__barnard_loop_1796750606057.jpg"
+    "custom_m78__barnard_loop_1796750606057": "img/custom_m78__barnard_loop_1796750606057.jpg",
+    "custom_california_ngc_1499__pleiadi_m45_1796751664169": "img/custom_california_ngc_1499__pleiadi_m45_1796751664169.jpg"
   },
   "deleted": [
     "ngc5194b",
