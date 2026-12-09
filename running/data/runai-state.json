@@ -21549,6 +21549,17 @@
   ],
   "garminReadings": [
     {
+      "id": 1796798352388,
+      "date": "2026-12-09",
+      "hrv": "43",
+      "trainingReadiness": "4",
+      "trainingLoad": "823",
+      "bodyBattery": "79",
+      "restingHR": "54",
+      "sleepScore": "72",
+      "stressLevel": "12"
+    },
+    {
       "id": 1796714100594,
       "date": "2026-12-08",
       "hrv": "42",
