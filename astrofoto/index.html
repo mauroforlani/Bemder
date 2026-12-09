@@ -1589,7 +1589,7 @@ const OBJ=[
 {id:'m1',lx:3,name:'Nebulosa Granchio',cat:'M1 · NGC 1952',type:'nebula',ra:83.63,dec:22.01,months:[11,12,1,2,3],
  nasaQ:'Crab Nebula M1 supernova remnant Hubble',mag:8.4,size:"7×5'",diff:3,best:[1085,1625],
  notes:'Resto di supernova del 1054. Filamentosa in Hα. Pulsar che emette impulsi ogni 33ms al centro.'},
-{id:'ngc2174',lx:3,name:'Testa di Scimmia',cat:'NGC 2174',type:'nebula',ra:93.50,dec:20.55,months:[12,1,2,3],
+{id:'ngc2174',lx:3,name:'Testa di Scimmia',cat:'NGC 2174 · NGC 2175',type:'nebula',ra:93.50,dec:20.55,months:[12,1,2,3],
  nasaQ:'NGC 2174 Monkey Head Nebula Hubble',mag:6.8,size:"40'",diff:3,best:[336,750],
  notes:'Soggetto trascurato vicino a M42. Struttura in Hα con pilastri. Ammasso NGC 2175 immerso.'},
 {id:'ngc2244',lx:3,name:'Nebulosa Rosetta',cat:'NGC 2237',type:'nebula',ra:98.00,dec:4.97,months:[12,1,2,3],
@@ -2094,6 +2094,32 @@ const OBJ=[
 {id:'ngc5139',lx:0,name:'Omega Centauri',cat:'NGC 5139 · ω Centauri',type:'cluster',ra:201.70,dec:-47.48,months:[4,5,6],
  nasaQ:'Omega Centauri NGC 5139 largest globular Hubble',mag:3.9,size:"36'",diff:1,best:[135,336],
  notes:'Il più grande globulare della Via Lattea (~10 milioni di stelle). Solo da Sud Europa.'},
+
+// ── Oggetti aggiunti perché presenti tra le tue astrofoto ──
+{id:'ic1318',lx:3,name:'Regione di Sadr',cat:'IC 1318 · Gamma Cygni',type:'nebula',ra:305.56,dec:40.26,months:[6,7,8,9,10,11],
+ nasaQ:'IC 1318 Sadr region Gamma Cygni nebula',mag:99,size:"240×180'",diff:2,best:[135],
+ notes:'Vasto complesso in Hα attorno a Sadr (γ Cyg), con la Butterfly Nebula e la Crescent poco distante. A 135mm il campo intero, a 336mm i dettagli.'},
+{id:'ngc7380',lx:3,name:'Nebulosa Mago',cat:'NGC 7380 · Sh2-142',type:'nebula',ra:341.84,dec:58.13,months:[7,8,9,10,11,12],
+ nasaQ:'NGC 7380 Wizard Nebula',mag:7.2,size:"25'",diff:3,best:[336,750],
+ notes:'Ammasso giovane avvolto da nebulosa a emissione in Cefeo. Ottima in bicolore Hα/OIII.'},
+{id:'ic63',lx:3,name:'Fantasma di Cassiopea',cat:'IC 63 · IC 59',type:'nebula',ra:14.87,dec:60.82,months:[9,10,11,12,1],
+ nasaQ:'IC 63 Ghost of Cassiopeia nebula',mag:99,size:"40'",diff:4,best:[336,750],
+ notes:'Coppia di nebulose illuminate da γ Cas: IC 63 rossa in Hα, IC 59 più debole. La stella brillante crea riflessi: servono molte pose brevi.'},
+{id:'ic405',lx:3,name:'Nebulosa Stella Fiammeggiante',cat:'IC 405 · Caldwell 31',type:'nebula',ra:79.07,dec:34.27,months:[11,12,1,2,3],
+ nasaQ:'IC 405 Flaming Star Nebula',mag:6.0,size:"37×19'",diff:3,best:[336,750],
+ notes:'Nebulosa in Auriga illuminata dalla stella fuggitiva AE Aurigae. Emissione rossa e riflessione blu nello stesso campo; vicina a IC 410.'},
+{id:'ngc2024',lx:3,name:'Nebulosa Fiamma',cat:'NGC 2024 · Sh2-277',type:'nebula',ra:85.43,dec:-1.85,months:[11,12,1,2,3],
+ nasaQ:'NGC 2024 Flame Nebula',mag:99,size:"30'",diff:2,best:[336,750],
+ notes:'Accanto ad Alnitak, nella stessa inquadratura della Testa di Cavallo a 336mm. Attenzione ai riflessi della stella.'},
+{id:'m94',lx:1,name:'Galassia Occhio di Gatto',cat:'M94 · NGC 4736',type:'galaxy',ra:192.72,dec:41.12,months:[3,4,5,6],
+ nasaQ:'M94 NGC 4736 galaxy Hubble',mag:8.2,size:"11×9'",diff:3,best:[750,1085],
+ notes:'Spirale con nucleo brillante e anello interno di formazione stellare; alone esterno debole che richiede lunga integrazione.'},
+{id:'m110',lx:1,name:'Galassia M110',cat:'M110 · NGC 205',type:'galaxy',ra:10.09,dec:41.69,months:[8,9,10,11,12],
+ nasaQ:'M110 NGC 205 galaxy',mag:8.1,size:"22×11'",diff:3,best:[750,1085],
+ notes:'Ellittica nana satellite di Andromeda. Inquadrata da sola a focale lunga, o insieme a M31 a 135mm.'},
+{id:'ngc3718',lx:0,name:'Galassia NGC 3718',cat:'NGC 3718 · Arp 214',type:'galaxy',ra:173.15,dec:53.07,months:[2,3,4,5,6],
+ nasaQ:'NGC 3718 Arp 214 galaxy',mag:10.6,size:"8×4'",diff:4,best:[1085,1625],
+ notes:'Spirale deformata con banda di polveri torta, in Orsa Maggiore. Nello stesso campo il gruppo compatto Hickson 56.'},
 /* __OBJ_END__ */];
 
 
@@ -3685,11 +3711,20 @@ function phRebuildIndex(){
     if(!codes.length){ add('NAME:'+phNorm(p.nameIt), p); add('NAME:'+phNorm(p.nameEn), p); }
   });
 }
+// Sigle equivalenti usate nelle foto -> chiave dell'oggetto in catalogo
+const PH_ALIAS = {'IC4604':'RHOOPHIUCHI', 'C33':'NGC6992', 'C34':'NGC6960'};
+// Tutte le chiavi con cui un oggetto può essere riconosciuto: sigle del catalogo, id e nome
+// (gli oggetti aggiunti a mano hanno spesso la sigla nel nome)
+function objKeys(obj){
+  const keys = new Set(String(obj.cat||'').split(/[·,&]+/).map(c=>phNorm(c)).filter(Boolean));
+  keys.add(phNorm(obj.id)); keys.add(phNorm(obj.name));
+  Object.entries(PH_ALIAS).forEach(([code,target]) => { if(keys.has(target)) keys.add(code); });
+  return keys;
+}
 // Foto che riguardano un oggetto del catalogo (per sigla, o per nome se è un pianeta)
 function photosForObj(obj){
   if(!obj) return [];
-  const keys = new Set(String(obj.cat||'').split('·').map(c=>phNorm(c)).filter(Boolean));
-  keys.add(phNorm(obj.id));
+  const keys = objKeys(obj);
   keys.add('NAME:'+phNorm(obj.name));
   const res = new Set();
   keys.forEach(k => (phIndex.get(k)||[]).forEach(p => res.add(p)));
@@ -3698,7 +3733,7 @@ function photosForObj(obj){
 // Oggetto del catalogo corrispondente a una sigla
 function objForCode(code){
   const k = phNorm(code); if(!k) return null;
-  return OBJ.find(o => phNorm(o.id)===k || String(o.cat||'').split('·').some(c => phNorm(c)===k)) || null;
+  return OBJ.find(o => objKeys(o).has(k)) || null;
 }
 function myPhotoBadge(obj){
   const n = photosForObj(obj).length;

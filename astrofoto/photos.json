@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796847210062,
+ "updatedAt": 1796853230805,
  "types": [
   "Nebulosa",
   "Galassia",
@@ -1380,6 +1380,46 @@
    "catalog": "IC 1318",
    "type": "Nebulosa",
    "folder": "Sadr Region",
+   "notes": ""
+  },
+  {
+   "id": "p138",
+   "date": "2026-12-05",
+   "nameIt": "Nebulosa NGC 7822",
+   "nameEn": "NGC 7822 Nebula",
+   "catalog": "NGC 7822",
+   "type": "Nebulosa",
+   "folder": "NGC 7822",
+   "notes": ""
+  },
+  {
+   "id": "p139",
+   "date": "2026-12-06",
+   "nameIt": "Nebulosa Stella Fiammeggiante e Nebulosa Girino",
+   "nameEn": "Flaming Star Nebula & Tadpole Nebula",
+   "catalog": "IC 405, IC 410",
+   "type": "Nebulosa",
+   "folder": "Flaming Star Nebula (IC 405) & Tadpole Nebula (IC 410)",
+   "notes": ""
+  },
+  {
+   "id": "p140",
+   "date": "2026-12-06",
+   "nameIt": "Galassia di Andromeda",
+   "nameEn": "Andromeda Galaxy",
+   "catalog": "M31",
+   "type": "Galassia",
+   "folder": "Galassia di Andromeda (M31)",
+   "notes": ""
+  },
+  {
+   "id": "p141",
+   "date": "2026-12-07",
+   "nameIt": "Galassia del Triangolo",
+   "nameEn": "Triangulum Galaxy",
+   "catalog": "M33",
+   "type": "Galassia",
+   "folder": "Triangulum Galaxy (M33)",
    "notes": ""
   }
  ]
