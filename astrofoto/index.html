@@ -426,6 +426,69 @@ header.af-head .brand-title{font-family:'Source Serif 4',serif;font-size:clamp(2
 .af-tel-add{width:100%;background:none;border:1px dashed var(--border);border-radius:6px;padding:9px;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--ink4);cursor:pointer}
 .af-tel-add:hover{color:var(--ink);border-color:var(--ink4)}
 @media(max-width:640px){.af-tel-item{flex-wrap:wrap}.af-tel-spec{order:3;width:100%}}
+
+/* ══ LE MIE ASTROFOTO ═══════════════════════════════════════════ */
+.ph-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.ph-head .af-page-title{margin:0}
+.ph-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+.ph-stat{border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:#fff}
+.ph-stat-l{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1.5px;color:var(--ink4);text-transform:uppercase}
+.ph-stat-v{font-family:'Source Serif 4',serif;font-size:28px;font-weight:600;color:var(--ink);line-height:1.15;margin-top:4px}
+.ph-stat-s{font-size:12px;color:var(--ink3);margin-top:2px}
+.ph-years{display:flex;align-items:flex-end;gap:6px;height:46px;margin-top:8px}
+.ph-yb{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;min-width:0}
+.ph-yb i{display:block;width:100%;max-width:26px;background:var(--hub-accent,#4f46e5);opacity:.55;border-radius:3px 3px 0 0}
+.ph-yb:hover i,.ph-yb.on i{opacity:1}
+.ph-yb span{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--ink4)}
+.ph-form{border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:22px;background:var(--bg2)}
+.ph-form[hidden]{display:none}
+.ph-form-h{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1.5px;color:var(--ink4);margin-bottom:10px}
+.ph-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.ph-grid label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:500;color:var(--ink3)}
+.ph-grid .ph-wide{grid-column:1/-1}
+.ph-grid textarea{resize:vertical;font-family:inherit}
+.ph-hint{font-size:12px;color:var(--ink4);margin-top:8px}
+.ph-form-act{display:flex;gap:8px;margin-top:12px;align-items:center}
+.ph-del{color:#c0392b}
+.ph-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.ph-tools #phSearch{flex:1;min-width:220px}
+.ph-tools select{width:auto}
+.ph-status{font-size:12px;color:var(--ink4);min-height:18px;margin-bottom:6px}
+.ph-year-h{display:flex;align-items:baseline;gap:10px;margin:22px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.ph-year-h b{font-family:'Source Serif 4',serif;font-size:22px;font-weight:600;color:var(--ink)}
+.ph-year-h span{font-size:12px;color:var(--ink4)}
+.ph-row{display:grid;grid-template-columns:70px minmax(0,2.2fr) minmax(0,1.3fr) 150px minmax(0,1.6fr) 74px;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--border)}
+.ph-row:hover{background:var(--bg2)}
+.ph-d{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink3);white-space:nowrap}
+.ph-n b{display:block;font-weight:600;font-size:14px;color:var(--ink)}
+.ph-n small{display:block;font-size:12px;color:var(--ink4)}
+.ph-n em{display:block;font-size:12px;color:var(--ink3);font-style:normal;margin-top:2px}
+.ph-cats{display:flex;flex-wrap:wrap;gap:4px}
+.ph-cat{font-family:'IBM Plex Mono',monospace;font-size:11px;padding:2px 7px;border-radius:4px;border:1px solid var(--border);color:var(--ink3);background:#fff;white-space:nowrap}
+button.ph-cat{cursor:pointer;border-color:var(--blue2);color:var(--blue);background:var(--blue4)}
+button.ph-cat:hover{border-color:var(--blue)}
+.ph-type{font-size:12px;color:var(--ink3)}
+.ph-folder{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph-row .af-tel-btn{justify-self:end}
+.ph-orow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) 70px minmax(0,2.5fr);gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--border)}
+.ph-cnt{font-family:'Source Serif 4',serif;font-size:20px;font-weight:600;color:var(--ink);text-align:center}
+.ph-dates{display:flex;flex-wrap:wrap;gap:4px}
+.ph-dates span{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink3);background:var(--bg2);border-radius:4px;padding:2px 6px}
+.ph-empty{padding:40px 0;text-align:center;color:var(--ink4)}
+.myph-badge{font-family:'IBM Plex Mono',monospace;font-size:7px;letter-spacing:.5px;padding:2px 6px;border-radius:2px;background:rgba(26,122,74,.14);border:1px solid rgba(26,122,74,.35);color:#1a7a4a}
+.modal-myph{margin-top:14px}
+.modal-myph:empty{display:none}
+.modal-myph .ph-stat-l{margin-bottom:6px}
+.modal-myph ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.modal-myph li{font-size:12px;color:var(--ink3);display:flex;gap:10px}
+.modal-myph li b{font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--ink);white-space:nowrap}
+@media(max-width:820px){
+  .ph-row{grid-template-columns:62px minmax(0,1fr) auto;grid-template-areas:"d n e" "d c c";row-gap:6px}
+  .ph-row .ph-d{grid-area:d;align-self:start;padding-top:2px}.ph-row .ph-n{grid-area:n}.ph-row .ph-cats{grid-area:c}.ph-row .af-tel-btn{grid-area:e;align-self:start}
+  .ph-row .ph-type,.ph-row .ph-folder{display:none}
+  .ph-orow{grid-template-columns:minmax(0,1fr) 50px}.ph-orow .ph-cats,.ph-orow .ph-dates{grid-column:1/-1}
+  .ph-grid{grid-template-columns:1fr}
+}
 </style>
   <!-- PWA -->
   <meta name="theme-color" content="#12161c">
@@ -456,6 +519,7 @@ header.af-head .brand-title{font-family:'Source Serif 4',serif;font-size:clamp(2
 <!-- ══ SOTTO-SEZIONI ══════════════════════════════════════════════ -->
 <nav class="af-tabs" aria-label="Sezioni di Astrofotografia"><div class="af-tabs-in">
   <button class="af-tab active" type="button" data-view="catalog" id="tabCatalog">Catalogo</button>
+  <button class="af-tab" type="button" data-view="photos" id="tabPhotos">Le mie astrofoto</button>
   <button class="af-tab" type="button" data-view="search" id="btnSearch">Ricerca per nome</button>
   <button class="af-tab" type="button" data-view="sky" id="btnSky">Mappa del cielo</button>
   <button class="af-tab" type="button" data-view="admin" id="btnAdmin">Gestione catalogo</button>
@@ -472,6 +536,49 @@ header.af-head .brand-title{font-family:'Source Serif 4',serif;font-size:clamp(2
     </div>
     <div class="search-hint">Cerca per nome, catalogo o tipo · premi Invio per aprire il primo risultato</div>
     <div class="search-results" id="searchResults"></div>
+  </div>
+</section>
+
+<!-- ══ VISTA: LE MIE ASTROFOTO (pagina intera) ═══════════════════ -->
+<section id="viewPhotos" class="af-view af-page" hidden>
+  <div class="af-page-in">
+    <div class="ph-head">
+      <h2 class="af-page-title">Le mie astrofoto</h2>
+      <button type="button" class="af-btn af-btn-primary" id="phAddBtn">+ Nuova foto</button>
+    </div>
+    <div class="ph-stats" id="phStats"></div>
+
+    <form id="phForm" class="ph-form" hidden autocomplete="off">
+      <div class="ph-form-h" id="phFormTitle">NUOVA FOTO</div>
+      <div class="ph-grid">
+        <label>Data<input type="date" id="phDate" class="at-inp" required></label>
+        <label>Tipo<select id="phType" class="at-inp"></select></label>
+        <label>Nome (ITA)<input type="text" id="phNameIt" class="at-inp" placeholder="Nebulosa di Orione" required></label>
+        <label>Nome (ENG)<input type="text" id="phNameEn" class="at-inp" placeholder="Orion Nebula"></label>
+        <label>Catalogo<input type="text" id="phCatalog" class="at-inp" placeholder="M42, B33"></label>
+        <label>Nome cartella<input type="text" id="phFolder" class="at-inp" placeholder="Nebulosa di Orione (M42)"></label>
+        <label class="ph-wide">Note<textarea id="phNotes" class="at-inp" rows="2" placeholder="Camera, telescopio, pose, luogo…"></textarea></label>
+      </div>
+      <div class="ph-hint">Più sigle separate da virgola. Se una sigla è nel catalogo, l'oggetto viene segnato come fotografato.</div>
+      <div class="ph-form-act">
+        <button type="button" class="af-btn ph-del" id="phDelete" hidden>Elimina</button>
+        <span style="flex:1"></span>
+        <button type="button" class="af-btn" id="phCancel">Annulla</button>
+        <button type="submit" class="af-btn af-btn-primary" id="phSave">Salva</button>
+      </div>
+    </form>
+
+    <div class="ph-tools">
+      <input type="search" id="phSearch" class="at-inp" placeholder="Cerca per nome, sigla o cartella…">
+      <select id="phYear" class="at-inp"></select>
+      <select id="phTypeF" class="at-inp"></select>
+      <select id="phMode" class="at-inp">
+        <option value="date">Per data</option>
+        <option value="obj">Per oggetto</option>
+      </select>
+    </div>
+    <div class="ph-status" id="phStatus"></div>
+    <div id="phList"></div>
   </div>
 </section>
 
@@ -617,6 +724,7 @@ header.af-head .brand-title{font-family:'Source Serif 4',serif;font-size:clamp(2
       <div class="modal-section">
         <div class="modal-section-title">Focali consigliate</div>
         <div class="modal-focali" id="modalFocali"></div>
+        <div class="modal-myph" id="modalMyPhotos"></div>
       </div>
       <div class="modal-section">
         <div class="modal-section-title">Difficoltà</div>
@@ -2277,6 +2385,7 @@ function buildCard(obj,month){
       <div style="display:flex;gap:4px;flex-wrap:wrap">
         <span class="type-badge">${TYPE_N[obj.type]||obj.type}</span>
         ${lxBadge}
+        ${myPhotoBadge(obj)}
         ${obj._custom?'<span style="font-family:IBM Plex Mono,monospace;font-size:7px;padding:2px 6px;border-radius:2px;background:rgba(45,91,227,.15);border:1px solid rgba(45,91,227,.3);color:var(--blue)">&#9670; custom</span>':''}
       </div>
       <div class="alt-badge" style="color:${ac.c};background:rgba(250,249,246,.92);border-color:${ac.c}22">
@@ -2334,6 +2443,7 @@ function openModal(obj,month,origin){
   const ac=altColor(info.alt);
   const camBest=bestFocalsForCamera(obj);
   const extra=OBJ_INFO[obj.id]||{};
+  renderModalMyPhotos(obj);
 
   // Canvas + real image overlay for modal
   const mc=document.getElementById('modalCanvas');
@@ -2506,9 +2616,9 @@ function updateTotCount(){
 let _afView='catalog';
 function showView(v){
   _afView=v;
-  document.getElementById('viewCatalog').hidden = v!=='catalog';
-  document.getElementById('viewSearch').hidden = v!=='search';
-  document.getElementById('viewAdmin').hidden = v!=='admin';
+  [['catalog','viewCatalog'],['photos','viewPhotos'],['search','viewSearch'],['admin','viewAdmin']]
+    .forEach(([k,id]) => { document.getElementById(id).hidden = v!==k; });
+  if(v==='photos') renderPhotos();
   markTab(v);
   window.scrollTo(0,0);
   if(v==='search') setTimeout(()=>document.getElementById('landingSearch').focus(),50);
@@ -2520,6 +2630,7 @@ function enterCatalog(){ showView('catalog'); }
 function showLanding(){ /* la vecchia home non esiste più: si apre direttamente il catalogo */ }
 function initTabs(){
   document.getElementById('tabCatalog').addEventListener('click',()=>showView('catalog'));
+  document.getElementById('tabPhotos').addEventListener('click',()=>showView('photos'));
   document.getElementById('btnSearch').addEventListener('click',()=>showView('search'));
   document.getElementById('btnSky').addEventListener('click',()=>{ if(window.openSky) window.openSky(); });
   document.getElementById('btnAdmin').addEventListener('click',()=>{ if(window.openAdmin) window.openAdmin(); else showView('admin'); });
@@ -3549,6 +3660,267 @@ async function syncDataJson(label){
 }
 
 
+
+// ═══════════════════════════════════════════════════════
+// LE MIE ASTROFOTO — archivio in astrofoto/photos.json (GitHub) + copia locale
+// ═══════════════════════════════════════════════════════
+const PH_KEY = 'astrofoto_photos';
+const PH_TYPES_DEF = ['Nebulosa','Galassia','Nebulosa planetaria','Resto di supernova','Nebulosa e ammasso','Ammasso stellare','Pianeta','Cometa','Via Lattea'];
+let PH = {updatedAt:0, types:PH_TYPES_DEF.slice(), photos:[]};
+let phIndex = new Map();          // sigla/nome normalizzato -> [foto]
+let phEditing = null;
+const PH_MONTHS = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+
+function phNorm(x){ return String(x||'').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[\s\-_./()']/g,''); }
+function phCodes(p){ return String(p.catalog||'').split(/[,;·]+/).map(c=>c.trim()).filter(Boolean); }
+function phFmt(d){ const [y,m,g]=String(d).split('-'); return (+g||'') + ' ' + (PH_MONTHS[(+m||1)-1]||''); }
+function phFmtFull(d){ const [y,m,g]=String(d).split('-'); return (+g||'') + ' ' + (PH_MONTHS[(+m||1)-1]||'') + ' ' + y; }
+
+function phRebuildIndex(){
+  phIndex = new Map();
+  const add = (k,p) => { if(!k) return; if(!phIndex.has(k)) phIndex.set(k,[]); const a=phIndex.get(k); if(!a.includes(p)) a.push(p); };
+  PH.photos.forEach(p => {
+    const codes = phCodes(p);
+    codes.forEach(c => add(phNorm(c), p));
+    if(!codes.length){ add('NAME:'+phNorm(p.nameIt), p); add('NAME:'+phNorm(p.nameEn), p); }
+  });
+}
+// Foto che riguardano un oggetto del catalogo (per sigla, o per nome se è un pianeta)
+function photosForObj(obj){
+  if(!obj) return [];
+  const keys = new Set(String(obj.cat||'').split('·').map(c=>phNorm(c)).filter(Boolean));
+  keys.add(phNorm(obj.id));
+  keys.add('NAME:'+phNorm(obj.name));
+  const res = new Set();
+  keys.forEach(k => (phIndex.get(k)||[]).forEach(p => res.add(p)));
+  return [...res].sort((a,b) => b.date.localeCompare(a.date));
+}
+// Oggetto del catalogo corrispondente a una sigla
+function objForCode(code){
+  const k = phNorm(code); if(!k) return null;
+  return OBJ.find(o => phNorm(o.id)===k || String(o.cat||'').split('·').some(c => phNorm(c)===k)) || null;
+}
+function myPhotoBadge(obj){
+  const n = photosForObj(obj).length;
+  return n ? `<span class="myph-badge" title="L'hai fotografato ${n} ${n===1?'volta':'volte'}">✓ ${n} FOTO</span>` : '';
+}
+function renderModalMyPhotos(obj){
+  const el = document.getElementById('modalMyPhotos'); if(!el) return;
+  const list = photosForObj(obj);
+  el.innerHTML = list.length ? `<div class="ph-stat-l">Le mie astrofoto · ${list.length}</div><ul>${
+    list.map(p => `<li><b>${phFmtFull(p.date)}</b><span>${escHtml(p.folder||p.nameIt)}</span></li>`).join('')}</ul>` : '';
+}
+
+function phLoadLocal(){
+  try { const o = JSON.parse(localStorage.getItem(PH_KEY)||'null'); if(o && Array.isArray(o.photos)) PH = o; } catch(e){}
+  if(!Array.isArray(PH.types) || !PH.types.length) PH.types = PH_TYPES_DEF.slice();
+}
+function phSaveLocal(){ try { localStorage.setItem(PH_KEY, JSON.stringify(PH)); } catch(e){} }
+function phApply(data){
+  PH = {updatedAt:data.updatedAt||0, types:(Array.isArray(data.types)&&data.types.length)?data.types:PH_TYPES_DEF.slice(), photos:data.photos||[]};
+  phRebuildIndex();
+}
+async function phLoadRemote(){
+  try {
+    const txt = await HUB.fetchRepoText('astrofoto/photos.json', 'photos.json');
+    const data = JSON.parse(txt);
+    if(data && Array.isArray(data.photos) && (data.updatedAt||0) >= (PH.updatedAt||0)){
+      phApply(data); phSaveLocal(); phAfterChange();
+    }
+  } catch(e){ /* nessun photos.json raggiungibile: resta la copia locale */ }
+}
+function phAfterChange(){
+  phRebuildIndex();
+  if(!document.getElementById('viewPhotos').hidden) renderPhotos();
+  try { refreshAll(); } catch(e){}   // aggiorna i badge "✓ foto" sulle schede del catalogo
+}
+
+async function phPushToGitHub(label){
+  const st = document.getElementById('phStatus');
+  const say = (m,c) => { st.textContent = m; st.style.color = c||'var(--ink4)'; };
+  const GH_TOKEN = getGHToken(label);
+  if(!GH_TOKEN){ say('Salvata solo in questo browser: nessun token GitHub.', '#b26a00'); return; }
+  const url = 'https://api.github.com/repos/' + HUB.owner + '/' + HUB.repo + '/contents/astrofoto/photos.json';
+  const H = {'Authorization':'token '+GH_TOKEN,'Accept':'application/vnd.github.v3+json'};
+  say('⏳ Salvataggio su GitHub…');
+  try {
+    let sha;
+    const r0 = await fetch(url + '?ref=' + encodeURIComponent(HUB.branch) + '&t=' + Date.now(), {headers:H, cache:'no-store'});
+    if(r0.ok) sha = (await r0.json()).sha;
+    else if(r0.status !== 404){ const e = await r0.json().catch(()=>({})); throw new Error(e.message || ('HTTP '+r0.status)); }
+    const body = {message:'Astrofoto: ' + label, content:btoa(unescape(encodeURIComponent(JSON.stringify(PH, null, 1)))), branch:HUB.branch};
+    if(sha) body.sha = sha;
+    const r = await fetch(url, {method:'PUT', headers:{...H,'Content-Type':'application/json'}, body:JSON.stringify(body)});
+    if(!r.ok){ const e = await r.json().catch(()=>({})); throw new Error(e.message || ('HTTP '+r.status)); }
+    say('✓ Salvato su GitHub · ' + label, '#1a7a4a');
+  } catch(err){
+    if(isBadCredentials(err)){ forgetGHToken(); renderGhTokenBox('Token non valido o scaduto: inseriscine uno nuovo.'); }
+    say('✗ Non salvato su GitHub (' + err.message + '). La modifica resta in questo browser: riprova più tardi.', '#c0392b');
+  }
+}
+function phCommit(label){
+  PH.updatedAt = Date.now();
+  phSaveLocal();
+  phAfterChange();
+  phPushToGitHub(label);
+}
+
+function phFiltered(){
+  const q = phNorm(document.getElementById('phSearch').value);
+  const y = document.getElementById('phYear').value;
+  const t = document.getElementById('phTypeF').value;
+  return PH.photos.filter(p =>
+    (!y || p.date.startsWith(y)) && (!t || p.type===t) &&
+    (!q || phNorm([p.nameIt,p.nameEn,p.catalog,p.folder,p.notes].join(' ')).includes(q)));
+}
+function phObjKey(p){ const c = phCodes(p); return c.length ? c.map(phNorm).sort().join('+') : 'NAME:'+phNorm(p.nameIt); }
+
+function renderPhotoStats(){
+  const ps = PH.photos;
+  const el = document.getElementById('phStats');
+  if(!ps.length){ el.innerHTML=''; return; }
+  const objs = new Set(); ps.forEach(p => { const c = phCodes(p); if(c.length) c.forEach(x=>objs.add(phNorm(x))); else objs.add('NAME:'+phNorm(p.nameIt)); });
+  const byYear = {}; ps.forEach(p => { const y = p.date.slice(0,4); byYear[y]=(byYear[y]||0)+1; });
+  const years = Object.keys(byYear).sort();
+  const max = Math.max(...Object.values(byYear));
+  const cnt = {}; ps.forEach(p => phCodes(p).forEach(c => { const k=phNorm(c); cnt[k]=cnt[k]||{n:0,label:c,name:''}; cnt[k].n++; if(phCodes(p).length===1) cnt[k].name=p.nameIt; }));
+  const top = Object.values(cnt).sort((a,b)=>b.n-a.n)[0];
+  const last = [...ps].sort((a,b)=>b.date.localeCompare(a.date))[0];
+  const curY = document.getElementById('phYear').value;
+  el.innerHTML = `
+    <div class="ph-stat"><div class="ph-stat-l">Foto</div><div class="ph-stat-v">${ps.length}</div><div class="ph-stat-s">dal ${years[0]} a oggi</div></div>
+    <div class="ph-stat"><div class="ph-stat-l">Oggetti diversi</div><div class="ph-stat-v">${objs.size}</div><div class="ph-stat-s">sigle di catalogo distinte</div></div>
+    <div class="ph-stat"><div class="ph-stat-l">Il più fotografato</div><div class="ph-stat-v">${top?escHtml(top.label):'—'}</div><div class="ph-stat-s">${top?escHtml(top.name||'')+' · '+top.n+' volte':''}</div></div>
+    <div class="ph-stat"><div class="ph-stat-l">Ultima foto</div><div class="ph-stat-v" style="font-size:20px">${escHtml(last.nameIt)}</div><div class="ph-stat-s">${phFmtFull(last.date)}</div></div>
+    <div class="ph-stat"><div class="ph-stat-l">Foto per anno</div><div class="ph-years">${years.map(y =>
+      `<div class="ph-yb${curY===y?' on':''}" data-year="${y}" title="${y}: ${byYear[y]} foto"><i style="height:${Math.max(3,Math.round(byYear[y]/max*30))}px"></i><span>${y.slice(2)}</span></div>`).join('')}</div></div>`;
+}
+function phCatChips(p){
+  const c = phCodes(p);
+  if(!c.length){
+    const k = phNorm(p.nameIt), o = OBJ.find(x => phNorm(x.name)===k);
+    return o ? `<button type="button" class="ph-cat" data-obj="${escHtml(o.id)}" title="Apri ${escHtml(o.name)} nel catalogo">${escHtml(o.name)}</button>`
+             : '<span class="ph-cat" style="opacity:.6">—</span>';
+  }
+  return c.map(code => {
+    const o = objForCode(code);
+    return o ? `<button type="button" class="ph-cat" data-obj="${escHtml(o.id)}" title="Apri ${escHtml(o.name)} nel catalogo">${escHtml(code)}</button>`
+             : `<span class="ph-cat">${escHtml(code)}</span>`;
+  }).join('');
+}
+function renderPhotos(){
+  // filtri anno / tipo
+  const ySel = document.getElementById('phYear'), tSel = document.getElementById('phTypeF');
+  const yv = ySel.value, tv = tSel.value;
+  const years = [...new Set(PH.photos.map(p=>p.date.slice(0,4)))].sort().reverse();
+  ySel.innerHTML = '<option value="">Tutti gli anni</option>' + years.map(y=>`<option${y===yv?' selected':''}>${y}</option>`).join('');
+  const types = [...new Set([...PH.types, ...PH.photos.map(p=>p.type).filter(Boolean)])];
+  tSel.innerHTML = '<option value="">Tutti i tipi</option>' + types.map(t=>`<option${t===tv?' selected':''}>${escHtml(t)}</option>`).join('');
+  document.getElementById('phType').innerHTML = types.map(t=>`<option>${escHtml(t)}</option>`).join('');
+  renderPhotoStats();
+
+  const list = phFiltered();
+  const box = document.getElementById('phList');
+  if(!PH.photos.length){ box.innerHTML = '<div class="ph-empty">Nessuna foto ancora: aggiungi la prima con “+ Nuova foto”.</div>'; return; }
+  if(!list.length){ box.innerHTML = '<div class="ph-empty">Nessuna foto corrisponde ai filtri.</div>'; return; }
+
+  if(document.getElementById('phMode').value === 'obj'){
+    const groups = new Map();
+    list.forEach(p => { const k = phObjKey(p); if(!groups.has(k)) groups.set(k, []); groups.get(k).push(p); });
+    const rows = [...groups.values()].map(g => g.sort((a,b)=>b.date.localeCompare(a.date)))
+      .sort((a,b) => b.length - a.length || b[0].date.localeCompare(a[0].date));
+    box.innerHTML = `<div class="ph-year-h"><b>${rows.length}</b><span>soggetti · ${list.length} foto</span></div>` + rows.map(g => `
+      <div class="ph-orow">
+        <div class="ph-n"><b>${escHtml(g[0].nameIt)}</b><small>${escHtml(g[0].nameEn)} · ${escHtml(g[0].type)}</small></div>
+        <div class="ph-cats">${phCatChips(g[0])}</div>
+        <div class="ph-cnt" title="Volte fotografato">${g.length}×</div>
+        <div class="ph-dates">${g.map(p=>`<span>${phFmtFull(p.date)}</span>`).join('')}</div>
+      </div>`).join('');
+    return;
+  }
+  const byY = new Map();
+  list.sort((a,b) => b.date.localeCompare(a.date)).forEach(p => { const y=p.date.slice(0,4); if(!byY.has(y)) byY.set(y,[]); byY.get(y).push(p); });
+  box.innerHTML = [...byY.entries()].map(([y,ps]) => `
+    <div class="ph-year-h"><b>${y}</b><span>${ps.length} ${ps.length===1?'foto':'foto'}</span></div>
+    ${ps.map(p => `
+      <div class="ph-row">
+        <div class="ph-d">${phFmt(p.date)}</div>
+        <div class="ph-n"><b>${escHtml(p.nameIt)}</b><small>${escHtml(p.nameEn)}</small>${p.notes?`<em>${escHtml(p.notes)}</em>`:''}</div>
+        <div class="ph-cats">${phCatChips(p)}</div>
+        <div class="ph-type">${escHtml(p.type)}</div>
+        <div class="ph-folder" title="${escHtml(p.folder)}">${escHtml(p.folder)}</div>
+        <button type="button" class="af-tel-btn" data-ph-edit="${escHtml(p.id)}">Modifica</button>
+      </div>`).join('')}`).join('');
+}
+
+function phOpenForm(id){
+  phEditing = id || null;
+  const p = id ? PH.photos.find(x=>x.id===id) : null;
+  renderPhotos();
+  document.getElementById('phFormTitle').textContent = p ? 'MODIFICA FOTO' : 'NUOVA FOTO';
+  document.getElementById('phDate').value = p ? p.date : new Date().toISOString().slice(0,10);
+  document.getElementById('phType').value = p ? p.type : 'Nebulosa';
+  document.getElementById('phNameIt').value = p ? p.nameIt : '';
+  document.getElementById('phNameEn').value = p ? p.nameEn : '';
+  document.getElementById('phCatalog').value = p ? p.catalog : '';
+  document.getElementById('phFolder').value = p ? p.folder : '';
+  document.getElementById('phNotes').value = p ? (p.notes||'') : '';
+  document.getElementById('phDelete').hidden = !p;
+  const f = document.getElementById('phForm'); f.hidden = false;
+  f.scrollIntoView({behavior:'smooth', block:'start'});
+  document.getElementById('phNameIt').focus({preventScroll:true});
+}
+function phCloseForm(){ phEditing = null; document.getElementById('phForm').hidden = true; }
+
+// carica subito la copia locale, così i badge sono pronti al primo disegno del catalogo
+phLoadLocal(); phRebuildIndex();
+
+function initPhotos(){
+  document.getElementById('phAddBtn').addEventListener('click', () => phOpenForm());
+  document.getElementById('phCancel').addEventListener('click', phCloseForm);
+  ['phSearch','phYear','phTypeF','phMode'].forEach(id => document.getElementById(id).addEventListener(id==='phSearch'?'input':'change', renderPhotos));
+  // nome cartella proposto in automatico
+  ['phNameIt','phCatalog'].forEach(id => document.getElementById(id).addEventListener('input', () => {
+    const fo = document.getElementById('phFolder');
+    if(fo.dataset.touched) return;
+    const n = document.getElementById('phNameIt').value.trim(), c = document.getElementById('phCatalog').value.trim();
+    fo.value = n && c ? n + ' (' + c + ')' : n;
+  }));
+  document.getElementById('phFolder').addEventListener('input', e => { e.target.dataset.touched = e.target.value ? '1' : ''; });
+  document.getElementById('phForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const rec = {
+      date: document.getElementById('phDate').value,
+      type: document.getElementById('phType').value,
+      nameIt: document.getElementById('phNameIt').value.trim(),
+      nameEn: document.getElementById('phNameEn').value.trim(),
+      catalog: phCodes({catalog:document.getElementById('phCatalog').value}).join(', '),
+      folder: document.getElementById('phFolder').value.trim(),
+      notes: document.getElementById('phNotes').value.trim()
+    };
+    if(!rec.date || !rec.nameIt){ alert('Inserisci almeno data e nome.'); return; }
+    let label;
+    if(phEditing){ Object.assign(PH.photos.find(x=>x.id===phEditing), rec); label = 'modificata ' + rec.nameIt; }
+    else { PH.photos.push({id:'p' + Date.now().toString(36), ...rec}); label = 'nuova foto ' + rec.nameIt; }
+    document.getElementById('phFolder').dataset.touched = '';
+    phCloseForm();
+    phCommit(label);
+  });
+  document.getElementById('phDelete').addEventListener('click', () => {
+    const p = PH.photos.find(x=>x.id===phEditing); if(!p) return;
+    showConfirm({ title:'Elimina foto', msg:'Vuoi eliminare “' + p.nameIt + '” del ' + phFmtFull(p.date) + '?', icon:'✕', okLabel:'Elimina', okColor:'#c0392b',
+      onOk: () => { PH.photos = PH.photos.filter(x=>x.id!==p.id); phCloseForm(); phCommit('eliminata ' + p.nameIt); } });
+  });
+  document.getElementById('viewPhotos').addEventListener('click', e => {
+    const ed = e.target.closest('[data-ph-edit]'); if(ed){ phOpenForm(ed.dataset.phEdit); return; }
+    const ob = e.target.closest('[data-obj]');
+    if(ob){ const o = OBJ.find(x=>x.id===ob.dataset.obj); if(o) openModal(o, (o.months&&o.months.includes(activeMonth))?activeMonth:((o.months&&o.months[0])||activeMonth), 'photos'); return; }
+    const yb = e.target.closest('[data-year]');
+    if(yb){ const s = document.getElementById('phYear'); s.value = s.value===yb.dataset.year ? '' : yb.dataset.year; renderPhotos(); }
+  });
+  phLoadRemote();
+}
+
 // ═══════════════════════════════════════════════════════
 // TELESCOPI — le loro focali alimentano FOCALS, i campi delle camere e i filtri
 // ═══════════════════════════════════════════════════════
@@ -4177,6 +4549,7 @@ applyTelescopes();
   } catch(e){}
 })();
 renderGrid(activeMonth);
+initPhotos();
 initTabs();
 initLanding();
 initAddTarget();

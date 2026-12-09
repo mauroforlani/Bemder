@@ -1,0 +1,1386 @@
+{
+ "updatedAt": 1796847210062,
+ "types": [
+  "Nebulosa",
+  "Galassia",
+  "Nebulosa planetaria",
+  "Resto di supernova",
+  "Nebulosa e ammasso",
+  "Ammasso stellare",
+  "Pianeta",
+  "Cometa",
+  "Via Lattea"
+ ],
+ "photos": [
+  {
+   "id": "p001",
+   "date": "2018-12-14",
+   "nameIt": "Cometa 46P/Wirtanen",
+   "nameEn": "Comet 46P/Wirtanen",
+   "catalog": "46P",
+   "type": "Cometa",
+   "folder": "Cometa Wirtanen",
+   "notes": ""
+  },
+  {
+   "id": "p002",
+   "date": "2021-11-20",
+   "nameIt": "Galassia di Andromeda",
+   "nameEn": "Andromeda Galaxy",
+   "catalog": "M31",
+   "type": "Galassia",
+   "folder": "Andromeda",
+   "notes": ""
+  },
+  {
+   "id": "p003",
+   "date": "2021-11-20",
+   "nameIt": "Nebulosa di Orione",
+   "nameEn": "Orion Nebula",
+   "catalog": "M42",
+   "type": "Nebulosa",
+   "folder": "Orione",
+   "notes": ""
+  },
+  {
+   "id": "p004",
+   "date": "2021-12-07",
+   "nameIt": "Galassia di Andromeda",
+   "nameEn": "Andromeda Galaxy",
+   "catalog": "M31",
+   "type": "Galassia",
+   "folder": "Andromeda",
+   "notes": ""
+  },
+  {
+   "id": "p005",
+   "date": "2021-12-28",
+   "nameIt": "Nebulosa Testa di Cavallo",
+   "nameEn": "Horsehead Nebula",
+   "catalog": "B33",
+   "type": "Nebulosa",
+   "folder": "Testa di Cavallo",
+   "notes": ""
+  },
+  {
+   "id": "p006",
+   "date": "2021-12-31",
+   "nameIt": "Pleiadi",
+   "nameEn": "Pleiades",
+   "catalog": "M45",
+   "type": "Ammasso stellare",
+   "folder": "Pleiadi",
+   "notes": ""
+  },
+  {
+   "id": "p007",
+   "date": "2022-01-01",
+   "nameIt": "Nebulosa Testa di Cavallo",
+   "nameEn": "Horsehead Nebula",
+   "catalog": "B33",
+   "type": "Nebulosa",
+   "folder": "Testa di Cavallo",
+   "notes": ""
+  },
+  {
+   "id": "p008",
+   "date": "2022-01-21",
+   "nameIt": "Nebulosa di Orione, Nebulosa Testa di Cavallo e Nebulosa Fiamma",
+   "nameEn": "Orion Nebula, Horsehead Nebula & Flame Nebula",
+   "catalog": "M42, B33, NGC 2024",
+   "type": "Nebulosa",
+   "folder": "Nebulosa di Orione, Testa di Cavallo e Nebulosa Fiamma",
+   "notes": ""
+  },
+  {
+   "id": "p009",
+   "date": "2022-01-23",
+   "nameIt": "Nebulosa Rosetta",
+   "nameEn": "Rosette Nebula",
+   "catalog": "NGC 2237",
+   "type": "Nebulosa",
+   "folder": "Rosetta",
+   "notes": ""
+  },
+  {
+   "id": "p010",
+   "date": "2022-02-25",
+   "nameIt": "Galassia di Bode e Galassia Sigaro",
+   "nameEn": "Bode's Galaxy & Cigar Galaxy",
+   "catalog": "M81, M82",
+   "type": "Galassia",
+   "folder": "M81 & M82",
+   "notes": ""
+  },
+  {
+   "id": "p011",
+   "date": "2022-02-26",
+   "nameIt": "Nebulosa di Orione",
+   "nameEn": "Orion Nebula",
+   "catalog": "M42",
+   "type": "Nebulosa",
+   "folder": "Nebulosa di Orione",
+   "notes": ""
+  },
+  {
+   "id": "p012",
+   "date": "2022-02-26",
+   "nameIt": "Nebulosa Testa di Cavallo e Nebulosa Fiamma",
+   "nameEn": "Horsehead Nebula & Flame Nebula",
+   "catalog": "B33, NGC 2024",
+   "type": "Nebulosa",
+   "folder": "Nebulosa Testa di Cavallo, Nebulosa Fiamma",
+   "notes": ""
+  },
+  {
+   "id": "p013",
+   "date": "2022-02-26",
+   "nameIt": "Galassia Vortice",
+   "nameEn": "Whirlpool Galaxy",
+   "catalog": "M51",
+   "type": "Galassia",
+   "folder": "Whirlpool Galaxy",
+   "notes": ""
+  },
+  {
+   "id": "p014",
+   "date": "2022-05-21",
+   "nameIt": "Galassia Girandola",
+   "nameEn": "Pinwheel Galaxy",
+   "catalog": "M101",
+   "type": "Galassia",
+   "folder": "Galassia Girandola (M101)",
+   "notes": ""
+  },
+  {
+   "id": "p015",
+   "date": "2022-06-11",
+   "nameIt": "M106, NGC 4217 e NGC 4220",
+   "nameEn": "M106, NGC 4217 & NGC 4220",
+   "catalog": "M106, NGC 4217, NGC 4220",
+   "type": "Galassia",
+   "folder": "M106, NGC4217, NGC4220",
+   "notes": ""
+  },
+  {
+   "id": "p016",
+   "date": "2022-06-24",
+   "nameIt": "Nebulosa Nord America",
+   "nameEn": "North America Nebula",
+   "catalog": "NGC 7000",
+   "type": "Nebulosa",
+   "folder": "North America Nebula",
+   "notes": ""
+  },
+  {
+   "id": "p017",
+   "date": "2022-06-25",
+   "nameIt": "Nebulosa Aquila e Nebulosa Omega",
+   "nameEn": "Eagle Nebula & Omega Nebula",
+   "catalog": "M16, M17",
+   "type": "Nebulosa",
+   "folder": "M16 (Eagle Nebula), M17 (Swan Nebula)",
+   "notes": ""
+  },
+  {
+   "id": "p018",
+   "date": "2022-06-25",
+   "nameIt": "Nebulosa Velo",
+   "nameEn": "Veil Nebula",
+   "catalog": "NGC 6960, NGC 6992",
+   "type": "Resto di supernova",
+   "folder": "Nebulosa Velo",
+   "notes": ""
+  },
+  {
+   "id": "p019",
+   "date": "2022-06-25",
+   "nameIt": "Nebulosa Trifida e Nebulosa Laguna",
+   "nameEn": "Trifid Nebula & Lagoon Nebula",
+   "catalog": "M20, M8",
+   "type": "Nebulosa",
+   "folder": "Nebulose Trifida (M20) & Laguna (M8)",
+   "notes": ""
+  },
+  {
+   "id": "p020",
+   "date": "2022-07-21",
+   "nameIt": "M52 e Nebulosa Bolla",
+   "nameEn": "M52 & Bubble Nebula",
+   "catalog": "M52, NGC 7635",
+   "type": "Nebulosa e ammasso",
+   "folder": "M52 & NGC 7635 (Bubble Nebula)",
+   "notes": ""
+  },
+  {
+   "id": "p021",
+   "date": "2022-09-17",
+   "nameIt": "Nebulosa Proboscide d'Elefante",
+   "nameEn": "Elephant's Trunk Nebula",
+   "catalog": "IC 1396",
+   "type": "Nebulosa",
+   "folder": "Elephant Trunk (IC 1396)",
+   "notes": ""
+  },
+  {
+   "id": "p022",
+   "date": "2022-09-17",
+   "nameIt": "Regione di Sadr",
+   "nameEn": "Sadr Region",
+   "catalog": "IC 1318",
+   "type": "Nebulosa",
+   "folder": "Regione di Sadr",
+   "notes": ""
+  },
+  {
+   "id": "p023",
+   "date": "2022-10-01",
+   "nameIt": "Galassia del Triangolo",
+   "nameEn": "Triangulum Galaxy",
+   "catalog": "M33",
+   "type": "Galassia",
+   "folder": "Galassia del Triangolo (M33)",
+   "notes": ""
+  },
+  {
+   "id": "p024",
+   "date": "2022-10-02",
+   "nameIt": "Nebulosa Cuore e Nebulosa Anima",
+   "nameEn": "Heart Nebula & Soul Nebula",
+   "catalog": "IC 1805, IC 1848",
+   "type": "Nebulosa",
+   "folder": "Nebulose Cuore (IC 1805) e Anima (IC 1848)",
+   "notes": ""
+  },
+  {
+   "id": "p025",
+   "date": "2022-10-31",
+   "nameIt": "Nebulosa Velo",
+   "nameEn": "Veil Nebula",
+   "catalog": "NGC 6992, NGC 6960",
+   "type": "Resto di supernova",
+   "folder": "Nebulosa Velo (C33, C34)",
+   "notes": ""
+  },
+  {
+   "id": "p026",
+   "date": "2022-11-01",
+   "nameIt": "Nebulosa NGC 7822",
+   "nameEn": "NGC 7822 Nebula",
+   "catalog": "NGC 7822",
+   "type": "Nebulosa",
+   "folder": "Nebulosa Teschio (NGC 7822)",
+   "notes": ""
+  },
+  {
+   "id": "p027",
+   "date": "2022-11-19",
+   "nameIt": "Nebulosa California",
+   "nameEn": "California Nebula",
+   "catalog": "NGC 1499",
+   "type": "Nebulosa",
+   "folder": "California Nebula (NGC 1499)",
+   "notes": ""
+  },
+  {
+   "id": "p028",
+   "date": "2022-11-19",
+   "nameIt": "Nebulosa Nord America",
+   "nameEn": "North America Nebula",
+   "catalog": "NGC 7000",
+   "type": "Nebulosa",
+   "folder": "North America Nebula (NGC 7000)",
+   "notes": ""
+  },
+  {
+   "id": "p029",
+   "date": "2022-11-26",
+   "nameIt": "Nebulosa Proboscide d'Elefante",
+   "nameEn": "Elephant's Trunk Nebula",
+   "catalog": "IC 1396",
+   "type": "Nebulosa",
+   "folder": "Elephant Trunk Nebula (IC 1396)",
+   "notes": ""
+  },
+  {
+   "id": "p030",
+   "date": "2022-11-26",
+   "nameIt": "Nebulosa Testa di Cavallo",
+   "nameEn": "Horsehead Nebula",
+   "catalog": "B33",
+   "type": "Nebulosa",
+   "folder": "Horsehead Nebula (IC 434)",
+   "notes": ""
+  },
+  {
+   "id": "p031",
+   "date": "2022-12-11",
+   "nameIt": "Nebulosa Anima",
+   "nameEn": "Soul Nebula",
+   "catalog": "IC 1848",
+   "type": "Nebulosa",
+   "folder": "Nebulosa Anima (IC 1848)",
+   "notes": ""
+  },
+  {
+   "id": "p032",
+   "date": "2022-12-27",
+   "nameIt": "Nebulosa Anima",
+   "nameEn": "Soul Nebula",
+   "catalog": "IC 1848",
+   "type": "Nebulosa",
+   "folder": "Nebulosa Anima (IC 1848)",
+   "notes": ""
+  },
+  {
+   "id": "p033",
+   "date": "2023-01-06",
+   "nameIt": "Nebulosa Cuore",
+   "nameEn": "Heart Nebula",
+   "catalog": "IC 1805",
+   "type": "Nebulosa",
+   "folder": "Nebulosa Cuore (IC 1805)",
+   "notes": ""
+  },
+  {
+   "id": "p034",
+   "date": "2023-02-10",
+   "nameIt": "Nebulosa Rosetta",
+   "nameEn": "Rosette Nebula",
+   "catalog": "NGC 2237",
+   "type": "Nebulosa",
+   "folder": "Nebulosa Rosetta (NGC 2237)",
+   "notes": ""
+  },
+  {
+   "id": "p035",
+   "date": "2023-02-12",
+   "nameIt": "Nebulosa Cono",
+   "nameEn": "Cone Nebula",
+   "catalog": "NGC 2264",
+   "type": "Nebulosa",
+   "folder": "Nebulosa Cono (NGC 2264)",
+   "notes": ""
+  },
+  {
+   "id": "p036",
+   "date": "2023-02-14",
+   "nameIt": "Nebulosa Testa di Cavallo",
+   "nameEn": "Horsehead Nebula",
+   "catalog": "B33",
+   "type": "Nebulosa",
+   "folder": "Nebulosa Testa di Cavallo (B33)",
+   "notes": ""
+  },
+  {
+   "id": "p037",
+   "date": "2023-02-15",
+   "nameIt": "Nebulosa California",
+   "nameEn": "California Nebula",
+   "catalog": "NGC 1499",
+   "type": "Nebulosa",
+   "folder": "Nebulosa California (NGC 1499)",
+   "notes": ""
+  },
+  {
+   "id": "p038",
+   "date": "2023-02-25",
+   "nameIt": "Galassia Vortice",
+   "nameEn": "Whirlpool Galaxy",
+   "catalog": "M51",
+   "type": "Galassia",
+   "folder": "Whirlpool Galaxy (M51)",
+   "notes": ""
+  },
+  {
+   "id": "p039",
+   "date": "2023-03-25",
+   "nameIt": "Galassia di Bode e Galassia Sigaro",
+   "nameEn": "Bode's Galaxy & Cigar Galaxy",
+   "catalog": "M81, M82",
+   "type": "Galassia",
+   "folder": "M81 (Galassia di Bode) & M82 (Galassia Sigaro)",
+   "notes": ""
+  },
+  {
+   "id": "p040",
+   "date": "2023-04-01",
+   "nameIt": "Galassia Girandola",
+   "nameEn": "Pinwheel Galaxy",
+   "catalog": "M101",
+   "type": "Galassia",
+   "folder": "Galassia Girandola (M101)",
+   "notes": ""
+  },
+  {
+   "id": "p041",
+   "date": "2023-04-04",
+   "nameIt": "Nebulosa Testa di Scimmia",
+   "nameEn": "Monkey Head Nebula",
+   "catalog": "NGC 2175",
+   "type": "Nebulosa",
+   "folder": "NGC 2175 (Testa di Scimmia)",
+   "notes": ""
+  },
+  {
+   "id": "p042",
+   "date": "2023-04-28",
+   "nameIt": "Catena di Markarian",
+   "nameEn": "Markarian's Chain",
+   "catalog": "M84, M86",
+   "type": "Galassia",
+   "folder": "Markarian's Chain",
+   "notes": ""
+  },
+  {
+   "id": "p043",
+   "date": "2023-04-29",
+   "nameIt": "Ammasso globulare M3",
+   "nameEn": "Globular Cluster M3",
+   "catalog": "M3",
+   "type": "Ammasso stellare",
+   "folder": "M3",
+   "notes": ""
+  },
+  {
+   "id": "p044",
+   "date": "2023-05-22",
+   "nameIt": "Galassia Girandola",
+   "nameEn": "Pinwheel Galaxy",
+   "catalog": "M101",
+   "type": "Galassia",
+   "folder": "M101 (Galassia Girandola)",
+   "notes": ""
+  },
+  {
+   "id": "p045",
+   "date": "2023-06-01",
+   "nameIt": "Nebulosa Mezzaluna",
+   "nameEn": "Crescent Nebula",
+   "catalog": "NGC 6888",
+   "type": "Nebulosa",
+   "folder": "Crescent Nebula (NGC 6888)",
+   "notes": ""
+  },
+  {
+   "id": "p046",
+   "date": "2023-06-07",
+   "nameIt": "Tripletto del Leone",
+   "nameEn": "Leo Triplet",
+   "catalog": "M65, M66, NGC 3628",
+   "type": "Galassia",
+   "folder": "Tripletto Leone (M65, M66 e NGC 3628)",
+   "notes": ""
+  },
+  {
+   "id": "p047",
+   "date": "2023-06-17",
+   "nameIt": "Nebulosa Mago",
+   "nameEn": "Wizard Nebula",
+   "catalog": "NGC 7380",
+   "type": "Nebulosa",
+   "folder": "Nebulosa Mago (NGC 7380)",
+   "notes": ""
+  },
+  {
+   "id": "p048",
+   "date": "2023-06-17",
+   "nameIt": "Nebulosa Pellicano",
+   "nameEn": "Pelican Nebula",
+   "catalog": "IC 5070",
+   "type": "Nebulosa",
+   "folder": "Nebulosa Pellicano (NGC 5070)",
+   "notes": ""
+  },
+  {
+   "id": "p049",
+   "date": "2023-06-17",
+   "nameIt": "Venere",
+   "nameEn": "Venus",
+   "catalog": "",
+   "type": "Pianeta",
+   "folder": "Venere",
+   "notes": ""
+  },
+  {
+   "id": "p050",
+   "date": "2023-06-25",
+   "nameIt": "Galassia Vortice",
+   "nameEn": "Whirlpool Galaxy",
+   "catalog": "M51",
+   "type": "Galassia",
+   "folder": "Whirlpool Galaxy (M51)",
+   "notes": ""
+  },
+  {
+   "id": "p051",
+   "date": "2023-07-08",
+   "nameIt": "Nebulosa Trifida",
+   "nameEn": "Trifid Nebula",
+   "catalog": "M20",
+   "type": "Nebulosa",
+   "folder": "Nebulosa Trifida (M20)",
+   "notes": ""
+  },
+  {
+   "id": "p052",
+   "date": "2023-07-10",
+   "nameIt": "Galassia Fuochi d'Artificio",
+   "nameEn": "Fireworks Galaxy",
+   "catalog": "NGC 6946",
+   "type": "Galassia",
+   "folder": "Fireworks Galaxy (NGC 6946)",
+   "notes": ""
+  },
+  {
+   "id": "p053",
+   "date": "2023-07-10",
+   "nameIt": "Nebulosa Manubrio",
+   "nameEn": "Dumbbell Nebula",
+   "catalog": "M27",
+   "type": "Nebulosa planetaria",
+   "folder": "Nebulosa Dumbbell (M27)",
+   "notes": ""
+  },
+  {
+   "id": "p054",
+   "date": "2023-07-17",
+   "nameIt": "Nebulosa Bolla",
+   "nameEn": "Bubble Nebula",
+   "catalog": "NGC 7635",
+   "type": "Nebulosa",
+   "folder": "Bubble Nebula (NGC 7635)",
+   "notes": ""
+  },
+  {
+   "id": "p055",
+   "date": "2023-07-28",
+   "nameIt": "Nebulosa Pacman",
+   "nameEn": "Pacman Nebula",
+   "catalog": "NGC 281",
+   "type": "Nebulosa",
+   "folder": "Nebulosa Pacman (NGC 281)",
+   "notes": ""
+  },
+  {
+   "id": "p056",
+   "date": "2023-08-10",
+   "nameIt": "Via Lattea – Yosemite",
+   "nameEn": "Milky Way – Yosemite",
+   "catalog": "",
+   "type": "Via Lattea",
+   "folder": "Yosemite - Via Lattea",
+   "notes": ""
+  },
+  {
+   "id": "p057",
+   "date": "2023-08-25",
+   "nameIt": "Nebulosa Aquila",
+   "nameEn": "Eagle Nebula",
+   "catalog": "M16",
+   "type": "Nebulosa",
+   "folder": "Eagle Nebula (M16)",
+   "notes": ""
+  },
+  {
+   "id": "p058",
+   "date": "2023-08-25",
+   "nameIt": "Giove",
+   "nameEn": "Jupiter",
+   "catalog": "",
+   "type": "Pianeta",
+   "folder": "Giove",
+   "notes": ""
+  },
+  {
+   "id": "p059",
+   "date": "2023-08-25",
+   "nameIt": "Nebulosa Elica",
+   "nameEn": "Helix Nebula",
+   "catalog": "NGC 7293",
+   "type": "Nebulosa planetaria",
+   "folder": "Helix Nebula (NGC 7293)",
+   "notes": ""
+  },
+  {
+   "id": "p060",
+   "date": "2023-08-25",
+   "nameIt": "Saturno",
+   "nameEn": "Saturn",
+   "catalog": "",
+   "type": "Pianeta",
+   "folder": "Saturno",
+   "notes": ""
+  },
+  {
+   "id": "p061",
+   "date": "2023-08-26",
+   "nameIt": "Giove",
+   "nameEn": "Jupiter",
+   "catalog": "",
+   "type": "Pianeta",
+   "folder": "Giove",
+   "notes": ""
+  },
+  {
+   "id": "p062",
+   "date": "2023-09-24",
+   "nameIt": "Galassia del Triangolo",
+   "nameEn": "Triangulum Galaxy",
+   "catalog": "M33",
+   "type": "Galassia",
+   "folder": "Galassia Triangolo (M33)",
+   "notes": ""
+  },
+  {
+   "id": "p063",
+   "date": "2023-10-08",
+   "nameIt": "Regione di Sadr",
+   "nameEn": "Sadr Region",
+   "catalog": "IC 1318",
+   "type": "Nebulosa",
+   "folder": "Sadr Region",
+   "notes": ""
+  },
+  {
+   "id": "p064",
+   "date": "2023-11-08",
+   "nameIt": "Fantasma di Cassiopea",
+   "nameEn": "Ghost of Cassiopeia",
+   "catalog": "IC 59, IC 63",
+   "type": "Nebulosa",
+   "folder": "IC 59 - IC 53 (Fantasma di Cassiopea)",
+   "notes": ""
+  },
+  {
+   "id": "p065",
+   "date": "2023-11-11",
+   "nameIt": "Regione di Sadr (dettaglio)",
+   "nameEn": "Sadr Region (detail)",
+   "catalog": "IC 1318",
+   "type": "Nebulosa",
+   "folder": "Sadr (Dettaglio)",
+   "notes": ""
+  },
+  {
+   "id": "p066",
+   "date": "2023-11-12",
+   "nameIt": "Galassia del Triangolo",
+   "nameEn": "Triangulum Galaxy",
+   "catalog": "M33",
+   "type": "Galassia",
+   "folder": "Galassia Triangolo (M33)",
+   "notes": ""
+  },
+  {
+   "id": "p067",
+   "date": "2023-11-12",
+   "nameIt": "Nebulosa Iris",
+   "nameEn": "Iris Nebula",
+   "catalog": "NGC 7023",
+   "type": "Nebulosa",
+   "folder": "Iris Nebula (NGC_7023)",
+   "notes": ""
+  },
+  {
+   "id": "p068",
+   "date": "2023-11-19",
+   "nameIt": "Nebulosa Bolla, Nebulosa Chela di Aragosta e M52",
+   "nameEn": "Bubble Nebula, Lobster Claw Nebula & M52",
+   "catalog": "NGC 7635, Sh2-157, M52",
+   "type": "Nebulosa e ammasso",
+   "folder": "Bubble Nebula (NGC 7635), Nebulosa, Chela di Aragosta (SH2-157) e M52",
+   "notes": ""
+  },
+  {
+   "id": "p069",
+   "date": "2023-11-25",
+   "nameIt": "Regione di Sadr (dettaglio)",
+   "nameEn": "Sadr Region (detail)",
+   "catalog": "IC 1318",
+   "type": "Nebulosa",
+   "folder": "Sadr (Dettaglio)",
+   "notes": ""
+  },
+  {
+   "id": "p070",
+   "date": "2023-11-26",
+   "nameIt": "Nebulosa Nord America (dettaglio)",
+   "nameEn": "North America Nebula (detail)",
+   "catalog": "NGC 7000",
+   "type": "Nebulosa",
+   "folder": "Nebulosa North America (dettaglio)",
+   "notes": ""
+  },
+  {
+   "id": "p071",
+   "date": "2023-12-07",
+   "nameIt": "Galassia Fantasma",
+   "nameEn": "Phantom Galaxy",
+   "catalog": "M74",
+   "type": "Galassia",
+   "folder": "M74 (Phantom Galaxy)",
+   "notes": ""
+  },
+  {
+   "id": "p072",
+   "date": "2023-12-07",
+   "nameIt": "Nebulosa di Orione e Nebulosa Testa di Cavallo",
+   "nameEn": "Orion Nebula & Horsehead Nebula",
+   "catalog": "M42, B33",
+   "type": "Nebulosa",
+   "folder": "Orione & Horsehead Nebula",
+   "notes": ""
+  },
+  {
+   "id": "p073",
+   "date": "2023-12-16",
+   "nameIt": "Galassia NGC 891",
+   "nameEn": "NGC 891 Galaxy",
+   "catalog": "NGC 891",
+   "type": "Galassia",
+   "folder": "NGC 891",
+   "notes": ""
+  },
+  {
+   "id": "p074",
+   "date": "2024-01-01",
+   "nameIt": "Nebulosa del Granchio",
+   "nameEn": "Crab Nebula",
+   "catalog": "M1",
+   "type": "Resto di supernova",
+   "folder": "Crab Nebula (M1)",
+   "notes": ""
+  },
+  {
+   "id": "p075",
+   "date": "2024-01-03",
+   "nameIt": "Galassia di Bode",
+   "nameEn": "Bode's Galaxy",
+   "catalog": "M81",
+   "type": "Galassia",
+   "folder": "Bode Galaxy (M81)",
+   "notes": ""
+  },
+  {
+   "id": "p076",
+   "date": "2024-01-04",
+   "nameIt": "Galassia Sigaro",
+   "nameEn": "Cigar Galaxy",
+   "catalog": "M82",
+   "type": "Galassia",
+   "folder": "Galassia Sigaro (M82)",
+   "notes": ""
+  },
+  {
+   "id": "p077",
+   "date": "2024-01-13",
+   "nameIt": "Nebulosa Testa di Cavallo",
+   "nameEn": "Horsehead Nebula",
+   "catalog": "B33",
+   "type": "Nebulosa",
+   "folder": "Horsehead Nebula (B33)",
+   "notes": ""
+  },
+  {
+   "id": "p078",
+   "date": "2024-01-28",
+   "nameIt": "Ammasso Albero di Natale",
+   "nameEn": "Christmas Tree Cluster",
+   "catalog": "NGC 2264",
+   "type": "Nebulosa e ammasso",
+   "folder": "Christmas Tree Cluster (NGC 2264)",
+   "notes": ""
+  },
+  {
+   "id": "p079",
+   "date": "2024-02-04",
+   "nameIt": "Nebulosa Cuore",
+   "nameEn": "Heart Nebula",
+   "catalog": "IC 1805",
+   "type": "Nebulosa",
+   "folder": "Heart Nebula (IC 1805)",
+   "notes": ""
+  },
+  {
+   "id": "p080",
+   "date": "2024-02-17",
+   "nameIt": "Nebulosa Testa di Scimmia",
+   "nameEn": "Monkey Head Nebula",
+   "catalog": "NGC 2174",
+   "type": "Nebulosa",
+   "folder": "NGC 2174 (Testa di Scimmia)",
+   "notes": ""
+  },
+  {
+   "id": "p081",
+   "date": "2024-03-16",
+   "nameIt": "Galassia NGC 3718",
+   "nameEn": "NGC 3718 Galaxy",
+   "catalog": "NGC 3718",
+   "type": "Galassia",
+   "folder": "NGC 3718",
+   "notes": ""
+  },
+  {
+   "id": "p082",
+   "date": "2024-04-13",
+   "nameIt": "Galassia Occhio di Gatto",
+   "nameEn": "Cat's Eye Galaxy",
+   "catalog": "M94",
+   "type": "Galassia",
+   "folder": "M94",
+   "notes": ""
+  },
+  {
+   "id": "p083",
+   "date": "2024-11-01",
+   "nameIt": "Nebulosa Testa di Pesce (dettaglio Nebulosa Cuore)",
+   "nameEn": "Fish Head Nebula (Heart Nebula detail)",
+   "catalog": "IC 1795",
+   "type": "Nebulosa",
+   "folder": "IC1795 (Dettaglio Hearth Nebula)",
+   "notes": ""
+  },
+  {
+   "id": "p084",
+   "date": "2024-11-02",
+   "nameIt": "Nebulosa Pellicano",
+   "nameEn": "Pelican Nebula",
+   "catalog": "IC 5070",
+   "type": "Nebulosa",
+   "folder": "IC 5070 (Pelican Nebula)",
+   "notes": ""
+  },
+  {
+   "id": "p085",
+   "date": "2024-11-03",
+   "nameIt": "Nebulosa Nord America",
+   "nameEn": "North America Nebula",
+   "catalog": "NGC 7000",
+   "type": "Nebulosa",
+   "folder": "North America Nebula (NGC 7000)",
+   "notes": ""
+  },
+  {
+   "id": "p086",
+   "date": "2024-11-09",
+   "nameIt": "Nebulosa Bolla",
+   "nameEn": "Bubble Nebula",
+   "catalog": "NGC 7635",
+   "type": "Nebulosa",
+   "folder": "Bubble Nebula",
+   "notes": ""
+  },
+  {
+   "id": "p087",
+   "date": "2024-11-10",
+   "nameIt": "Galassia M110",
+   "nameEn": "M110 Galaxy",
+   "catalog": "M110",
+   "type": "Galassia",
+   "folder": "M110",
+   "notes": ""
+  },
+  {
+   "id": "p088",
+   "date": "2024-11-16",
+   "nameIt": "Nebulosa Velo",
+   "nameEn": "Veil Nebula",
+   "catalog": "NGC 6960, NGC 6992",
+   "type": "Resto di supernova",
+   "folder": "Nebulosa Velo",
+   "notes": ""
+  },
+  {
+   "id": "p089",
+   "date": "2024-12-16",
+   "nameIt": "Nebulosa Cuore",
+   "nameEn": "Heart Nebula",
+   "catalog": "IC 1805",
+   "type": "Nebulosa",
+   "folder": "IC 1805 (Hearth Nebula)",
+   "notes": ""
+  },
+  {
+   "id": "p090",
+   "date": "2024-12-20",
+   "nameIt": "Nebulosa Stella Fiammeggiante",
+   "nameEn": "Flaming Star Nebula",
+   "catalog": "IC 405",
+   "type": "Nebulosa",
+   "folder": "Flaming Star Nebula (IC 405)",
+   "notes": ""
+  },
+  {
+   "id": "p091",
+   "date": "2024-12-27",
+   "nameIt": "Galassia di Andromeda",
+   "nameEn": "Andromeda Galaxy",
+   "catalog": "M31",
+   "type": "Galassia",
+   "folder": "Galassia di Andromeda (M31)",
+   "notes": ""
+  },
+  {
+   "id": "p092",
+   "date": "2024-12-29",
+   "nameIt": "Nebulosa Chela di Aragosta e Nebulosa Bolla",
+   "nameEn": "Lobster Claw Nebula & Bubble Nebula",
+   "catalog": "Sh2-157, NGC 7635",
+   "type": "Nebulosa",
+   "folder": "Lobster Claw Nebula, Bubble Nebula",
+   "notes": ""
+  },
+  {
+   "id": "p093",
+   "date": "2024-12-29",
+   "nameIt": "Galassia Fantasma",
+   "nameEn": "Phantom Galaxy",
+   "catalog": "M74",
+   "type": "Galassia",
+   "folder": "M74 (Phantom Galaxy)",
+   "notes": ""
+  },
+  {
+   "id": "p094",
+   "date": "2024-12-30",
+   "nameIt": "Nebulosa California",
+   "nameEn": "California Nebula",
+   "catalog": "NGC 1499",
+   "type": "Nebulosa",
+   "folder": "California Nebula",
+   "notes": ""
+  },
+  {
+   "id": "p095",
+   "date": "2024-12-31",
+   "nameIt": "Nebulosa Proboscide d'Elefante",
+   "nameEn": "Elephant's Trunk Nebula",
+   "catalog": "IC 1396",
+   "type": "Nebulosa",
+   "folder": "Elephant's Trunk Nebula (IC 1396)",
+   "notes": ""
+  },
+  {
+   "id": "p096",
+   "date": "2025-01-03",
+   "nameIt": "Galassia NGC 7331",
+   "nameEn": "NGC 7331 Galaxy",
+   "catalog": "NGC 7331",
+   "type": "Galassia",
+   "folder": "NGC 7331 (C30)",
+   "notes": ""
+  },
+  {
+   "id": "p097",
+   "date": "2025-01-03",
+   "nameIt": "Nebulosa Spaghetti",
+   "nameEn": "Spaghetti Nebula",
+   "catalog": "Sh2-240",
+   "type": "Resto di supernova",
+   "folder": "Spaghetti Nebula (SH2-240)",
+   "notes": ""
+  },
+  {
+   "id": "p098",
+   "date": "2025-01-17",
+   "nameIt": "Ammasso Albero di Natale",
+   "nameEn": "Christmas Tree Cluster",
+   "catalog": "NGC 2264",
+   "type": "Nebulosa e ammasso",
+   "folder": "Christmas Tree Nebula (NGC 2264)",
+   "notes": ""
+  },
+  {
+   "id": "p099",
+   "date": "2025-02-15",
+   "nameIt": "Anello di Barnard e Nebulosa Testa di Cavallo",
+   "nameEn": "Barnard's Loop & Horsehead Nebula",
+   "catalog": "Sh2-276, B33",
+   "type": "Nebulosa",
+   "folder": "Anello di Barnard e Horsehead Nebula (B33)",
+   "notes": ""
+  },
+  {
+   "id": "p100",
+   "date": "2025-02-20",
+   "nameIt": "Nebulosa Cuore e Nebulosa Anima",
+   "nameEn": "Heart Nebula & Soul Nebula",
+   "catalog": "IC 1805, IC 1848",
+   "type": "Nebulosa",
+   "folder": "Heart Nebula (IC 1805) & Soul Nebula (IC 1848)",
+   "notes": ""
+  },
+  {
+   "id": "p101",
+   "date": "2025-02-20",
+   "nameIt": "Nebulosa di Orione e Nebulosa Testa di Cavallo",
+   "nameEn": "Orion Nebula & Horsehead Nebula",
+   "catalog": "M42, B33",
+   "type": "Nebulosa",
+   "folder": "Nebulosa di Orione (M42) & Horsehead Nebula (B33)",
+   "notes": ""
+  },
+  {
+   "id": "p102",
+   "date": "2025-03-04",
+   "nameIt": "Galassia Sigaro",
+   "nameEn": "Cigar Galaxy",
+   "catalog": "M82",
+   "type": "Galassia",
+   "folder": "M82 (Galassia Sigaro)",
+   "notes": ""
+  },
+  {
+   "id": "p103",
+   "date": "2025-04-21",
+   "nameIt": "Galassia Hamburger",
+   "nameEn": "Hamburger Galaxy",
+   "catalog": "NGC 3628",
+   "type": "Galassia",
+   "folder": "NGC3628 (Galassia Hamburger)",
+   "notes": ""
+  },
+  {
+   "id": "p104",
+   "date": "2025-05-01",
+   "nameIt": "Galassia Occhio Nero",
+   "nameEn": "Black Eye Galaxy",
+   "catalog": "M64",
+   "type": "Galassia",
+   "folder": "M64 (Black Eye Galaxy)",
+   "notes": ""
+  },
+  {
+   "id": "p105",
+   "date": "2025-05-01",
+   "nameIt": "Galassia di Bode",
+   "nameEn": "Bode's Galaxy",
+   "catalog": "M81",
+   "type": "Galassia",
+   "folder": "M81 (Bode Galaxy)",
+   "notes": ""
+  },
+  {
+   "id": "p106",
+   "date": "2025-05-02",
+   "nameIt": "Galassia Occhio di Gatto",
+   "nameEn": "Cat's Eye Galaxy",
+   "catalog": "M94",
+   "type": "Galassia",
+   "folder": "M94 (Cat's Eye Galaxy)",
+   "notes": ""
+  },
+  {
+   "id": "p107",
+   "date": "2025-05-31",
+   "nameIt": "Galassia Bozzolo",
+   "nameEn": "Cocoon Galaxy",
+   "catalog": "NGC 4490",
+   "type": "Galassia",
+   "folder": "NGC4490",
+   "notes": ""
+  },
+  {
+   "id": "p108",
+   "date": "2025-06-28",
+   "nameIt": "Nebulosa Nord America",
+   "nameEn": "North America Nebula",
+   "catalog": "NGC 7000",
+   "type": "Nebulosa",
+   "folder": "North America Nebula (NGC 7000)",
+   "notes": ""
+  },
+  {
+   "id": "p109",
+   "date": "2025-08-02",
+   "nameIt": "Via Lattea – Madeira",
+   "nameEn": "Milky Way – Madeira",
+   "catalog": "",
+   "type": "Via Lattea",
+   "folder": "Via Lattea Madeira (02–14 agosto)",
+   "notes": ""
+  },
+  {
+   "id": "p110",
+   "date": "2025-08-13",
+   "nameIt": "Nebulosa Nord America",
+   "nameEn": "North America Nebula",
+   "catalog": "NGC 7000",
+   "type": "Nebulosa",
+   "folder": "North America Nebula",
+   "notes": ""
+  },
+  {
+   "id": "p111",
+   "date": "2025-08-13",
+   "nameIt": "Complesso di Rho Ophiuchi",
+   "nameEn": "Rho Ophiuchi Cloud Complex",
+   "catalog": "IC 4604",
+   "type": "Nebulosa",
+   "folder": "Rho Ophiuchi",
+   "notes": ""
+  },
+  {
+   "id": "p112",
+   "date": "2025-08-13",
+   "nameIt": "Regione di Sadr",
+   "nameEn": "Sadr Region",
+   "catalog": "IC 1318",
+   "type": "Nebulosa",
+   "folder": "Sadr Region",
+   "notes": ""
+  },
+  {
+   "id": "p113",
+   "date": "2025-08-30",
+   "nameIt": "Nebulosa Velo",
+   "nameEn": "Veil Nebula",
+   "catalog": "NGC 6960",
+   "type": "Resto di supernova",
+   "folder": "Veil Nebula (NGC 6960)",
+   "notes": ""
+  },
+  {
+   "id": "p114",
+   "date": "2025-09-03",
+   "nameIt": "Nebulosa Proboscide d'Elefante",
+   "nameEn": "Elephant's Trunk Nebula",
+   "catalog": "IC 1396",
+   "type": "Nebulosa",
+   "folder": "Elephant's Trunk Nebula (IC 1396)",
+   "notes": ""
+  },
+  {
+   "id": "p115",
+   "date": "2025-09-03",
+   "nameIt": "Nebulosa Velo",
+   "nameEn": "Veil Nebula",
+   "catalog": "NGC 6960",
+   "type": "Resto di supernova",
+   "folder": "Veil Nebula (NGC 6960)",
+   "notes": ""
+  },
+  {
+   "id": "p116",
+   "date": "2025-09-06",
+   "nameIt": "Regione di Sadr e Nebulosa Mezzaluna",
+   "nameEn": "Sadr Region & Crescent Nebula",
+   "catalog": "IC 1318, NGC 6888",
+   "type": "Nebulosa",
+   "folder": "Sadr Region (NGC 6888)",
+   "notes": ""
+  },
+  {
+   "id": "p117",
+   "date": "2025-09-07",
+   "nameIt": "Nebulosa Manubrio",
+   "nameEn": "Dumbbell Nebula",
+   "catalog": "M27",
+   "type": "Nebulosa planetaria",
+   "folder": "Dummbell Nebula (M27)",
+   "notes": ""
+  },
+  {
+   "id": "p118",
+   "date": "2025-09-18",
+   "nameIt": "Nebulosa Mezzaluna",
+   "nameEn": "Crescent Nebula",
+   "catalog": "NGC 6888",
+   "type": "Nebulosa",
+   "folder": "NGC 6888 (Crescent Nebula)",
+   "notes": ""
+  },
+  {
+   "id": "p119",
+   "date": "2025-09-19",
+   "nameIt": "Nebulosa Pacman",
+   "nameEn": "Pacman Nebula",
+   "catalog": "NGC 281",
+   "type": "Nebulosa",
+   "folder": "Nebulosa Pacman (NGC 281)",
+   "notes": ""
+  },
+  {
+   "id": "p120",
+   "date": "2025-10-28",
+   "nameIt": "Cometa C/2025 A6 (Lemmon)",
+   "nameEn": "Comet C/2025 A6 (Lemmon)",
+   "catalog": "C/2025 A6",
+   "type": "Cometa",
+   "folder": "Cometa C2025 A6 (Lemmon)",
+   "notes": ""
+  },
+  {
+   "id": "p121",
+   "date": "2025-10-28",
+   "nameIt": "Galassia di Andromeda",
+   "nameEn": "Andromeda Galaxy",
+   "catalog": "M31",
+   "type": "Galassia",
+   "folder": "Galassia di Andromeda (M31)",
+   "notes": ""
+  },
+  {
+   "id": "p122",
+   "date": "2025-11-07",
+   "nameIt": "Nebulosa Mago",
+   "nameEn": "Wizard Nebula",
+   "catalog": "NGC 7380",
+   "type": "Nebulosa",
+   "folder": "NGC 7380 (Wizard Nebula)",
+   "notes": ""
+  },
+  {
+   "id": "p123",
+   "date": "2025-11-09",
+   "nameIt": "Nebulosa Cuore",
+   "nameEn": "Heart Nebula",
+   "catalog": "IC 1805",
+   "type": "Nebulosa",
+   "folder": "IC 1805 (Hearth Nebula)",
+   "notes": ""
+  },
+  {
+   "id": "p124",
+   "date": "2025-11-22",
+   "nameIt": "Nebulosa Bozzolo",
+   "nameEn": "Cocoon Nebula",
+   "catalog": "IC 5146",
+   "type": "Nebulosa",
+   "folder": "IC 5146 (Nebulosa Bozzolo)",
+   "notes": ""
+  },
+  {
+   "id": "p125",
+   "date": "2025-11-23",
+   "nameIt": "Galassia NGC 891",
+   "nameEn": "NGC 891 Galaxy",
+   "catalog": "NGC 891",
+   "type": "Galassia",
+   "folder": "NGC 891",
+   "notes": ""
+  },
+  {
+   "id": "p126",
+   "date": "2025-11-27",
+   "nameIt": "Nebulosa Anima",
+   "nameEn": "Soul Nebula",
+   "catalog": "IC 1848",
+   "type": "Nebulosa",
+   "folder": "IC 1848 (Soul Nebula)",
+   "notes": ""
+  },
+  {
+   "id": "p127",
+   "date": "2025-11-29",
+   "nameIt": "Galassia NGC 7331",
+   "nameEn": "NGC 7331 Galaxy",
+   "catalog": "NGC 7331",
+   "type": "Galassia",
+   "folder": "NGC 7331 (C30)",
+   "notes": ""
+  },
+  {
+   "id": "p128",
+   "date": "2025-12-05",
+   "nameIt": "Nebulosa Testa di Cavallo",
+   "nameEn": "Horsehead Nebula",
+   "catalog": "B33",
+   "type": "Nebulosa",
+   "folder": "Horsehead Nebula (B33)",
+   "notes": ""
+  },
+  {
+   "id": "p129",
+   "date": "2025-12-06",
+   "nameIt": "Galassia di Andromeda",
+   "nameEn": "Andromeda Galaxy",
+   "catalog": "M31",
+   "type": "Galassia",
+   "folder": "M31 (Andromeda Galaxy)",
+   "notes": ""
+  },
+  {
+   "id": "p130",
+   "date": "2025-12-14",
+   "nameIt": "Galassia del Triangolo",
+   "nameEn": "Triangulum Galaxy",
+   "catalog": "M33",
+   "type": "Galassia",
+   "folder": "M33 (Galassia Triangolo)",
+   "notes": ""
+  },
+  {
+   "id": "p131",
+   "date": "2026-01-04",
+   "nameIt": "Nebulosa Bozzolo",
+   "nameEn": "Cocoon Nebula",
+   "catalog": "IC 5146",
+   "type": "Nebulosa",
+   "folder": "Cocoon Nebula",
+   "notes": ""
+  },
+  {
+   "id": "p132",
+   "date": "2026-02-21",
+   "nameIt": "Nebulosa Testa di Cavallo e Anello di Barnard",
+   "nameEn": "Horsehead Nebula & Barnard's Loop",
+   "catalog": "B33, Sh2-276",
+   "type": "Nebulosa",
+   "folder": "Horsehead Nebula (B33) e Anello di Barnard",
+   "notes": ""
+  },
+  {
+   "id": "p133",
+   "date": "2026-02-21",
+   "nameIt": "Nebulosa Rosetta e Nebulosa Cono",
+   "nameEn": "Rosette Nebula & Cone Nebula",
+   "catalog": "NGC 2237, NGC 2264",
+   "type": "Nebulosa",
+   "folder": "Rosette Nebula (NGC 2237) & Cone Nebula (NGC 2264)",
+   "notes": ""
+  },
+  {
+   "id": "p134",
+   "date": "2026-02-21",
+   "nameIt": "Nebulosa Spaghetti",
+   "nameEn": "Spaghetti Nebula",
+   "catalog": "Sh2-240",
+   "type": "Resto di supernova",
+   "folder": "Spaghetti Nebula (SH2-240)",
+   "notes": ""
+  },
+  {
+   "id": "p135",
+   "date": "2026-05-04",
+   "nameIt": "Galassia M106",
+   "nameEn": "M106 Galaxy",
+   "catalog": "M106",
+   "type": "Galassia",
+   "folder": "M106",
+   "notes": ""
+  },
+  {
+   "id": "p136",
+   "date": "2026-09-06",
+   "nameIt": "Nebulosa Proboscide d'Elefante",
+   "nameEn": "Elephant's Trunk Nebula",
+   "catalog": "IC 1396",
+   "type": "Nebulosa",
+   "folder": "IC 1396 (Elephant's Trunk)",
+   "notes": ""
+  },
+  {
+   "id": "p137",
+   "date": "2026-10-10",
+   "nameIt": "Regione di Sadr",
+   "nameEn": "Sadr Region",
+   "catalog": "IC 1318",
+   "type": "Nebulosa",
+   "folder": "Sadr Region",
+   "notes": ""
+  }
+ ]
+}

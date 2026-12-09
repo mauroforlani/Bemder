@@ -1,4 +1,4 @@
-const CACHE = 'astrofoto-v8';
+const CACHE = 'astrofoto-v9';
 
 self.addEventListener('install', e => {
   e.waitUntil(self.skipWaiting());
@@ -24,7 +24,7 @@ self.addEventListener('fetch', e => {
   }
 
   // Always network-first for index.html and data.json (must always be fresh)
-  if(url.includes('index.html') || url.endsWith('/astrofoto/') || url.endsWith('/astrofoto') || url.includes('data.json')){
+  if(url.includes('index.html') || url.endsWith('/astrofoto/') || url.endsWith('/astrofoto') || url.includes('data.json') || url.includes('photos.json')){
     e.respondWith(
       fetch(e.request).then(res => {
         if(res.ok){
