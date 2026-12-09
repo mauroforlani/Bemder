@@ -553,8 +553,8 @@ button.ph-cat:hover{border-color:var(--blue)}
       <div class="ph-grid">
         <label>Data<input type="date" id="phDate" class="at-inp" required></label>
         <label>Tipo<select id="phType" class="at-inp"></select></label>
-        <label>Nome (ITA)<input type="text" id="phNameIt" class="at-inp" placeholder="Nebulosa di Orione" required></label>
         <label>Nome (ENG)<input type="text" id="phNameEn" class="at-inp" placeholder="Orion Nebula"></label>
+        <label>Nome (ITA)<input type="text" id="phNameIt" class="at-inp" placeholder="Nebulosa di Orione"></label>
         <label>Catalogo<input type="text" id="phCatalog" class="at-inp" placeholder="M42, B33"></label>
         <label>Nome cartella<input type="text" id="phFolder" class="at-inp" placeholder="Nebulosa di Orione (M42)"></label>
         <label class="ph-wide">Note<textarea id="phNotes" class="at-inp" rows="2" placeholder="Camera, telescopio, pose, luogo…"></textarea></label>
@@ -3699,6 +3699,8 @@ const PH_MONTHS = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','
 
 function phNorm(x){ return String(x||'').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[\s\-_./()']/g,''); }
 function phCodes(p){ return String(p.catalog||'').split(/[,;·]+/).map(c=>c.trim()).filter(Boolean); }
+function phEn(p){ return p.nameEn || p.nameIt || ''; }
+function phIt(p){ return p.nameEn && p.nameIt && p.nameIt !== p.nameEn ? p.nameIt : ''; }
 function phFmt(d){ const [y,m,g]=String(d).split('-'); return (+g||'') + ' ' + (PH_MONTHS[(+m||1)-1]||''); }
 function phFmtFull(d){ const [y,m,g]=String(d).split('-'); return (+g||'') + ' ' + (PH_MONTHS[(+m||1)-1]||'') + ' ' + y; }
 
@@ -3818,7 +3820,7 @@ function renderPhotoStats(){
   const byYear = {}; ps.forEach(p => { const y = p.date.slice(0,4); byYear[y]=(byYear[y]||0)+1; });
   const years = Object.keys(byYear).sort();
   const max = Math.max(...Object.values(byYear));
-  const cnt = {}; ps.forEach(p => phCodes(p).forEach(c => { const k=phNorm(c); cnt[k]=cnt[k]||{n:0,label:c,name:''}; cnt[k].n++; if(phCodes(p).length===1) cnt[k].name=p.nameIt; }));
+  const cnt = {}; ps.forEach(p => phCodes(p).forEach(c => { const k=phNorm(c); cnt[k]=cnt[k]||{n:0,label:c,name:''}; cnt[k].n++; if(phCodes(p).length===1) cnt[k].name=phEn(p); }));
   const top = Object.values(cnt).sort((a,b)=>b.n-a.n)[0];
   const last = [...ps].sort((a,b)=>b.date.localeCompare(a.date))[0];
   const curY = document.getElementById('phYear').value;
@@ -3826,7 +3828,7 @@ function renderPhotoStats(){
     <div class="ph-stat"><div class="ph-stat-l">Foto</div><div class="ph-stat-v">${ps.length}</div><div class="ph-stat-s">dal ${years[0]} a oggi</div></div>
     <div class="ph-stat"><div class="ph-stat-l">Oggetti diversi</div><div class="ph-stat-v">${objs.size}</div><div class="ph-stat-s">sigle di catalogo distinte</div></div>
     <div class="ph-stat"><div class="ph-stat-l">Il più fotografato</div><div class="ph-stat-v">${top?escHtml(top.label):'—'}</div><div class="ph-stat-s">${top?escHtml(top.name||'')+' · '+top.n+' volte':''}</div></div>
-    <div class="ph-stat"><div class="ph-stat-l">Ultima foto</div><div class="ph-stat-v" style="font-size:20px">${escHtml(last.nameIt)}</div><div class="ph-stat-s">${phFmtFull(last.date)}</div></div>
+    <div class="ph-stat"><div class="ph-stat-l">Ultima foto</div><div class="ph-stat-v" style="font-size:20px">${escHtml(phEn(last))}</div><div class="ph-stat-s">${phFmtFull(last.date)}</div></div>
     <div class="ph-stat"><div class="ph-stat-l">Foto per anno</div><div class="ph-years">${years.map(y =>
       `<div class="ph-yb${curY===y?' on':''}" data-year="${y}" title="${y}: ${byYear[y]} foto"><i style="height:${Math.max(3,Math.round(byYear[y]/max*30))}px"></i><span>${y.slice(2)}</span></div>`).join('')}</div></div>`;
 }
@@ -3866,7 +3868,7 @@ function renderPhotos(){
       .sort((a,b) => b.length - a.length || b[0].date.localeCompare(a[0].date));
     box.innerHTML = `<div class="ph-year-h"><b>${rows.length}</b><span>soggetti · ${list.length} foto</span></div>` + rows.map(g => `
       <div class="ph-orow">
-        <div class="ph-n"><b>${escHtml(g[0].nameIt)}</b><small>${escHtml(g[0].nameEn)} · ${escHtml(g[0].type)}</small></div>
+        <div class="ph-n"><b>${escHtml(phEn(g[0]))}</b><small>${[phIt(g[0]), g[0].type].filter(Boolean).map(escHtml).join(' · ')}</small></div>
         <div class="ph-cats">${phCatChips(g[0])}</div>
         <div class="ph-cnt" title="Volte fotografato">${g.length}×</div>
         <div class="ph-dates">${g.map(p=>`<span>${phFmtFull(p.date)}</span>`).join('')}</div>
@@ -3880,7 +3882,7 @@ function renderPhotos(){
     ${ps.map(p => `
       <div class="ph-row">
         <div class="ph-d">${phFmt(p.date)}</div>
-        <div class="ph-n"><b>${escHtml(p.nameIt)}</b><small>${escHtml(p.nameEn)}</small>${p.notes?`<em>${escHtml(p.notes)}</em>`:''}</div>
+        <div class="ph-n"><b>${escHtml(phEn(p))}</b><small>${escHtml(phIt(p))}</small>${p.notes?`<em>${escHtml(p.notes)}</em>`:''}</div>
         <div class="ph-cats">${phCatChips(p)}</div>
         <div class="ph-type">${escHtml(p.type)}</div>
         <div class="ph-folder" title="${escHtml(p.folder)}">${escHtml(p.folder)}</div>
@@ -3903,7 +3905,7 @@ function phOpenForm(id){
   document.getElementById('phDelete').hidden = !p;
   const f = document.getElementById('phForm'); f.hidden = false;
   f.scrollIntoView({behavior:'smooth', block:'start'});
-  document.getElementById('phNameIt').focus({preventScroll:true});
+  document.getElementById('phNameEn').focus({preventScroll:true});
 }
 function phCloseForm(){ phEditing = null; document.getElementById('phForm').hidden = true; }
 
@@ -3915,10 +3917,10 @@ function initPhotos(){
   document.getElementById('phCancel').addEventListener('click', phCloseForm);
   ['phSearch','phYear','phTypeF','phMode'].forEach(id => document.getElementById(id).addEventListener(id==='phSearch'?'input':'change', renderPhotos));
   // nome cartella proposto in automatico
-  ['phNameIt','phCatalog'].forEach(id => document.getElementById(id).addEventListener('input', () => {
+  ['phNameEn','phNameIt','phCatalog'].forEach(id => document.getElementById(id).addEventListener('input', () => {
     const fo = document.getElementById('phFolder');
     if(fo.dataset.touched) return;
-    const n = document.getElementById('phNameIt').value.trim(), c = document.getElementById('phCatalog').value.trim();
+    const n = document.getElementById('phNameEn').value.trim() || document.getElementById('phNameIt').value.trim(), c = document.getElementById('phCatalog').value.trim();
     fo.value = n && c ? n + ' (' + c + ')' : n;
   }));
   document.getElementById('phFolder').addEventListener('input', e => { e.target.dataset.touched = e.target.value ? '1' : ''; });
@@ -3933,18 +3935,19 @@ function initPhotos(){
       folder: document.getElementById('phFolder').value.trim(),
       notes: document.getElementById('phNotes').value.trim()
     };
-    if(!rec.date || !rec.nameIt){ alert('Inserisci almeno data e nome.'); return; }
+    if(!rec.date || !(rec.nameEn || rec.nameIt)){ alert('Inserisci almeno la data e un nome.'); return; }
+    if(!rec.nameIt) rec.nameIt = rec.nameEn;
     let label;
-    if(phEditing){ Object.assign(PH.photos.find(x=>x.id===phEditing), rec); label = 'modificata ' + rec.nameIt; }
-    else { PH.photos.push({id:'p' + Date.now().toString(36), ...rec}); label = 'nuova foto ' + rec.nameIt; }
+    if(phEditing){ Object.assign(PH.photos.find(x=>x.id===phEditing), rec); label = 'modificata ' + phEn(rec); }
+    else { PH.photos.push({id:'p' + Date.now().toString(36), ...rec}); label = 'nuova foto ' + phEn(rec); }
     document.getElementById('phFolder').dataset.touched = '';
     phCloseForm();
     phCommit(label);
   });
   document.getElementById('phDelete').addEventListener('click', () => {
     const p = PH.photos.find(x=>x.id===phEditing); if(!p) return;
-    showConfirm({ title:'Elimina foto', msg:'Vuoi eliminare “' + p.nameIt + '” del ' + phFmtFull(p.date) + '?', icon:'✕', okLabel:'Elimina', okColor:'#c0392b',
-      onOk: () => { PH.photos = PH.photos.filter(x=>x.id!==p.id); phCloseForm(); phCommit('eliminata ' + p.nameIt); } });
+    showConfirm({ title:'Elimina foto', msg:'Vuoi eliminare “' + phEn(p) + '” del ' + phFmtFull(p.date) + '?', icon:'✕', okLabel:'Elimina', okColor:'#c0392b',
+      onOk: () => { PH.photos = PH.photos.filter(x=>x.id!==p.id); phCloseForm(); phCommit('eliminata ' + phEn(p)); } });
   });
   document.getElementById('viewPhotos').addEventListener('click', e => {
     const ed = e.target.closest('[data-ph-edit]'); if(ed){ phOpenForm(ed.dataset.phEdit); return; }

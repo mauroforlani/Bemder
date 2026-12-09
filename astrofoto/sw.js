@@ -1,4 +1,4 @@
-const CACHE = 'astrofoto-v10';
+const CACHE = 'astrofoto-v11';
 
 self.addEventListener('install', e => {
   e.waitUntil(self.skipWaiting());
